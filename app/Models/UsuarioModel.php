@@ -14,9 +14,9 @@ class UsuarioModel {
     }
 
     public function getTodosUsuarios() {
-        $stmt = $this->pdo->query("SELECT id, nome, email, nivel, status, equipe_id, created_at FROM usuarios ORDER BY nome ASC");
-        return $stmt->fetchAll();
-    }
+    $stmt = $this->pdo->query("SELECT id, nome, email, nivel, status, equipe_id, created_at, ultimo_acesso FROM usuarios ORDER BY nome ASC");
+    return $stmt->fetchAll();
+    }   
 
     public function processarAcaoAdmin($post) {
         $id = $post['id'] ?? 0;

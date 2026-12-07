@@ -1,0 +1,11 @@
+[2026-11-30 14:03:56] INICIANDO JOB siac_20261130_140356_05ef21
+[modo] TESTE (1 contrato: 00 00083/2017)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_siac_isabella.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_140356_05ef21/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_140356_05ef21/saida" --job="siac_20261130_140356_05ef21" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-11-30 14:03:56] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[14:03:56] [[sess] falhou: {"value":{"error":"session not created","message":"session not created: This version of Microsoft Edge WebDriver only supports Microsoft Edge version 156\nCurrent browser version is 158.0.4370.33 with binary path C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe","stacktrace":"Symbols not available. Dumping unresolved backtrace:\n\t(No symbol) [0x7ff771ab09d5]\n\t(No symbol) [0x7ff7719f75b4]\n\t(No symbol) [0x7ff771e3f8df]\n\t(No symbol) [0x7ff7717c28a2]\n\t(No symbol) [0x7ff7717c1d49]\n\t(No symbol) [0x7ff7717be578]\n\t(No symbol) [0x7ff7717b9bb0]\n\t(No symbol) [0x7ff7717fc409]\n\t(No symbol) [0x7ff7717fbd66]\n\t(No symbol) [0x7ff7717c5d5c]\n\t(No symbol) [0x7ff7717c4f4a]\n\t(No symbol) [0x7ff7717c5b83]\n\t(No symbol) [0x7ff771905981]\n\t(No symbol) [0x7ff771915638]\n\t(No symbol) [0x7ff771b596b5]\n\t(No symbol) [0x7ff771b5fd31]\n\t(No symbol) [0x7ff771a0368c]\n\t(No symbol) [0x7ff7719fdea4]\n\t(No symbol) [0x7ff7719fdfca]\n\t(No symbol) [0x7ff7719ef3d8]\n\t(No symbol) [0x7ff8829f7374]\n\t(No symbol) [0x7ff8848fcc91]\n"}}

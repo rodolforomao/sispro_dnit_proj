@@ -1,0 +1,19 @@
+{
+    "status": "concluido",
+    "etapa": "concluido",
+    "progresso": 100,
+    "total": 1,
+    "processados": 1,
+    "medicoes_inseridas": 0,
+    "contratos_ignorados": 1,
+    "ignorados_detalhe": [
+        {
+            "Contrato": "00 00262\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        }
+    ],
+    "iniciado_em": "2026-12-01 15:25:21",
+    "finalizado_em": "2026-12-01 15:25:50",
+    "tempo_segundos": 29
+}

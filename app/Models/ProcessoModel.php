@@ -1,5 +1,6 @@
 <?php
 // app/Models/ProcessoModel.php
+// Compatível: PHP 7.0.32 / MySQL 5.5.49 (produção SISPRO)
 
 // 🔥 Definição da classe LogModel diretamente neste arquivo
 class LogModel {
@@ -28,13 +29,12 @@ class LogModel {
     }
 }
 
-// Agora a classe ProcessoModel
 class ProcessoModel {
     private $pdo;
     private $logModel;
 
-    // ✅ NOVO: constantes para contratos extras
-    // PHP 7.0: sem `private const` (só `const` no nível da classe).
+    // ✅ Constantes para contratos extras
+    // PHP 7.0: sem `private const`, só `const` no nível da classe.
     const OFFSET_EXTRA  = 99000000;
     const TABELA_EXTRAS = 'supra_dataset_36_todos';
 
@@ -44,7 +44,7 @@ class ProcessoModel {
     }
 
     // ====================================================================
-    // ✅ NOVO: métodos auxiliares de contratos extras
+    // ✅ Métodos auxiliares de contratos extras
     // ====================================================================
 
     private function isContratoExtra($id) {
@@ -63,7 +63,6 @@ class ProcessoModel {
             ");
             $rows = $stmt->fetchAll() ?: [];
 
-            // ✅ NOVO: remove extras cujo instrumento já existe na rdci
             $numerosRdci = $this->pdo->query("
                 SELECT DISTINCT instrumento
                 FROM contratos_rdci
@@ -81,7 +80,6 @@ class ProcessoModel {
             });
             $rows = array_values($rows);
 
-            // aplica offset nos IDs (extras ficam 99.000.000+)
             foreach ($rows as &$r) {
                 $r['id'] = (int)$r['id'] + self::OFFSET_EXTRA;
             }
@@ -102,13 +100,31 @@ class ProcessoModel {
         return null;
     }
 
+    private function resolverInstrumentoPorContratoId($contratoId) {
+        if (empty($contratoId)) return null;
+
+        if ($this->isContratoExtra($contratoId)) {
+            $idReal = (int)$contratoId - self::OFFSET_EXTRA;
+            try {
+                $stmt = $this->pdo->prepare("SELECT instrumento FROM " . self::TABELA_EXTRAS . " WHERE id = ?");
+                $stmt->execute([$idReal]);
+                $inst = $stmt->fetchColumn();
+                return $inst !== false ? $inst : null;
+            } catch (Exception $e) {
+                return null;
+            }
+        }
+
+        $stmt = $this->pdo->prepare("SELECT instrumento FROM contratos_rdci WHERE id = ?");
+        $stmt->execute([$contratoId]);
+        $inst = $stmt->fetchColumn();
+        return $inst !== false ? $inst : null;
+    }
+
     // ====================================================================
     // FIM dos métodos auxiliares
     // ====================================================================
 
-    /**
-     * ✅ Retorna o nome do status (em MAIÚSCULO, sem espaços extras) ou '' se não achar
-     */
     private function getNomeStatus($status_id) {
         if (empty($status_id)) return '';
         $stmt = $this->pdo->prepare("SELECT nome FROM status_processo WHERE id = ?");
@@ -117,32 +133,18 @@ class ProcessoModel {
         return $nome ? strtoupper(trim($nome)) : '';
     }
 
-    /**
-     * ✅ Limpa data_revisao / data_assinatura de acordo com o status
-     */
     private function normalizarDatasCondicionais(&$dados) {
         $statusNome = $this->getNomeStatus($dados['status_id'] ?? null);
-
-        if ($statusNome !== 'REVISADO') {
-            $dados['data_revisao'] = null;
-        }
-        if ($statusNome !== 'ASSINADO') {
-            $dados['data_assinatura'] = null;
-        }
+        if ($statusNome !== 'REVISADO')  { $dados['data_revisao']    = null; }
+        if ($statusNome !== 'ASSINADO')  { $dados['data_assinatura'] = null; }
     }
 
-    /**
-     * ✅ Retorna a data de hoje com hora zerada (00:00:00).
-     */
     private function hojeZerado() {
         $d = new DateTime();
         $d->setTime(0, 0, 0);
         return $d;
     }
 
-    /**
-     * ✅ Converte uma data (Y-m-d) em DateTime com hora zerada.
-     */
     private function dataZerada($data) {
         $d = new DateTime($data);
         $d->setTime(0, 0, 0);
@@ -151,30 +153,77 @@ class ProcessoModel {
 
     /**
      * Busca processos com paginação e filtros
+     *
+     * ✅ Correções acumuladas:
+     *  1) Sentinela "-1" (equipe/responsavel) → força filtro vazio
+     *  2) Filtro `contrato` por instrumento (RDCI) e por ID exato (extras)
+     *  3) Filtro `status` independe de `assunto`
+     *  4) Filtro `providencia` aplicado
+     *  5) ✅ NOVO: `contrato_num` prioriza `contrato_extra_numero` (coluna nova),
+     *     com fallback legado via offset — e o filtro de contrato extra cobre
+     *     tanto a coluna nova quanto o offset antigo.
      */
     public function getDadosHome($filtros, $pagina = 1, $porPagina = 20) {
         $offset = ($pagina - 1) * $porPagina;
 
+        // ✅ Sentinela "-1" = usuário removeu o default
+        foreach (['equipe', 'responsavel'] as $k) {
+            if (isset($_GET[$k]) && (string)$_GET[$k] === '-1') {
+                $filtros[$k] = '';
+            }
+            if (isset($filtros[$k]) && (string)$filtros[$k] === '-1') {
+                $filtros[$k] = '';
+            }
+        }
+
         $where = "WHERE 1=1";
         $params = [];
 
-        if (!empty($filtros['equipe'])) {
+        if (!empty($filtros['equipe']) && (string)$filtros['equipe'] !== '-1') {
             $where .= " AND e.id = ?";
             $params[] = $filtros['equipe'];
         }
-        if (!empty($filtros['responsavel'])) {
+        if (!empty($filtros['responsavel']) && (string)$filtros['responsavel'] !== '-1') {
             $where .= " AND rp.id = ?";
             $params[] = $filtros['responsavel'];
         }
-        if (!empty($filtros['contrato'])) {
-            $where .= " AND r.id = ?";
-            $params[] = $filtros['contrato'];
+
+        // ============================================================
+        // ✅ Filtro contrato: por instrumento (RDCI) e por ID exato (extras)
+        //    Extras agora podem chegar como:
+        //      - ID offsetado legado (p.contrato_id = id + 99000000), OU
+        //      - contrato_extra_numero = instrumento (novo padrão)
+        // ============================================================
+        if (!empty($filtros['contrato']) && (string)$filtros['contrato'] !== '-1') {
+            $contratoFiltroId = (int)$filtros['contrato'];
+            $instrumento = $this->resolverInstrumentoPorContratoId($contratoFiltroId);
+
+            if ($instrumento !== null && $instrumento !== '') {
+                if ($this->isContratoExtra($contratoFiltroId)) {
+                    $where .= " AND (
+                        p.contrato_extra_numero = ?
+                        OR p.contrato_id IN (
+                            SELECT id + " . self::OFFSET_EXTRA . "
+                            FROM " . self::TABELA_EXTRAS . "
+                            WHERE instrumento = ?
+                        )
+                    )";
+                    $params[] = $instrumento;
+                    $params[] = $instrumento;
+                } else {
+                    $where .= " AND r.instrumento = ?";
+                    $params[] = $instrumento;
+                }
+            } else {
+                $where .= " AND 1=0";
+            }
         }
-        if (!empty($filtros['tipo'])) {
+
+        if (!empty($filtros['tipo']) && (string)$filtros['tipo'] !== '-1') {
             $where .= " AND t.id = ?";
             $params[] = $filtros['tipo'];
         }
-        if (!empty($filtros['uf'])) {
+        if (!empty($filtros['uf']) && $filtros['uf'] !== '-') {
             if ($filtros['uf'] === 'GO/DF') {
                 $where .= " AND p.uf IN ('GO','DF')";
             } else {
@@ -191,21 +240,25 @@ class ProcessoModel {
             $params[] = "%" . $filtros['processo'] . "%";
         }
 
-        $modoAssunto = !empty($filtros['assunto']);
-        if ($modoAssunto) {
+        if (!empty($filtros['assunto'])) {
             $where .= " AND p.assunto LIKE ?";
             $params[] = "%" . $filtros['assunto'] . "%";
-        } else {
-            if (!empty($filtros['status'])) {
-                $where .= " AND s.id = ?";
-                $params[] = $filtros['status'];
-            } else {
-                $where .= " AND (s.nome NOT IN ('Assinado', 'Concluído') OR s.nome IS NULL)";
-            }
+        }
+
+        if (!empty($filtros['status']) && (string)$filtros['status'] !== '-1') {
+            $where .= " AND s.id = ?";
+            $params[] = $filtros['status'];
+        } elseif (empty($filtros['assunto'])) {
+            $where .= " AND (s.nome NOT IN ('Assinado', 'Concluído') OR s.nome IS NULL)";
+        }
+
+        if (!empty($filtros['providencia'])) {
+            $where .= " AND p.providencia LIKE ?";
+            $params[] = "%" . $filtros['providencia'] . "%";
         }
 
         $ordem = "p.prazo ASC";
-        if (!empty($filtros['status'])) {
+        if (!empty($filtros['status']) && (string)$filtros['status'] !== '-1') {
             $stmtStatus = $this->pdo->prepare("SELECT nome FROM status_processo WHERE id = ?");
             $stmtStatus->execute([$filtros['status']]);
             $nomeStatus = $stmtStatus->fetchColumn();
@@ -215,7 +268,6 @@ class ProcessoModel {
         }
         $ordem = "CASE WHEN p.prazo IS NULL THEN 1 ELSE 0 END, " . $ordem;
 
-        // ✅ JOIN com contratos_rdci (fonte é a base RDCI)
         $sql = "SELECT p.*, 
                        r.instrumento AS contrato_num,
                        e.nome AS equipe_nome,
@@ -254,17 +306,18 @@ class ProcessoModel {
             $stmt->execute([$p['id']]);
             $p['total_comentarios'] = (int) $stmt->fetchColumn();
 
-            // ✅ NOVO: preenche contrato_num quando for contrato extra
-            if (empty($p['contrato_num'])) {
+            // ✅ Preenche contrato_num a partir da coluna nova (extras),
+            //    com fallback legado via offset em contrato_id.
+            if (empty($p['contrato_num']) && !empty($p['contrato_extra_numero'])) {
+                $p['contrato_num'] = $p['contrato_extra_numero'];
+            }
+            if (empty($p['contrato_num']) && !empty($p['contrato_id'])) {
                 $extra = $this->getNumeroContratoExtra($p['contrato_id']);
                 if ($extra) $p['contrato_num'] = $extra;
             }
         }
         unset($p);
 
-        // ============================================================
-        // ✅ CONTADORES — não marca "vence hoje" como atrasado
-        // ============================================================
         $totalProcessos  = count($processos);
         $contarFazer     = 0;
         $contarAtrasados = 0;
@@ -272,12 +325,9 @@ class ProcessoModel {
         $hoje = $this->hojeZerado();
 
         foreach ($processos as $p) {
-            // ---- A fazer ----
             if (($p['status_nome'] ?? '') == 'Em elaboração') {
                 $contarFazer++;
             }
-
-            // ---- Atrasados ----
             if (!empty($p['prazo']) && ($p['status_nome'] ?? '') != 'Assinado') {
                 $prazo = $this->dataZerada($p['prazo']);
                 if ($prazo < $hoje) {
@@ -290,7 +340,6 @@ class ProcessoModel {
         $responsaveis = $this->pdo->query("SELECT id, nome FROM responsaveis ORDER BY nome")->fetchAll();
         $statuses = $this->pdo->query("SELECT id, nome FROM status_processo ORDER BY nome")->fetchAll();
 
-        // ✅ Contratos para filtro — DISTINCT por instrumento
         $contratos = $this->pdo->query("
             SELECT MIN(id) AS id, instrumento AS numero 
             FROM contratos_rdci 
@@ -298,6 +347,18 @@ class ProcessoModel {
             GROUP BY instrumento 
             ORDER BY instrumento
         ")->fetchAll();
+
+        $vistos = [];
+        foreach ($contratos as $c) {
+            $vistos[strtoupper(trim($c['numero']))] = true;
+        }
+        foreach ($this->getContratosExtras() as $e) {
+            $key = strtoupper(trim($e['numero']));
+            if (!isset($vistos[$key])) {
+                $contratos[] = ['id' => $e['id'], 'numero' => $e['numero']];
+                $vistos[$key] = true;
+            }
+        }
 
         $tipos = $this->pdo->query("SELECT id, nome FROM tipos ORDER BY nome")->fetchAll();
         $ufs = $this->pdo->query("SELECT DISTINCT uf FROM processos ORDER BY uf")->fetchAll(PDO::FETCH_COLUMN);
@@ -321,10 +382,6 @@ class ProcessoModel {
         ];
     }
 
-    /**
-     * ✅ FONTE: contratos_rdci (dataset 26) + supra_dataset_36_todos (extras)
-     *    DISTINCT por instrumento (agrupa múltiplos subtrechos em uma linha só)
-     */
     public function getTodosContratos() {
         $sql = "SELECT MIN(id)              AS id,
                        instrumento          AS numero,
@@ -340,7 +397,6 @@ class ProcessoModel {
         $stmt->execute();
         $contratos = $stmt->fetchAll();
 
-        // ✅ Mescla com contratos extras (IDs offsetados em 99.000.000)
         return array_merge($contratos, $this->getContratosExtras());
     }
 
@@ -371,16 +427,12 @@ class ProcessoModel {
         ];
     }
 
-    /**
-     * ✅ FONTE: contratos_rdci + supra_dataset_36_todos (extras)
-     *    DISTINCT por instrumento
-     *    PHP 7.0: closures normais no lugar de arrow functions.
-     */
     public function getContratosPorUF($uf) {
         $where = '';
         $params = [];
         if (!empty($uf) && $uf !== '-') {
-            if ($uf === 'GO/DF') {
+            // GO, DF e GO/DF são tratados como o mesmo grupo (o banco guarda GO e DF
+            if ($uf === 'GO/DF' || $uf === 'GO' || $uf === 'DF') {
                 $where = "AND uf IN ('GO','DF')";
             } else {
                 $where = "AND uf = ?";
@@ -403,7 +455,6 @@ class ProcessoModel {
         $stmt->execute($params);
         $contratos = $stmt->fetchAll();
 
-        // ✅ Mescla com contratos extras (respeitando filtro de UF)
         $extras = $this->getContratosExtras();
         if (!empty($uf) && $uf !== '-') {
             if ($uf === 'GO/DF') {
@@ -462,9 +513,6 @@ class ProcessoModel {
         ];
     }
 
-    /**
-     * Calcula o prazo com base no tipo e data de entrada
-     */
     private function calcularPrazo($tipo_id, $data_entrada) {
         if (empty($data_entrada)) {
             return null;
@@ -485,7 +533,9 @@ class ProcessoModel {
     }
 
     /**
-     * Salva um novo processo, calculando o prazo se necessário
+     * Salva um novo processo.
+     * ✅ Contratos extras são gravados em `contrato_extra_numero` (string) e
+     *    `contrato_id` fica NULL (protege a FK processos_ibfk_1).
      */
     public function salvarProcesso($dados) {
         $numero_processo = trim($dados['numero_processo'] ?? '');
@@ -501,56 +551,67 @@ class ProcessoModel {
         $uf = $dados['uf'] ?? '';
         $br = $dados['br'] ?? '';
         $contrato_id_db = ($contrato_id === '-' || $contrato_id === '') ? null : $contrato_id;
+        $contrato_extra_numero = null;
 
-        // ✅ Busca UF e BR — rdci primeiro, extra como fallback
         if (!empty($contrato_id_db)) {
-            $contrato = null;
-
-            $stmt = $this->pdo->prepare("SELECT uf, br FROM contratos_rdci WHERE id = ?");
-            $stmt->execute([$contrato_id_db]);
-            $contrato = $stmt->fetch();
-
-            if (!$contrato && $this->isContratoExtra($contrato_id_db)) {
+            if ($this->isContratoExtra($contrato_id_db)) {
+                // Extra: grava número na coluna dedicada e zera contrato_id
                 $idReal = (int)$contrato_id_db - self::OFFSET_EXTRA;
-                $stmt = $this->pdo->prepare("SELECT uf, br FROM " . self::TABELA_EXTRAS . " WHERE id = ?");
+                $stmt = $this->pdo->prepare("SELECT uf, br, instrumento FROM " . self::TABELA_EXTRAS . " WHERE id = ?");
                 $stmt->execute([$idReal]);
                 $contrato = $stmt->fetch();
-            }
-
-            if ($contrato && !empty($contrato['uf'])) {
-                $uf = $contrato['uf'];
+                if ($contrato) {
+                    if (!empty($contrato['uf'])) {
+                        $uf = $contrato['uf'];
+                        $br = $contrato['br'];
+                    }
+                    $contrato_extra_numero = $contrato['instrumento'];
+                }
+                $contrato_id_db = null; // protege a FK
+            } else {
+                // RDCI normal
+                $stmt = $this->pdo->prepare("SELECT uf, br FROM contratos_rdci WHERE id = ?");
+                $stmt->execute([$contrato_id_db]);
+                $contrato = $stmt->fetch();
+                if ($contrato && !empty($contrato['uf'])) {
+                $ufContrato = $contrato['uf'];
+                // GO e DF são guardados individualmente em contratos_rdci.uf,
+                // mas o processo guarda o agrupamento 'GO/DF' (que é o valor da UI).
+                if ($ufContrato === 'GO' || $ufContrato === 'DF') $ufContrato = 'GO/DF';
+                $uf = $ufContrato;
                 $br = $contrato['br'];
+            }
             }
         }
 
         $cadastrado_sima = isset($dados['cadastrado_sima']) && $dados['cadastrado_sima'] == 1 ? 1 : 0;
 
-        // 🔥 LOG: inserir
         $usuario_id = $_SESSION['usuario_id'] ?? null;
         $usuario_nome = $_SESSION['usuario_nome'] ?? 'Sistema';
         if ($usuario_id) {
             $logDados = [
-                'numero_processo' => $numero_processo,
-                'assunto' => $dados['assunto'] ?? '',
-                'equipe_id' => $dados['equipe_id'] ?? null,
-                'responsavel_id' => $dados['responsavel_id'] ?? null,
-                'status_id' => $dados['status_id'] ?? null,
-                'tipo_id' => $dados['tipo_id'] ?? null,
-                'data_entrada' => $dados['data_entrada'] ?? null,
-                'prazo' => $prazo,
-                'contrato_id' => $contrato_id_db,
-                'uf' => $uf,
-                'br' => $br,
-                'cadastrado_sima' => $cadastrado_sima,
-                'providencia' => $dados['providencia'] ?? '',
-                'observacoes' => $dados['observacoes'] ?? '',
-                'sei_recebido' => $dados['sei_recebido'] ?? '',
-                'sei_criado_1' => $dados['sei_criado_1'] ?? '',
-                'sei_criado_2' => $dados['sei_criado_2'] ?? '',
-                'sei_criado_3' => $dados['sei_criado_3'] ?? '',
-                'tem_prazo' => isset($dados['tem_prazo']) ? 1 : 0,
-                'data_revisao' => $dados['data_revisao'] ?? null,
-                'data_assinatura' => $dados['data_assinatura'] ?? null,
+                'numero_processo'        => $numero_processo,
+                'assunto'                => $dados['assunto'] ?? '',
+                'equipe_id'              => $dados['equipe_id'] ?? null,
+                'responsavel_id'         => $dados['responsavel_id'] ?? null,
+                'status_id'              => $dados['status_id'] ?? null,
+                'tipo_id'                => $dados['tipo_id'] ?? null,
+                'data_entrada'           => $dados['data_entrada'] ?? null,
+                'prazo'                  => $prazo,
+                'contrato_id'            => $contrato_id_db,
+                'contrato_extra_numero'  => $contrato_extra_numero,
+                'uf'                     => $uf,
+                'br'                     => $br,
+                'cadastrado_sima'        => $cadastrado_sima,
+                'providencia'            => $dados['providencia'] ?? '',
+                'observacoes'            => $dados['observacoes'] ?? '',
+                'sei_recebido'           => $dados['sei_recebido'] ?? '',
+                'sei_criado_1'           => $dados['sei_criado_1'] ?? '',
+                'sei_criado_2'           => $dados['sei_criado_2'] ?? '',
+                'sei_criado_3'           => $dados['sei_criado_3'] ?? '',
+                'tem_prazo'              => isset($dados['tem_prazo']) ? 1 : 0,
+                'data_revisao'           => $dados['data_revisao'] ?? null,
+                'data_assinatura'        => $dados['data_assinatura'] ?? null,
             ];
             $this->logModel->registrar(
                 $usuario_id,
@@ -563,11 +624,12 @@ class ProcessoModel {
             );
         }
 
-        $sql = "INSERT INTO processos (contrato_id, numero_processo, assunto, equipe_id, responsavel_id, status_id, tipo_id, data_entrada, prazo, data_revisao, data_assinatura, sei_recebido, sei_criado_1, sei_criado_2, sei_criado_3, tem_prazo, cadastrado_sima, providencia, observacoes, uf, br, criado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        $sql = "INSERT INTO processos (contrato_id, contrato_extra_numero, numero_processo, assunto, equipe_id, responsavel_id, status_id, tipo_id, data_entrada, prazo, data_revisao, data_assinatura, sei_recebido, sei_criado_1, sei_criado_2, sei_criado_3, tem_prazo, cadastrado_sima, providencia, observacoes, uf, br, criado_por) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             $contrato_id_db,
+            $contrato_extra_numero,
             $numero_processo,
             $dados['assunto'] ?? '',
             $dados['equipe_id'] ?: null,
@@ -593,7 +655,8 @@ class ProcessoModel {
     }
 
     /**
-     * Atualiza um processo existente, calculando o prazo se necessário
+     * Atualiza processo existente.
+     * ✅ Mesmo tratamento de extras do salvarProcesso().
      */
     public function atualizarProcesso($id, $dados) {
         $numero_processo = trim($dados['numero_processo'] ?? '');
@@ -614,56 +677,61 @@ class ProcessoModel {
         $uf = $dados['uf'] ?? '';
         $br = $dados['br'] ?? '';
         $contrato_id_db = ($contrato_id === '-' || $contrato_id === '') ? null : $contrato_id;
+        $contrato_extra_numero = null;
 
-        // ✅ Busca UF e BR — rdci primeiro, extra como fallback
         if (!empty($contrato_id_db)) {
-            $contrato = null;
-
-            $stmt = $this->pdo->prepare("SELECT uf, br FROM contratos_rdci WHERE id = ?");
-            $stmt->execute([$contrato_id_db]);
-            $contrato = $stmt->fetch();
-
-            if (!$contrato && $this->isContratoExtra($contrato_id_db)) {
+            if ($this->isContratoExtra($contrato_id_db)) {
                 $idReal = (int)$contrato_id_db - self::OFFSET_EXTRA;
-                $stmt = $this->pdo->prepare("SELECT uf, br FROM " . self::TABELA_EXTRAS . " WHERE id = ?");
+                $stmt = $this->pdo->prepare("SELECT uf, br, instrumento FROM " . self::TABELA_EXTRAS . " WHERE id = ?");
                 $stmt->execute([$idReal]);
                 $contrato = $stmt->fetch();
-            }
-
-            if ($contrato && !empty($contrato['uf'])) {
-                $uf = $contrato['uf'];
-                $br = $contrato['br'];
+                if ($contrato) {
+                    if (!empty($contrato['uf'])) {
+                        $uf = $contrato['uf'];
+                        $br = $contrato['br'];
+                    }
+                    $contrato_extra_numero = $contrato['instrumento'];
+                }
+                $contrato_id_db = null;
+            } else {
+                $stmt = $this->pdo->prepare("SELECT uf, br FROM contratos_rdci WHERE id = ?");
+                $stmt->execute([$contrato_id_db]);
+                $contrato = $stmt->fetch();
+                if ($contrato && !empty($contrato['uf'])) {
+                    $uf = $contrato['uf'];
+                    $br = $contrato['br'];
+                }
             }
         }
 
         $cadastrado_sima = isset($dados['cadastrado_sima']) && $dados['cadastrado_sima'] == 1 ? 1 : 0;
 
-        // 🔥 LOG: atualizar
         $usuario_id = $_SESSION['usuario_id'] ?? null;
         $usuario_nome = $_SESSION['usuario_nome'] ?? 'Sistema';
         if ($usuario_id) {
             $logDadosNovos = [
-                'numero_processo' => $numero_processo,
-                'assunto' => $dados['assunto'] ?? '',
-                'equipe_id' => $dados['equipe_id'] ?? null,
-                'responsavel_id' => $dados['responsavel_id'] ?? null,
-                'status_id' => $dados['status_id'] ?? null,
-                'tipo_id' => $dados['tipo_id'] ?? null,
-                'data_entrada' => $dados['data_entrada'] ?? null,
-                'prazo' => $prazo,
-                'contrato_id' => $contrato_id_db,
-                'uf' => $uf,
-                'br' => $br,
-                'cadastrado_sima' => $cadastrado_sima,
-                'providencia' => $dados['providencia'] ?? '',
-                'observacoes' => $dados['observacoes'] ?? '',
-                'sei_recebido' => $dados['sei_recebido'] ?? '',
-                'sei_criado_1' => $dados['sei_criado_1'] ?? '',
-                'sei_criado_2' => $dados['sei_criado_2'] ?? '',
-                'sei_criado_3' => $dados['sei_criado_3'] ?? '',
-                'tem_prazo' => isset($dados['tem_prazo']) ? 1 : 0,
-                'data_revisao' => $dados['data_revisao'] ?? null,
-                'data_assinatura' => $dados['data_assinatura'] ?? null,
+                'numero_processo'        => $numero_processo,
+                'assunto'                => $dados['assunto'] ?? '',
+                'equipe_id'              => $dados['equipe_id'] ?? null,
+                'responsavel_id'         => $dados['responsavel_id'] ?? null,
+                'status_id'              => $dados['status_id'] ?? null,
+                'tipo_id'                => $dados['tipo_id'] ?? null,
+                'data_entrada'           => $dados['data_entrada'] ?? null,
+                'prazo'                  => $prazo,
+                'contrato_id'            => $contrato_id_db,
+                'contrato_extra_numero'  => $contrato_extra_numero,
+                'uf'                     => $uf,
+                'br'                     => $br,
+                'cadastrado_sima'        => $cadastrado_sima,
+                'providencia'            => $dados['providencia'] ?? '',
+                'observacoes'            => $dados['observacoes'] ?? '',
+                'sei_recebido'           => $dados['sei_recebido'] ?? '',
+                'sei_criado_1'           => $dados['sei_criado_1'] ?? '',
+                'sei_criado_2'           => $dados['sei_criado_2'] ?? '',
+                'sei_criado_3'           => $dados['sei_criado_3'] ?? '',
+                'tem_prazo'              => isset($dados['tem_prazo']) ? 1 : 0,
+                'data_revisao'           => $dados['data_revisao'] ?? null,
+                'data_assinatura'        => $dados['data_assinatura'] ?? null,
             ];
             $this->logModel->registrar(
                 $usuario_id,
@@ -676,11 +744,12 @@ class ProcessoModel {
             );
         }
 
-        $sql = "UPDATE processos SET contrato_id = ?, numero_processo = ?, assunto = ?, equipe_id = ?, responsavel_id = ?, status_id = ?, tipo_id = ?, data_entrada = ?, prazo = ?, data_revisao = ?, data_assinatura = ?, sei_recebido = ?, sei_criado_1 = ?, sei_criado_2 = ?, sei_criado_3 = ?, tem_prazo = ?, cadastrado_sima = ?, providencia = ?, observacoes = ?, uf = ?, br = ? WHERE id = ?";
+        $sql = "UPDATE processos SET contrato_id = ?, contrato_extra_numero = ?, numero_processo = ?, assunto = ?, equipe_id = ?, responsavel_id = ?, status_id = ?, tipo_id = ?, data_entrada = ?, prazo = ?, data_revisao = ?, data_assinatura = ?, sei_recebido = ?, sei_criado_1 = ?, sei_criado_2 = ?, sei_criado_3 = ?, tem_prazo = ?, cadastrado_sima = ?, providencia = ?, observacoes = ?, uf = ?, br = ? WHERE id = ?";
 
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             $contrato_id_db,
+            $contrato_extra_numero,
             $numero_processo,
             $dados['assunto'] ?? '',
             $dados['equipe_id'] ?: null,
@@ -706,7 +775,6 @@ class ProcessoModel {
     }
 
     public function getProcessoCompleto($id) {
-        // ✅ JOIN com contratos_rdci
         $sql = "SELECT p.*, 
                        r.instrumento AS contrato_num, 
                        e.nome AS equipe_nome, 
@@ -724,8 +792,10 @@ class ProcessoModel {
         $stmt->execute([$id]);
         $row = $stmt->fetch();
 
-        // ✅ NOVO: preenche contrato_num quando for contrato extra
-        if ($row && empty($row['contrato_num'])) {
+        if ($row && empty($row['contrato_num']) && !empty($row['contrato_extra_numero'])) {
+            $row['contrato_num'] = $row['contrato_extra_numero'];
+        }
+        if ($row && empty($row['contrato_num']) && !empty($row['contrato_id'])) {
             $extra = $this->getNumeroContratoExtra($row['contrato_id']);
             if ($extra) $row['contrato_num'] = $extra;
         }
@@ -767,18 +837,12 @@ class ProcessoModel {
         }
     }
 
-    /**
-     * ✅ Retorna dados do contrato RDCI pelo ID (usado no modal Info Contrato)
-     *    Se não achar na RDCI, tenta na tabela de extras (desfazendo o offset)
-     */
     public function getContratoInfo($contrato_id) {
-        // 1ª tentativa: rdci (query original, intacta)
         $stmt = $this->pdo->prepare("SELECT * FROM contratos_rdci WHERE id = ?");
         $stmt->execute([$contrato_id]);
         $row = $stmt->fetch();
         if ($row) return $row;
 
-        // 2ª tentativa: extra (desfazendo o offset)
         if ($this->isContratoExtra($contrato_id)) {
             $idReal = (int)$contrato_id - self::OFFSET_EXTRA;
             try {

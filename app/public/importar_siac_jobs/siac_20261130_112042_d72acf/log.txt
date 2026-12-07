@@ -1,0 +1,13 @@
+[2026-11-30 11:20:42] INICIANDO JOB siac_20261130_112042_d72acf
+[modo] TESTE (1 contrato: 00 00083/2017)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_siac_isabella.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_112042_d72acf/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_112042_d72acf/saida" --job="siac_20261130_112042_d72acf" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-11-30 11:20:42] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[11:20:42] [spawn] job siac_20261130_112042_d72acf, 1 contratos (headless=NAO)
+[11:20:42] [driver] iniciando porta 4458
+[11:20:43] [driver] pronto

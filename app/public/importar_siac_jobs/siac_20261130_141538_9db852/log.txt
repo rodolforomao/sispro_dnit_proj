@@ -1,0 +1,32 @@
+[2026-11-30 14:15:38] INICIANDO JOB siac_20261130_141538_9db852
+[modo] TESTE (1 contrato: 00 00083/2017)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_siac_isabella.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_141538_9db852/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261130_141538_9db852/saida" --job="siac_20261130_141538_9db852" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-11-30 14:15:38] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[14:15:39] [spawn] job siac_20261130_141538_9db852, 1 contratos (headless=NAO)
+[14:15:39] [driver] iniciando porta 4921
+[14:15:39] [driver] pronto
+[14:15:41] [sess] criada, headless=NAO
+[14:15:41] ══════════════════════════════════════
+[14:15:41] [login] iniciando (3 tentativas se necessario)
+[14:15:41] [login] --- tentativa 1/3 ---
+[14:15:43] [login]   JS pronto=SIM {"ready":true,"form":true,"encriptar":true}
+[14:15:45] [login]   encriptarEnviar: OK
+[14:15:46] [login]   OK (conteudo) em ~1s
+[14:15:46] ══════════════════════════════════════
+[14:15:46] [valid] abrindo pagina de relatorio...
+[14:15:48] [valid] pronto em 0s
+[14:15:48] ══════════════════════════════════════
+[14:15:48] [loop] iniciando 1 contratos
+[14:15:48] [0/1] 00 00083/2017 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[14:15:56]     -> gerando PDF...
+[14:16:03]     -> parse PDF...
+[14:16:03]     -> 115 medicoes parseadas
+[14:16:03]     -> 115 medicao(oes) inserida(s)
+[14:16:03] ══════════════════════════════════════
+[14:16:03] [fim] 115 medicoes inseridas, 0 ignorados, 24s total

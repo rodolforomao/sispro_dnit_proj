@@ -1,0 +1,13 @@
+[2026-11-24 15:25:42] INICIANDO JOB dados_20261124_152542_73159f
+[modo] TESTE (1 contrato: 00 00563/2024)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_dados_contratos_isa.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_dados_jobs/dados_20261124_152542_73159f/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_dados_jobs/dados_20261124_152542_73159f/saida" --job="dados_20261124_152542_73159f" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-11-24 15:25:42] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[15:25:42] [spawn] job dados_20261124_152542_73159f, 1 contratos (headless=NAO)
+[15:25:42] [driver] iniciando porta 4896
+[15:25:43] [driver] pronto

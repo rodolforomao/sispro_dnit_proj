@@ -18,6 +18,8 @@ if (!file_exists($configFile)) {
 }
 require_once $configFile;
 
+require_once APP_PATH . '/Config/session_tracker.php';
+
 // ============================================================
 // 🔥 AUTO-SYNC — dispara importação no primeiro acesso do dia
 //    (roda em background, não atrasa o carregamento da página)

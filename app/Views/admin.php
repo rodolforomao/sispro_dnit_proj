@@ -98,7 +98,7 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
     <style>
         body { background: #f8f9fc; padding-top: 70px; }
-        .container-fluid { max-width: 1400px; }
+        .container-fluid { max-width: 100%; padding-left: 30px; padding-right: 30px; }
         .card { border: none; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); padding: 20px 25px; margin-bottom: 20px; background: #fff; }
         .badge-status { padding: 6px 12px; border-radius: 20px; font-weight: 500; }
         .table td { vertical-align: middle; }
@@ -162,6 +162,11 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
                     <i class="bi bi-file-earmark-spreadsheet"></i> Extrações
                 </a>
             <?php endif; ?>
+            <?php if ($isDev && is_file(APP_PATH . '/public/sincronizar_bancos_prod_dev_171126.php')): ?>
+                <a href="sincronizar_bancos_prod_dev_171126.php" class="btn btn-dark" title="Sincronizar banco DEV ↔ Produção">
+                    <i class="bi bi-arrow-left-right"></i> Sincronizar Banco
+                </a>
+            <?php endif; ?>
             <!-- ⬆️ FIM -->
 
             <a href="debug_supra_json.php" class="btn btn-warning" title="Inspecionar JSON da API do DataSet 36">
@@ -221,7 +226,7 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
         <div class="table-responsive">
             <table class="table table-hover">
                 <thead>
-                    <tr><th>Nome</th><th>Email</th><th>Nível</th><th>Status</th><th>Equipe</th><th class="setores-col">Setores</th><th class="text-center">Ações</th></tr>
+                    <tr><th>Nome</th><th>Email</th><th>Nível</th><th>Status</th><th title="Último acesso real (abertura de página autenticada)">Último acesso</th><th>Equipe</th><th class="setores-col">Setores</th><th class="text-center">Ações</th></tr>
                 </thead>
                 <tbody>
                     <?php foreach ($todosAdmin as $u): ?>
@@ -234,6 +239,13 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
                             $status_class = $u['status'] === 'ativo' ? 'success' : ($u['status'] === 'inativo' ? 'danger' : 'warning');
                             ?>
                             <span class="badge bg-<?= $status_class ?> badge-status"><?= htmlspecialchars($status_map[$u['status']] ?? $u['status']) ?></span>
+                        </td>
+                        <td>
+                            <?php if (!empty($u['ultimo_acesso'])): ?>
+                                <?= date('d/m/Y H:i', strtotime($u['ultimo_acesso'])) ?>
+                            <?php else: ?>
+                                <span class="text-muted small">Nunca acessou</span>
+                            <?php endif; ?>
                         </td>
                         <td>
                             <?php

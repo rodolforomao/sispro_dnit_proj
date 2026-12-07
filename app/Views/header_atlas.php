@@ -1,5 +1,6 @@
 <?php
 // header_atlas.php - Barra superior fixa para o setor Atlas/Monitoramento
+require_once APP_PATH . '/Config/session_tracker.php';
 
 $usuario_nome = $_SESSION['usuario_nome'] ?? 'Usuário';
 $usuario_nivel = $_SESSION['usuario_nivel'] ?? 'usuario';

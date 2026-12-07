@@ -172,13 +172,16 @@ $mostrar_sima = false;
             flex-shrink: 0;
             white-space: nowrap;
         }
-        #divNomeUsual,
-        #divNomeUsual #nomeUsual {
+        #divNomeUsual {
             word-break: break-word;
             overflow-wrap: break-word;
             white-space: normal;
             max-width: 100%;
-            display: block;
+        }
+        #divNomeUsual #nomeUsual {
+            display: inline;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
     </style>
 </head>

@@ -1,0 +1,114 @@
+{
+    "status": "concluido",
+    "etapa": "concluido",
+    "progresso": 100,
+    "total": 324,
+    "processados": 324,
+    "medicoes_inseridas": 14586,
+    "contratos_ignorados": 20,
+    "ignorados_detalhe": [
+        {
+            "Contrato": "00 00262\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00265\/2026",
+            "Estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00267\/2026",
+            "Estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00299\/2026",
+            "Estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00326\/2026",
+            "Estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00377\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00463\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00484\/2025",
+            "Estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00692\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00813\/2012",
+            "Estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "01 00198\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "01 00512\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "05 00135\/2026",
+            "Estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "10 00001\/2026",
+            "Estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "11 00658\/2017",
+            "Estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "11 00824\/2025",
+            "Estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "12 00318\/2025",
+            "Estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "12 00575\/2026",
+            "Estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "12 00737\/2025",
+            "Estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "16 00361\/2026",
+            "Estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+            "Motivo": "Erro: Falha Contrato"
+        }
+    ],
+    "iniciado_em": "2026-12-02 11:04:46",
+    "finalizado_em": "2026-12-02 12:11:26",
+    "tempo_segundos": 4000
+}

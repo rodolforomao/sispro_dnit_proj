@@ -1,0 +1,17 @@
+PHP Warning:  Module "mysqli" is already loaded in Unknown on line 0
+PHP Warning:  Module "pdo_mysql" is already loaded in Unknown on line 0
+PHP Warning:  Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+🔄 Conectando à API (DataSet 38 - Lista Todos Instrumentos)...
+✅ Dados obtidos: 672 registros.
+
+✅ Importação concluída!
+Inseridos: 672
+Registros com 'nome_usual' preenchido: 627 de 672
+
+✅ Sincronização do Dataset 38 finalizada!

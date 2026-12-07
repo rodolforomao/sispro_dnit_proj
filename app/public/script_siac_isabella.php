@@ -310,8 +310,12 @@ $caps = ['capabilities'=>['alwaysMatch'=>[
 $sess = wdPost($driverUrl, '/session', $caps);
 $sid  = $sess['value']['sessionId'] ?? null;
 if (!$sid) {
+    $detalhe = json_encode($sess, JSON_UNESCAPED_UNICODE);
+    fwrite(STDERR, "[sess] falhou: $detalhe\n");
     proc_terminate($driverProc);
-    dbUpdate($pdo, $jobId, ['status'=>'erro','etapa'=>'spawn','erro'=>'Falha ao criar sessao','finalizado_em'=>date('Y-m-d H:i:s')]);
+    dbUpdate($pdo, $jobId, ['status'=>'erro','etapa'=>'spawn',
+        'erro'=>'Falha ao criar sessao: ' . $detalhe,
+        'finalizado_em'=>date('Y-m-d H:i:s')]);
     $jobFinalizado = true; exit(8);
 }
 

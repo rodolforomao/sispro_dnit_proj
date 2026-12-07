@@ -51,8 +51,10 @@ return [
     // Modelos
     'modelos' => ['controller' => 'ModeloController', 'method' => 'index'],
 
+
     // Links
     'links' => ['controller' => 'LinksController', 'method' => 'index'],
+    'comparar_bancos' => ['controller' => 'CompararBancosController','method' => 'index'],
 
     // ATLAS / MONITORAMENTO (setor separado)
     'home_atlas'                 => ['controller' => 'AtlasController', 'method' => 'index'],
@@ -87,6 +89,8 @@ return [
     'analise_orc/estimativa/salvar'         => ['controller' => 'AnaliseOrcController', 'method' => 'salvarEstimativa'],
     'analise_orc/planejado_analista/salvar' => ['controller' => 'AnaliseOrcController', 'method' => 'salvarPlanejadoAnalista'],
     'analise_orc/preferencia/salvar'        => ['controller' => 'AnaliseOrcController', 'method' => 'salvarPreferencia'],
+    'analise_orc/sintese/salvar'            => ['controller' => 'AnaliseOrcController', 'method' => 'salvarSintese'],
+    'analise_orc/sintese/reset'             => ['controller' => 'AnaliseOrcController', 'method' => 'resetSintese'],
 
     // RANKING
     'analise_orc_ranking'                   => ['controller' => 'AnaliseOrcController', 'method' => 'ranking'],

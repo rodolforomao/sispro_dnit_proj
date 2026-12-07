@@ -1,0 +1,13 @@
+{
+    "status": "concluido",
+    "etapa": "concluido",
+    "progresso": 100,
+    "total": 1,
+    "processados": 1,
+    "medicoes_inseridas": 37,
+    "contratos_ignorados": 0,
+    "ignorados_detalhe": [],
+    "iniciado_em": "2026-12-02 15:33:28",
+    "finalizado_em": "2026-12-02 15:33:48",
+    "tempo_segundos": 20
+}

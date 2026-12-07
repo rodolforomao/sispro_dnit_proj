@@ -101,7 +101,10 @@ class AnaliseOrcController
         $super     = $_GET['super'] ?? null;
         $exercicio = (int)($_GET['exercicio'] ?? $this->model->exercicioDisponivel() ?? date('Y'));
 
-        $lista = $this->model->contratosDaAcao($acaoId, $tipo, $super ?: null);
+        // NOVO: default = só DIRETA/DELEGADA. Para ver todos: ?so_reais=0
+        $soReais = !isset($_GET['so_reais']) || (string)$_GET['so_reais'] !== '0';
+
+        $lista = $this->model->contratosDaAcao($acaoId, $tipo, $super ?: null, $soReais);
 
         $out = [];
         foreach ($lista as $c) {
@@ -121,7 +124,23 @@ class AnaliseOrcController
         $exercicio = (int)($_GET['exercicio'] ?? $this->model->exercicioDisponivel() ?? date('Y'));
         $c = $this->model->contratoPorNumero($numero);
         if (!$c) { $this->json(['erro' => 'Contrato não encontrado'], 404); return; }
-        $this->json($this->calcularIndicadores($c, $exercicio));
+
+        $ind = $this->calcularIndicadores($c, $exercicio);
+
+        // Síntese — isolada em try/catch. Se der qualquer erro,
+        // o detalhe continua funcionando e a lista nunca é afetada.
+        try {
+            $ind['sintese_auto'] = $this->gerarSintese($ind, $exercicio);
+            $sinRow = $this->model->getSinteseContrato($numero);
+            $ind['sintese_editada']     = ($sinRow !== null);
+            $ind['sintese']             = $sinRow ? $sinRow['texto'] : $ind['sintese_auto'];
+            $ind['sintese_usuario']     = $sinRow ? $sinRow['usuario'] : null;
+            $ind['sintese_alterado_em'] = $sinRow ? date('d/m/Y H:i', strtotime($sinRow['alterado_em'])) : null;
+        } catch (Throwable $e) {
+            $ind['sintese_erro'] = $e->getMessage();
+        }
+
+        $this->json($ind);
     }
 
     public function medicoes()
@@ -139,11 +158,14 @@ class AnaliseOrcController
     {
         $this->requireLoginAjax();
         $exercicio = (int)($_GET['exercicio'] ?? $this->model->exercicioDisponivel() ?? date('Y'));
+        // NOVO: default = só DIRETA/DELEGADA. Para ver todos: ?so_reais=0
+        $soReais = !isset($_GET['so_reais']) || (string)$_GET['so_reais'] !== '0';
+
         try {
             $acoes = $this->model->acoes($exercicio);
             $todos = []; $vistos = [];
             foreach ($acoes as $a) {
-                $lista = $this->model->contratosDaAcao((string)$a['id'], null, null);
+                $lista = $this->model->contratosDaAcao((string)$a['id'], null, null, $soReais);
                 foreach ($lista as $c) {
                     $num = $c['numero'] ?? null;
                     if (!$num || isset($vistos[$num])) continue;
@@ -159,6 +181,7 @@ class AnaliseOrcController
                 'exercicio' => $exercicio,
                 'acoes'     => $acoes,
                 'contratos' => $todos,
+                'so_reais'  => $soReais,     // ← novo, útil p/ debug/UI
             ]);
         } catch (Throwable $e) {
             $this->json(['erro' => $e->getMessage()], 500);
@@ -172,11 +195,13 @@ class AnaliseOrcController
     {
         $this->requireLoginAjax();
         try {
+            // NOVO: contagem alinhada com o filtro do scraper (só DIRETA/DELEGADA)
             $st = $this->model->pdo()->query("
                 SELECT COUNT(DISTINCT instrumento)
                   FROM `supra_dataset_38_todos`
                  WHERE instrumento    IS NOT NULL AND instrumento    <> ''
                    AND unidade_manual IS NOT NULL AND unidade_manual <> ''
+                   AND LOWER(TRIM(tipo_contratacao)) IN ('delegada','direta')
             ");
             $total = (int)$st->fetchColumn();
         } catch (Throwable $e) { $total = 0; }
@@ -222,7 +247,6 @@ class AnaliseOrcController
         $inseridos = null;
         if (preg_match('/Inseridos:\s*(\d+)/i', $texto, $m)) $inseridos = (int)$m[1];
 
-        // PHP 7.0: strpos() !== false no lugar de str_contains()
         $sucesso = ($inseridos !== null && $inseridos >= 0)
                 || strpos($texto, 'Sincronização do Dataset 38 finalizada') !== false
                 || strpos($texto, 'Importação concluída') !== false;
@@ -262,10 +286,12 @@ class AnaliseOrcController
             return;
         }
         try {
+            // Filtro aplicado: só DIRETA/DELEGADA (mesma regra do front)
             $sql = "SELECT instrumento AS Contrato, unidade_manual AS Estado
                       FROM `supra_dataset_38_todos`
                      WHERE instrumento    IS NOT NULL AND instrumento    <> ''
                        AND unidade_manual IS NOT NULL AND unidade_manual <> ''
+                       AND LOWER(TRIM(tipo_contratacao)) IN ('delegada','direta')
                      GROUP BY instrumento, unidade_manual
                      ORDER BY instrumento";
             $contratos = $this->model->pdo()->query($sql)->fetchAll(PDO::FETCH_ASSOC);
@@ -274,7 +300,7 @@ class AnaliseOrcController
             return;
         }
         if (!$contratos) {
-            $this->json(['erro' => 'Nenhum contrato no Dataset 38. Atualize-o primeiro.'], 422);
+            $this->json(['erro' => 'Nenhum contrato DIRETA/DELEGADA no Dataset 38. Atualize-o primeiro.'], 422);
             return;
         }
 
@@ -302,7 +328,7 @@ class AnaliseOrcController
         $phpBin = $this->phpCliBinary();
         $cmd = '"' . $phpBin . '" "' . $scriptPath . '"'
              . ' --contratos="' . $contratosJson . '"'
-             . ' --output-dir="' . $jobDir . '/saida"'
+             . ' --output-dir="' . $jobDir . '/saida"' 
              . ' --job="' . $jobId . '"'
              . ' --config="' . $baseDir . '/config.php"';
 
@@ -405,7 +431,7 @@ class AnaliseOrcController
             if ($valor === null || $valor < 0) { $this->json(['erro' => 'Valor inválido.'], 422); return; }
             if ($justificativa === '') { $this->json(['erro' => 'Justificativa é obrigatória.'], 422); return; }
             if (mb_strlen($justificativa) > 500) { $this->json(['erro' => 'Justificativa deve ter no máximo 500 caracteres.'], 422); return; }
-            
+
             $c = $this->model->contratoPorNumero($contrato);
             if (!$c) { $this->json(['erro' => 'Contrato não encontrado'], 404); return; }
 
@@ -436,7 +462,7 @@ class AnaliseOrcController
             if ($valor === null || $valor < 0) { $this->json(['erro' => 'Valor inválido.'], 422); return; }
             if ($justificativa === '') { $this->json(['erro' => 'Justificativa é obrigatória.'], 422); return; }
             if (mb_strlen($justificativa) > 500) { $this->json(['erro' => 'Justificativa deve ter no máximo 500 caracteres.'], 422); return; }
-            
+
             $c = $this->model->contratoPorNumero($contrato);
             if (!$c) { $this->json(['erro' => 'Contrato não encontrado'], 404); return; }
 
@@ -463,6 +489,30 @@ class AnaliseOrcController
         $this->json(['ok' => true, 'campo' => $campo]);
     }
 
+    public function salvarSintese()
+    {
+        $this->requireLoginAjax();
+        $contrato = trim((string)($_POST['contrato'] ?? ''));
+        $texto    = trim((string)($_POST['texto'] ?? ''));
+        $usuario  = $_SESSION['usuario_nome'] ?? 'sistema';
+
+        if ($contrato === '') { $this->json(['erro' => 'contrato obrigatório'], 422); return; }
+        if ($texto === '')    { $this->json(['erro' => 'texto obrigatório'], 422); return; }
+        if (mb_strlen($texto) > 5000) { $this->json(['erro' => 'Texto muito longo (máx. 5000 caracteres).'], 422); return; }
+
+        $this->model->setSinteseContrato($contrato, $texto, $usuario);
+        $this->json(['ok' => true]);
+    }
+
+    public function resetSintese()
+    {
+        $this->requireLoginAjax();
+        $contrato = trim((string)($_POST['contrato'] ?? ''));
+        if ($contrato === '') { $this->json(['erro' => 'contrato obrigatório'], 422); return; }
+        $this->model->removerSinteseContrato($contrato);
+        $this->json(['ok' => true]);
+    }
+
     // =============================================================
     // HELPERS
     // =============================================================
@@ -485,7 +535,6 @@ class AnaliseOrcController
         foreach ($cands as $c) if (is_file($c)) return realpath($c);
         return $cands[0];
     }
-    // PHP 7.0: sem tipo de retorno (pode retornar null)
     private function edgedriverPath()
     {
         $appPath = defined('APP_PATH') ? APP_PATH : dirname(__DIR__);
@@ -507,6 +556,79 @@ class AnaliseOrcController
         $validas = array_reverse($validas);
         $soma = array_sum(array_column($validas, 'valor'));
         return ['valores' => $validas, 'media' => count($validas) > 0 ? $soma / count($validas) : 0.0];
+    }
+
+    // =============================================================
+    // SÍNTESE — helpers e gerador
+    // =============================================================
+    private function fmtMi(float $v): string
+    {
+        return number_format($v / 1000000, 2, ',', '.');
+    }
+
+    private function fmtMesAno(string $iso): string
+    {
+        $meses = [1=>'janeiro',2=>'fevereiro',3=>'março',4=>'abril',5=>'maio',6=>'junho',
+                  7=>'julho',8=>'agosto',9=>'setembro',10=>'outubro',11=>'novembro',12=>'dezembro'];
+        $t = strtotime($iso);
+        if (!$t) return $iso;
+        return $meses[(int)date('n', $t)] . '/' . date('Y', $t);
+    }
+
+    private function gerarSintese(array $c, int $exercicio): string
+    {
+        $disponivel  = (float)($c['disponivel_real']       ?? 0);
+        $necessario  = (float)($c['valor_necessario_ano']  ?? 0);
+        $gap         = max(0.0, $necessario - $disponivel);
+        $cobertura   = $c['cobertura_meses_raw'] ?? null;
+        $concluido   = !empty($c['concluido']) || (($c['status'] ?? '') === 'CONCLUIDO');
+        $dataFim     = $c['data_fim'] ?? null;
+        $hoje        = date('Y-m-d');
+        $aMedir      = (float)($c['a_medir_ate_fim']       ?? 0);
+        $aLiquidar   = (float)($c['a_liquidar_ate_fim']    ?? 0);
+        $saldoNaoLiq = (float)($c['saldo_medido_nao_liq']  ?? 0);
+        $temMedicao  = (float)($c['medido_acum'] ?? 0) > 0;
+        $temPlano    = empty($c['meses_faltantes']);
+
+        $fimNoExercicio = $dataFim
+            && (int)substr($dataFim, 0, 4) === $exercicio
+            && $dataFim > $hoje;
+        $temSaldoAQuitar = ($aLiquidar > 0.01) || ($saldoNaoLiq > 0.01);
+
+        if ($concluido) {
+            $fundamento = 'o saldo atualmente disponível de RAP e empenho, e que a obra já foi concluída';
+        } elseif ($necessario > 0 && $gap >= 0.30 * $necessario) {
+            $fundamento = 'os saldos disponíveis de RAP e empenhos, o crédito da ação orçamentária, '
+                        . 'o planejamento registrado no NPO, o histórico de medições e o atual ritmo de execução dos serviços';
+        } elseif ($dataFim && $dataFim > $hoje && $aMedir > 0.01) {
+            $fundamento = 'o saldo disponível de RAP e empenho, bem como a previsão de conclusão da obra no exercício de ' . $exercicio;
+        } else {
+            $fundamento = 'o saldo atualmente disponível de RAP e empenho, a análise de medições anteriores e o atual ritmo dos serviços';
+        }
+
+        if (!$temMedicao && !$temPlano && $necessario <= 0) {
+            $conclusao = 'não foi possível avaliar a suficiência orçamentária diante da ausência de dados de execução e de planejamento para o exercício de ' . $exercicio;
+        } elseif ($gap <= 0.01) {
+            $conclusao = 'que o valor disponível é suficiente para quitação das obrigações contratuais para o exercício de ' . $exercicio;
+        } elseif ($cobertura !== null && $cobertura < 2) {
+            $conclusao = 'a necessidade de aporte adicional de R$ ' . $this->fmtMi($gap) . ' mi '
+                       . 'para assegurar a continuidade da execução e o atendimento das obrigações até o encerramento do exercício de '
+                       . $exercicio . ', diante da insuficiência de recursos identificada para o mês subsequente';
+        } else {
+            $conclusao = 'a necessidade de aporte adicional de R$ ' . $this->fmtMi($gap) . ' mi '
+                       . 'para assegurar a continuidade dos serviços e a quitação das obrigações contratuais';
+        }
+
+        $sintese = 'Considerando ' . $fundamento . ', estima-se ' . $conclusao . '.';
+
+        if ($fimNoExercicio && $temSaldoAQuitar && $gap > 0.01) {
+            $sintese .= ' Entretanto, considerando que a conclusão contratual/vigência se encerra em '
+                      . $this->fmtMesAno($dataFim)
+                      . ', seria necessário R$ ' . $this->fmtMi($gap)
+                      . ' mi de empenho adicional para viabilizar a quitação do saldo contratual.';
+        }
+
+        return $sintese;
     }
 
     // =============================================================
@@ -538,7 +660,6 @@ class AnaliseOrcController
             if ($mr) $medidoPorMes[$mr] = (float)$r['valor_medido'];
         }
 
-        // PHP 7.0: closures no lugar de arrow functions; strpos === 0 no lugar de str_starts_with
         $medicoesAno = array_filter($medicoes, function($r) use ($exercicio, $hojeMes) {
             return strpos($r['mes_referencia'] ?? '', (string)$exercicio) === 0
                 && $r['mes_referencia'] <= $hojeMes;
@@ -672,7 +793,11 @@ class AnaliseOrcController
             if ($statusSiac === 'CONCLUIDO') $farol = 'CONCLUIDO';
         }
 
-        $valorNecessarioAno = $totalPlanejadoRestante + $pendenteNaoLiq;
+        if ($statusSiac === 'CONCLUIDO') {
+                $valorNecessarioAno = $pendenteNaoLiq;
+         } else {
+                $valorNecessarioAno = $totalPlanejadoRestante + $pendenteNaoLiq;
+         }
 
         $serie = $this->serieMensal(
             $medicoes, $liquidacoes, $planejamentoSupra,
@@ -696,6 +821,7 @@ class AnaliseOrcController
             'br'                       => $br,
             'empresa'                  => $empresa,
             'acoes'                    => $contrato['acoes'] ?? [],
+            'tipo_contratacao'         => $contrato['tipo_contratacao'] ?? null,   // ← NOVO
             'status'                   => $statusSiac,
             'concluido'                => $statusSiac === 'CONCLUIDO',
             'status_medicao'           => $statusMedicao,
@@ -873,7 +999,6 @@ class AnaliseOrcController
         return 'VERMELHO';
     }
 
-    // PHP 7.0: parâmetro $medidoAcumDs sem ?float (implicit nullable via default)
     private function performance(array $medicoes, array $plan, int $ano, float $mediaEstimada, bool $completa, $medidoAcumDs = null): array
     {
         $mesCorrente = (new DateTimeImmutable('first day of this month'))->format('Y-m-01');
@@ -927,6 +1052,7 @@ class AnaliseOrcController
 
         foreach ($reguaMeses as $m) {
             $isFuturo = ($m > $hojeMes);
+            $isAtivo  = in_array($m, $mesesAtivos, true);   // NOVO
 
             $temRegistroMes = !$isFuturo && array_key_exists($m, $medIdx);
             $medido         = $temRegistroMes ? (float)$medIdx[$m] : null;
@@ -935,20 +1061,31 @@ class AnaliseOrcController
             $planReal = array_key_exists($m, $plan) ? (float)$plan[$m] : null;
             $temPlano = $planReal !== null;
 
-            $estCalc = $media > 0 ? $media : null;
-            $estExib = $estCalc;
-            $estManual = null;
-            if (isset($estimativas[$m])) {
-                $estManual = $estimativas[$m];
-                $estExib   = $estManual['valor'];
-            }
-            $planExib = $temPlano ? $planReal : $estExib;
-
             $anaManual = $planejadosAnalista[$m] ?? null;
-            if ($anaManual !== null)                                      $planejadoAnalistaValor = $anaManual['valor'];
-            elseif ($temRegistroMes && $medido !== null)                  $planejadoAnalistaValor = $medido;
-            elseif ($estExib !== null)                                    $planejadoAnalistaValor = $estExib;
-            else                                                          $planejadoAnalistaValor = null;
+
+            // NOVO: fora da vigência do contrato → não estima, não preenche automático.
+            // Mantém apenas dados reais (NPO histórico) e override manual do analista.
+            if (!$isAtivo) {
+                $estCalc   = null;
+                $estExib   = null;
+                $estManual = null;
+                $planExib  = $temPlano ? $planReal : null;
+                $planejadoAnalistaValor = ($anaManual !== null) ? $anaManual['valor'] : null;
+            } else {
+                $estCalc = $media > 0 ? $media : null;
+                $estExib = $estCalc;
+                $estManual = null;
+                if (isset($estimativas[$m])) {
+                    $estManual = $estimativas[$m];
+                    $estExib   = $estManual['valor'];
+                }
+                $planExib = $temPlano ? $planReal : $estExib;
+
+                if ($anaManual !== null)                                      $planejadoAnalistaValor = $anaManual['valor'];
+                elseif ($temRegistroMes && $medido !== null)                  $planejadoAnalistaValor = $medido;
+                elseif ($estExib !== null)                                    $planejadoAnalistaValor = $estExib;
+                else                                                          $planejadoAnalistaValor = null;
+            }
 
             $difMes = null;
             if ($temRegistroMes && $medido !== null) {
@@ -994,12 +1131,12 @@ class AnaliseOrcController
                 'planejado_analista'        => $planejadoAnalistaValor !== null ? round($planejadoAnalistaValor, 2) : null,
                 'planejado_analista_manual' => $anaManual,
                 'campo_preferencia'         => $campoPref,
+                'fora_vigencia'             => !$isAtivo,          // NOVO
             ];
         }
         return ['rows' => $rows, 'anomalias' => $anomalias];
     }
 
-    // PHP 7.0: sem mixed, sem : void
     private function json($data, int $status = 200)
     {
         http_response_code($status);

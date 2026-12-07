@@ -91,7 +91,8 @@ class HomeController {
             'tipo'        => $_GET['tipo'] ?? '',
             'assunto'     => $_GET['assunto'] ?? '',
             'uf'          => $_GET['uf'] ?? '',
-            'br'          => $_GET['br'] ?? ''
+            'br'          => $_GET['br'] ?? '',
+            'providencia' => $_GET['providencia'] ?? '',
         ];
 
         // Aplica filtro padrão de equipe se o parâmetro NÃO FOI ENVIADO

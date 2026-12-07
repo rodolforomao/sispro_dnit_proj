@@ -1,0 +1,184 @@
+{
+    "status": "concluido",
+    "etapa": "concluido",
+    "progresso": 100,
+    "total": 246,
+    "processados": 246,
+    "medicoes_inseridas": 10718,
+    "contratos_ignorados": 34,
+    "ignorados_detalhe": [
+        {
+            "Contrato": "00 00262\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00267\/2026",
+            "Estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00299\/2026",
+            "Estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00326\/2026",
+            "Estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00 00377\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00463\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00719\/2023",
+            "Estado": "PREV\/FUTURA CONTRATAÇÃO",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00 00813\/2012",
+            "Estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000003\/2007",
+            "Estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000071\/2022",
+            "Estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000109\/2022",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000181\/2024",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000211\/2019",
+            "Estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000266\/2023",
+            "Estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000366\/2023",
+            "Estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000403\/2022",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000433\/2023",
+            "Estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000483\/2024",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000484\/2024",
+            "Estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000485\/2024",
+            "Estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000599\/2020",
+            "Estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "00000656\/2020",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000764\/2011",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "00000884\/2020",
+            "Estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "01 00198\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "01 00512\/2026",
+            "Estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "10 00001\/2026",
+            "Estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "11 00658\/2017",
+            "Estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "11 00824\/2025",
+            "Estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "12 00318\/2025",
+            "Estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "12 00575\/2026",
+            "Estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+            "Motivo": "Erro: Falha Contrato"
+        },
+        {
+            "Contrato": "13 00607\/2022",
+            "Estado": "DELEGADA",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "23 00662\/2025",
+            "Estado": "0",
+            "Motivo": "Erro: Falha Unidade"
+        },
+        {
+            "Contrato": "Prev 01 CONTR | A Contratar | BR-230 -  390,87 a 398,95 | A Contratar | Obra",
+            "Estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+            "Motivo": "Erro: Falha Contrato"
+        }
+    ],
+    "iniciado_em": "2026-12-01 16:44:39",
+    "finalizado_em": "2026-12-01 17:36:48",
+    "tempo_segundos": 3129
+}

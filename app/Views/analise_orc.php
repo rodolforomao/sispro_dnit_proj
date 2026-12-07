@@ -62,8 +62,10 @@ $podeScraper = (bool)($podeScraper ?? false);
         .table tbody tr.alerta-linha td { background:#faf0ff !important; }
         .table tbody tr.alerta-linha { box-shadow:inset 4px 0 0 #8e24aa; }
         .table tbody tr { cursor:pointer; }
-        .farol-badge { display:inline-block; padding:.25rem .7rem; border-radius:999px; color:#fff;
-            font-size:.75rem; font-weight:600; }
+        .farol-badge{display:inline-block;padding:.25rem .7rem;border-radius:999px;color:#fff;font-size:.75rem;font-weight:600;white-space:nowrap}
+        .cell-tipo-inner{display:inline-block;min-width:110px;white-space:nowrap}
+        .cell-farol-inner{display:inline-block;min-width:90px;white-space:nowrap}
+        .cell-alertas-inner{display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
         .farol-VERDE{background:#2e7d32}
         .farol-AMARELO{background:#f9a825;color:#1f2937}
         .farol-VERMELHO{background:#c62828}
@@ -222,6 +224,33 @@ $podeScraper = (bool)($podeScraper ?? false);
         .siac-ultima-badge.erro   { background:#f8d7da; border-color:#f1aeb5; color:#842029; }
         .siac-ultima-badge.vazio  { background:#f1f3f5; border-color:#dee2e6; color:#adb5bd; opacity:.75; }
         .siac-ultima-badge.vazio:hover { opacity:1; background:#e9ecef; color:#6c757d; }
+        /* ============================================================
+        Badge "rodando" — anel giratório em volta do reloginho
+        ============================================================ */
+        .siac-ultima-badge.rodando {
+            position: relative;
+            background: #eef5ff;
+            border-color: #0d6efd;
+            color: #0d6efd;
+            cursor: progress;
+        }
+
+        .siac-ultima-badge.rodando::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border: 2px solid rgba(13, 110, 253, 0.18);
+            border-top-color: #0d6efd;
+            border-right-color: #0d6efd;
+            border-radius: 50%;
+            animation: siac-badge-spin 0.9s linear infinite;
+            pointer-events: none;
+            box-sizing: border-box;
+        }
+
+        @keyframes siac-badge-spin {
+            to { transform: rotate(360deg); }
+        }
 
         /* ============================================================
            BLOCO TÉRMINO DOS SERVIÇOS
@@ -269,6 +298,36 @@ $podeScraper = (bool)($podeScraper ?? false);
             font-weight: 700;
             letter-spacing: .02em;
         }
+
+        .sintese-texto {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-left: 4px solid #0d3b66;
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: .9rem;
+            line-height: 1.65;
+            color: #1f2d3d;
+            text-align: justify;
+            transition: border-color .2s, background .2s;
+        }
+        .sintese-texto.editada {
+            border-left-color: #0d6efd;
+            background: #f0f7ff;
+        }
+        .sintese-meta {
+            font-size: .75rem;
+            color: #6c757d;
+            margin-top: 8px;
+        }
+
+        #tbl-mensal tbody tr.fora-vigencia td {
+            background: #fafbfc;
+            color: #adb5bd;
+        }
+        #tbl-mensal tbody tr.fora-vigencia td:first-child {
+            font-style: italic;
+        }   
     </style>
 </head>
 <body>
@@ -398,13 +457,13 @@ $podeScraper = (bool)($podeScraper ?? false);
                         <th>Nome usual</th>
                         <th>BR</th>
                         <th>Empresa</th>
-                        <th>Tipo</th>
+                        <th class="th-tipo">Tipo</th>
                         <th>Superint.</th>
                         <th class="text-end">Total instrumento</th>
                         <th class="text-end">Valor Disponível</th>
                         <th class="text-end">Cobertura (meses)</th>
-                        <th>Farol</th>
-                        <th>Alertas</th>
+                        <th class="th-farol">Farol</th>
+                        <th class="th-alertas">Alertas</th>
                     </tr>
                 </thead>
                 <tbody id="tbl-body">
@@ -457,7 +516,7 @@ $podeScraper = (bool)($podeScraper ?? false);
             <div class="col-6 col-md-4 col-lg-2">
                 <div class="card-ind">
                     <div class="card-ind-label">
-                        Diferença (Instr − Liq)
+                        Saldo a Liquidar
                         <i class="bi bi-info-circle info-icon" id="card-diferenca-info"
                            data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true"></i>
                     </div>
@@ -514,10 +573,10 @@ $podeScraper = (bool)($podeScraper ?? false);
                             <span class="lbl">NPO planejado até</span>
                             <span class="val" id="c-ultimo-npo">—</span>
                         </div>
-                        <div class="termino-item">
+                        <!--<div class="termino-item">
                             <span class="lbl">Estimativa projetada até</span>
                             <span class="val" id="c-ultimo-proj">—</span>
-                        </div>
+                        </div>-->
                         <div class="termino-item">
                             <span class="lbl">Meses restantes</span>
                             <span class="val" id="c-meses-rest">—</span>
@@ -568,6 +627,19 @@ $podeScraper = (bool)($podeScraper ?? false);
                     <tfoot id="tbl-mensal-tfoot"></tfoot>
                 </table>
             </div>
+        </div>
+        <div id="sintese-box" class="mt-4" hidden>
+            <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
+                <h6 class="mb-0"><i class="bi bi-journal-text"></i> Síntese do contrato</h6>
+                <div class="d-flex gap-2 align-items-center">
+                    <span id="sintese-status" class="badge bg-primary" hidden>Editada</span>
+                    <button type="button" class="btn btn-sm btn-outline-primary" id="btn-editar-sintese">
+                        <i class="bi bi-pencil"></i> Editar síntese
+                    </button>
+                </div>
+            </div>
+            <div class="sintese-texto" id="sintese-texto">—</div>
+            <small class="sintese-meta d-block" id="sintese-meta"></small>
         </div>
     </div>
 </div>
@@ -668,9 +740,15 @@ $podeScraper = (bool)($podeScraper ?? false);
                         <small class="text-muted">Contratos disponíveis (Dataset 38)</small>
                         <div id="siac-total-contratos" class="fw-bold">—</div>
                     </div>
-                    <div class="form-check mb-2">
-                        <input class="form-check-input" type="checkbox" id="siac-atualizar-ds38" checked>
-                        <label class="form-check-label small" for="siac-atualizar-ds38">Atualizar Dataset 38 antes de rodar</label>
+                    <div id="siac-ds38-status" class="alert alert-secondary py-2 small mb-2">Verificando Dataset 38…</div>
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                        <div class="form-check mb-0">
+                            <input class="form-check-input" type="checkbox" id="siac-incluir-delegadas">
+                            <label class="form-check-label small" for="siac-incluir-delegadas">Incluir Delegadas</label>
+                        </div>
+                        <button type="button" class="btn btn-outline-secondary btn-sm" id="siac-btn-reatualizar-ds38">
+                            <i class="bi bi-arrow-repeat"></i> Atualizar DS38 agora
+                        </button>
                     </div>
                     <div class="mb-2 p-2 rounded" style="background:#f0f9ff;border:1px dashed #0dcaf0">
                         <label class="form-label small mb-1"><strong>Contrato único</strong> <span class="text-muted">(opcional)</span></label>
@@ -799,6 +877,36 @@ $podeScraper = (bool)($podeScraper ?? false);
         </div>
     </div>
 </div>
+
+<div class="modal fade" id="modal-sintese" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h6 class="modal-title">
+                    <i class="bi bi-journal-text"></i> Editar síntese — <span id="sin-titulo"></span>
+                </h6>
+                <button class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label small">Texto da síntese</label>
+                <textarea class="form-control" id="sin-texto" rows="12" maxlength="5000"></textarea>
+                <small class="text-muted d-block mt-2">
+                    Ajuste o texto livremente e acrescente a ressalva de RPFO quando aplicável.
+                </small>
+                <div id="sin-erro" class="text-danger small mt-1" hidden></div>
+            </div>
+            <div class="modal-footer justify-content-between">
+                <button class="btn btn-outline-secondary btn-sm" id="sin-btn-reset">
+                    <i class="bi bi-arrow-counterclockwise"></i> Voltar ao automático
+                </button>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-primary btn-sm" id="sin-btn-salvar">Salvar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <?php endif; ?>
 
 <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -887,9 +995,19 @@ function _verificarSessao(resp) {
     return false;
 }
 async function fetchAuth(url, opts = {}) {
-    const resp = await fetch(url, opts);
-    if (_verificarSessao(resp)) throw new Error('Sessão expirada');
-    return resp;
+    const ctrl  = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), opts.timeoutMs || 60000);
+
+    try {
+        const resp = await fetch(url, { ...opts, signal: ctrl.signal });
+        if (_verificarSessao(resp)) throw new Error('Sessão expirada');
+        return resp;
+    } catch (e) {
+        if (e.name === 'AbortError') throw new Error('Tempo esgotado: o servidor demorou mais de 60s para responder.');
+        throw e;
+    } finally {
+        clearTimeout(timer);
+    }
 }
 async function apiGet(path) {
     const resp = await fetchAuth(`${API}/${path}`, { headers: { 'X-Requested-With':'XMLHttpRequest' } });
@@ -922,50 +1040,87 @@ let contratosCache = [];
 let cacheStatus = 'idle';
 let cacheLoadingPromise = null;
 let suppressChange = false;
+let acoesOriginais = [];
 
 function calcularNecessarioNoAno(c) {
-    const serie = c.serie_mensal || [];
+    const serie     = c.serie_mensal || [];
     const exercicio = estadoAtual.exercicio;
-    const hojeMes = new Date().toISOString().slice(0, 7) + '-01';
+    const hojeMes   = new Date().toISOString().slice(0, 7) + '-01';
     const campoPref = (c.campo_planejamento || 'NPO').toUpperCase();
 
-    const comMed = serie
-        .filter(r => r.medido != null && r.mes <= hojeMes)
-        .sort((a, b) => String(a.mes).localeCompare(String(b.mes)));
-    const ultimaMed = comMed.length ? comMed[comMed.length - 1] : null;
-    const ultimas3 = comMed.slice(-3);
-    const media = ultimas3.length ? ultimas3.reduce((s, r) => s + Number(r.medido), 0) / ultimas3.length : 0;
+    // Limite de projeção: menor entre 31/dez do exercício e mês da data_fim
+    const dez = `${exercicio}-12-01`;
+    let limite = dez;
+    if (c.data_fim) {
+        const d = new Date(c.data_fim + 'T00:00:00');
+        if (!isNaN(d.getTime())) {
+            const dataFimMes = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`;
+            if (dataFimMes < limite) limite = dataFimMes;
+        }
+    }
 
-    const totalMedido = serie.reduce((s, r) => s + Number(r.medido || 0), 0);
+    const totalMedido = serie.reduce((s, r) => s + Number(r.medido    || 0), 0);
     const totalLiq    = serie.reduce((s, r) => s + Number(r.liquidado || 0), 0);
     const pendente    = Math.max(0, totalMedido - totalLiq);
 
+    // Contrato CONCLUÍDO → necessário = apenas medições não liquidadas
+    const concluido = c.concluido === true || c.status === 'CONCLUIDO';
+    if (concluido) {
+        return {
+            media: 0, ultimaMedMes: null, startAfter: null,
+            mesesProjetados: [], totalProjetado: 0, pendente,
+            necessario: pendente,
+            ultimas3Medicoes: [], totalMedido, totalLiq,
+            campoPreferencia: campoPref, concluido: true, limite,
+        };
+    }
+
+    const comMed = serie
+        .filter(r => r.medido != null && r.mes <= hojeMes && r.mes <= limite)
+        .sort((a, b) => String(a.mes).localeCompare(String(b.mes)));
+    const ultimaMed = comMed.length ? comMed[comMed.length - 1] : null;
+    const ultimas3  = comMed.slice(-3);
+    const media     = ultimas3.length ? ultimas3.reduce((s, r) => s + Number(r.medido), 0) / ultimas3.length : 0;
+    const comMedNZ   = comMed.filter(r => Number(r.medido) > 0);
+    const ultimas3NZ = comMedNZ.slice(-3);
+    const mediaNZ    = ultimas3NZ.length
+        ? ultimas3NZ.reduce((s, r) => s + Number(r.medido), 0) / ultimas3NZ.length
+        : 0;
+
     const startAfter = ultimaMed ? ultimaMed.mes : null;
-    const dez = `${exercicio}-12-01`;
     const mesesProjetados = [];
 
     for (const r of serie) {
         if (startAfter && r.mes <= startAfter) continue;
-        if (r.mes > dez) break;
+        if (r.mes > limite) break;                       // não projeta após o término
         const planNpo = r.planejado          != null ? Number(r.planejado)          : null;
         const planAna = r.planejado_analista != null ? Number(r.planejado_analista) : null;
         const medMes  = r.medido             != null ? Number(r.medido)             : null;
         const estExib = r.estimado           != null ? Number(r.estimado)           : null;
         let valor = null, fonte = '';
         if (campoPref === 'ANALISTA' && planAna != null) { valor = planAna; fonte = 'planejado_analista'; }
-        else if (planNpo != null && planNpo > 0) { valor = planNpo; fonte = 'planejado_npo'; }
-        else if (medMes != null) { valor = medMes; fonte = 'medido'; }
-        else if (estExib != null) { valor = estExib; fonte = r.estimado_manual ? 'estimado_manual' : 'estimado_calc'; }
+        else if (planNpo != null && planNpo > 0)         { valor = planNpo; fonte = 'planejado_npo'; }
+        else if (medMes != null)                          { valor = medMes;  fonte = 'medido'; }
+        else if (estExib != null)                         { valor = estExib; fonte = r.estimado_manual ? 'estimado_manual' : 'estimado_calc'; }
         if (valor == null) continue;
         mesesProjetados.push({ mes: r.mes, valor, fonte });
     }
     const totalProjetado = mesesProjetados.reduce((s, x) => s + x.valor, 0);
+
     return {
         media, ultimaMedMes: ultimaMed ? ultimaMed.mes : null, startAfter,
         mesesProjetados, totalProjetado, pendente,
         necessario: totalProjetado + pendente,
+
+        // Antes:
         ultimas3Medicoes: ultimas3.map(r => ({ mes: r.mes, valor: Number(r.medido) })),
+
+        // Adicione:
+        ultimas3NaoZeradas: ultimas3NZ.map(r => ({ mes: r.mes, valor: Number(r.medido) })),
+        mediaNaoZerada: mediaNZ,
+
         totalMedido, totalLiq, campoPreferencia: campoPref,
+        concluido: false, limite,
     };
 }
 
@@ -999,7 +1154,10 @@ $(function () {
         }, 30);
     });
     document.querySelectorAll('[data-bs-toggle="popover"]').forEach(el => new bootstrap.Popover(el, { container:'body', sanitize:false }));
-    document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el, { html: true }));
+        document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => new bootstrap.Tooltip(el, { html: true }));
+
+    acoesOriginais = Array.from(document.querySelectorAll('#f-acao option'))
+        .filter(o => o.value).map(o => ({ id: o.value, label: o.textContent }));
 
     $('#f-acao').on('change', function () { if (suppressChange) return; estadoAtual.acaoId = this.value || ''; onFilterChanged('acao'); });
     $('#f-tipo').on('change', function () { if (suppressChange) return; estadoAtual.tipo = this.value || ''; onFilterChanged('tipo'); });
@@ -1011,7 +1169,19 @@ $(function () {
         cacheStatus = 'idle'; contratosCache = []; cacheLoadingPromise = null;
         carregarBaseEAtualizar();
     });
+
     atualizarBadges();
+    atualizarSino();
+    recarregarBadgeUltimaExtracao();
+    configurarTogglesColunas();
+    configurarChartAcumulado();
+
+    // ============================================================
+    // CORREÇÃO: dispara o carregamento da base ao abrir a tela.
+    // Antes, nada chamava carregarBaseEAtualizar() e a tela
+    // ficava eternamente em "Carregando contratos...".
+    // ============================================================
+    carregarBaseEAtualizar();
 });
 
 // ============================================================
@@ -1023,28 +1193,42 @@ async function carregarCacheContratos() {
     cacheStatus = 'loading';
 
     cacheLoadingPromise = (async () => {
+        // 1º: bulk (rápido) — renderiza já
         try {
             const lista = await apiGet(`contratos?exercicio=${estadoAtual.exercicio}`);
             if (Array.isArray(lista) && lista.length > 0) {
-                contratosCache = lista; cacheStatus = 'loaded'; return contratosCache;
+                contratosCache = lista;
+                cacheStatus = 'loaded';
+                // 2º: enriquecer em background (não bloqueia render)
+                setTimeout(enriquecerAcaoIdBackground, 100);
+                return contratosCache;
             }
-        } catch (e) { console.warn('[cache] bulk falhou:', e.message); }
+            console.warn('[cache] bulk retornou vazio, tentando fallback por ação');
+        } catch (e) {
+            console.warn('[cache] bulk falhou:', e.message);
+        }
 
+        // Fallback: chamadas por ação (inclui acao_id, mas é mais lento)
         const acoesIds = Array.from(document.querySelectorAll('#f-acao option')).map(o => o.value).filter(Boolean);
         if (!acoesIds.length) { cacheStatus = 'error'; return []; }
 
-        const results = await Promise.all(acoesIds.map(async (id) => {
-            try {
-                const list = await apiGet(`contratos?acao_id=${encodeURIComponent(id)}&exercicio=${estadoAtual.exercicio}`);
-                return Array.isArray(list) ? list.map(c => ({
-                    ...c, acao_id: c.acao_id ?? c.acaoId ?? c.acao_principal ?? c.acao_principal_id ?? id
-                })) : [];
-            } catch (e) { return []; }
-        }));
-        const map = new Map();
-        for (const list of results) for (const c of list) if (c.numero && !map.has(c.numero)) map.set(c.numero, c);
-        contratosCache = Array.from(map.values());
-        cacheStatus = contratosCache.length > 0 ? 'loaded' : 'error';
+        try {
+            const results = await Promise.all(acoesIds.map(async (id) => {
+                try {
+                    const list = await apiGet(`contratos?acao_id=${encodeURIComponent(id)}&exercicio=${estadoAtual.exercicio}`);
+                    return Array.isArray(list) ? list.map(c => ({
+                        ...c, acao_id: c.acao_id ?? c.acaoId ?? c.acao_principal ?? c.acao_principal_id ?? id
+                    })) : [];
+                } catch (e) { return []; }
+            }));
+            const map = new Map();
+            for (const list of results) for (const c of list) if (c.numero && !map.has(c.numero)) map.set(c.numero, c);
+            contratosCache = Array.from(map.values());
+            cacheStatus = contratosCache.length > 0 ? 'loaded' : 'error';
+        } catch (e) {
+            console.error('[cache] fallback falhou:', e);
+            cacheStatus = 'error';
+        }
         return contratosCache;
     })();
 
@@ -1052,33 +1236,146 @@ async function carregarCacheContratos() {
     finally { cacheLoadingPromise = null; }
 }
 
-async function carregarBaseEAtualizar() {
-    mostrarCarregandoTabela();
-    await carregarCacheContratos();
-    popularSelects();
-    aplicarFiltrosTabela();
+let _enriquecendoAcao = null;
+async function enriquecerAcaoIdBackground() {
+    if (_enriquecendoAcao) return _enriquecendoAcao;
+    _enriquecendoAcao = (async () => {
+        try {
+            const acoesIds = Array.from(document.querySelectorAll('#f-acao option')).map(o => o.value).filter(Boolean);
+            if (!acoesIds.length || !contratosCache.length) return;
+
+            const mapaAcao = new Map();
+            // batches de 10 para não sobrecarregar
+            for (let i = 0; i < acoesIds.length; i += 10) {
+                const batch = acoesIds.slice(i, i + 10);
+                await Promise.all(batch.map(async (id) => {
+                    try {
+                        const list = await apiGet(`contratos?acao_id=${encodeURIComponent(id)}&exercicio=${estadoAtual.exercicio}`);
+                        if (Array.isArray(list)) {
+                            for (const c of list) {
+                                if (c.numero && !mapaAcao.has(c.numero)) {
+                                    mapaAcao.set(c.numero, String(id));
+                                }
+                            }
+                        }
+                    } catch (e) {}
+                }));
+            }
+
+            let mudou = false;
+            for (const c of contratosCache) {
+                if (extrairAcaoId(c) == null && mapaAcao.has(c.numero)) {
+                    c.acao_id = mapaAcao.get(c.numero);
+                    mudou = true;
+                }
+            }
+            console.log('[enriquecerAcaoId] contratos enriquecidos:', Array.from(mapaAcao.values()).length, 'total cache:', contratosCache.length);
+
+            if (mudou) {
+                popularSelects('');
+                aplicarFiltrosTabela();
+            }
+        } catch (e) {
+            console.warn('[enriquecerAcaoId] falhou:', e);
+        }
+    })();
+    try { await _enriquecendoAcao; }
+    finally { _enriquecendoAcao = null; }
 }
 
-function popularSelects() {
-    const vTipo = estadoAtual.tipo, vSuper = estadoAtual.super, vContrato = estadoAtual.contrato;
-    const tipos = [...new Set(contratosCache.map(c => c.tipo).filter(Boolean))].sort();
-    const selTipo = $el('#f-tipo'); selTipo.innerHTML = '<option value="">Todos</option>';
-    tipos.forEach(t => selTipo.appendChild(new Option(t, t)));
+async function carregarBaseEAtualizar() {
+    mostrarCarregandoTabela();
+    try {
+        await carregarCacheContratos();
+    } catch (e) {
+        console.error('[carregarBaseEAtualizar] cache falhou:', e);
+        cacheStatus = 'error';
+    }
+    try {
+        popularSelects('');
+    } catch (e) {
+        console.error('[carregarBaseEAtualizar] popularSelects falhou:', e);
+    }
+    try {
+        aplicarFiltrosTabela();
+    } catch (e) {
+        console.error('[carregarBaseEAtualizar] aplicarFiltrosTabela falhou:', e);
+        $el('#tbl-body').innerHTML = `<tr><td colspan="11" class="text-center text-danger py-4">Erro ao renderizar tabela: ${escapeHtml(e.message)}</td></tr>`;
+    }
+}
 
-    const supers = [...new Set(contratosCache.map(c => c.superintendencia).filter(Boolean))].sort();
-    const selSuper = $el('#f-super'); selSuper.innerHTML = '<option value="">Todas</option>';
-    supers.forEach(s => selSuper.appendChild(new Option(s, s)));
+function popularSelects(changedField) {
+    changedField = changedField || '';
 
-    const selContrato = $el('#f-contrato'); selContrato.innerHTML = '<option value="">Selecione...</option>';
-    contratosCache.slice().sort((a,b) => String(a.numero).localeCompare(String(b.numero),'pt-BR')).forEach(c => {
-        const label = `${c.numero}${c.tipo ? ' (' + c.tipo + ')' : ''}`;
-        selContrato.appendChild(new Option(label, c.numero));
+    if (!contratosCache.length) {
+        const selAcao = $el('#f-acao');
+        selAcao.innerHTML = '<option value="">Selecione...</option>';
+        acoesOriginais.forEach(a => selAcao.appendChild(new Option(a.label, a.id)));
+        $el('#f-tipo').innerHTML = '<option value="">Todos</option>';
+        $el('#f-super').innerHTML = '<option value="">Todas</option>';
+        $el('#f-contrato').innerHTML = '<option value="">Selecione...</option>';
+        suppressChange = true;
+        $('#f-acao').val(estadoAtual.acaoId || '').trigger('change.select2');
+        $('#f-tipo').val('').trigger('change.select2');
+        $('#f-super').val('').trigger('change.select2');
+        $('#f-contrato').val('').trigger('change.select2');
+        suppressChange = false;
+        return;
+    }
+
+    const supersAllowed = new Set();
+    contratosMatchSem('super').forEach(c => { if (c.superintendencia) supersAllowed.add(c.superintendencia); });
+    const tiposAllowed = new Set();
+    contratosMatchSem('tipo').forEach(c => { if (c.tipo) tiposAllowed.add(c.tipo); });
+    const acoesAllowed = new Set();
+    contratosMatchSem('acao').forEach(c => { const a = extrairAcaoId(c); if (a != null) acoesAllowed.add(String(a)); });
+    const contratosAllowed = new Map();
+    contratosMatchSem('contrato').forEach(c => { if (c.numero) contratosAllowed.set(c.numero, c); });
+
+    // Fallback: se nenhum contrato tem acao_id (enriquecimento ainda em curso),
+    // mostra todas as ações (não deixa o dropdown vazio durante o carregamento)
+    const algumTemAcao = contratosCache.some(c => extrairAcaoId(c) != null);
+    const mostrarTodasAcoes = !algumTemAcao;
+
+    ['super','tipo','acao','contrato'].forEach(field => {
+        if (field === changedField) return;
+        const key = (field === 'acao') ? 'acaoId' : field;
+        const cur = estadoAtual[key];
+        if (!cur) return;
+        let ok = true;
+        if (field === 'super')    ok = supersAllowed.has(cur);
+        if (field === 'tipo')     ok = tiposAllowed.has(cur);
+        if (field === 'acao')     ok = mostrarTodasAcoes || acoesAllowed.has(String(cur));
+        if (field === 'contrato') ok = contratosAllowed.has(cur);
+        if (!ok) estadoAtual[key] = '';
     });
 
     suppressChange = true;
-    $('#f-tipo').val(vTipo || '').trigger('change.select2');
-    $('#f-super').val(vSuper || '').trigger('change.select2');
-    $('#f-contrato').val(vContrato || '').trigger('change.select2');
+
+    const selAcao = $el('#f-acao');
+    selAcao.innerHTML = '<option value="">Selecione...</option>';
+    const acoesParaMostrar = mostrarTodasAcoes
+        ? acoesOriginais
+        : acoesOriginais.filter(a => acoesAllowed.has(String(a.id)));
+    acoesParaMostrar.forEach(a => selAcao.appendChild(new Option(a.label, a.id)));
+    $('#f-acao').val(estadoAtual.acaoId || '').trigger('change.select2');
+
+    const selTipo = $el('#f-tipo');
+    selTipo.innerHTML = '<option value="">Todos</option>';
+    Array.from(tiposAllowed).sort().forEach(t => selTipo.appendChild(new Option(t, t)));
+    $('#f-tipo').val(estadoAtual.tipo || '').trigger('change.select2');
+
+    const selSuper = $el('#f-super');
+    selSuper.innerHTML = '<option value="">Todas</option>';
+    Array.from(supersAllowed).sort().forEach(s => selSuper.appendChild(new Option(s, s)));
+    $('#f-super').val(estadoAtual.super || '').trigger('change.select2');
+
+    const selContrato = $el('#f-contrato');
+    selContrato.innerHTML = '<option value="">Selecione...</option>';
+    Array.from(contratosAllowed.values()).sort((a,b) => String(a.numero).localeCompare(String(b.numero),'pt-BR'))
+        .forEach(c => { const label = `${c.numero}${c.tipo ? ' (' + c.tipo + ')' : ''}`; selContrato.appendChild(new Option(label, c.numero)); });
+    $('#f-contrato').val(estadoAtual.contrato || '').trigger('change.select2');
+
     suppressChange = false;
 }
 
@@ -1109,35 +1406,33 @@ function aplicarFiltrosTabela() {
         ? `<span class="text-warning">⚠ ${pendentes} sem planejamento completo</span>` : '';
 }
 
-function matchContratoFiltros(c) {
-    if (estadoAtual.acaoId) {
+function matchFilters(c, ignoredField) {
+    ignoredField = ignoredField || '';
+    if (ignoredField !== 'acao' && estadoAtual.acaoId) {
         const a = extrairAcaoId(c);
         if (a != null && String(a) !== String(estadoAtual.acaoId)) return false;
     }
-    if (estadoAtual.tipo && c.tipo !== estadoAtual.tipo) return false;
-    if (estadoAtual.super && c.superintendencia !== estadoAtual.super) return false;
-    if (estadoAtual.contrato && c.numero !== estadoAtual.contrato) return false;
+    if (ignoredField !== 'tipo' && estadoAtual.tipo && c.tipo !== estadoAtual.tipo) return false;
+    if (ignoredField !== 'super' && estadoAtual.super && c.superintendencia !== estadoAtual.super) return false;
+    if (ignoredField !== 'contrato' && estadoAtual.contrato && c.numero !== estadoAtual.contrato) return false;
     return true;
 }
+function matchContratoFiltros(c) { return matchFilters(c); }
+function contratosMatchSem(field) { return contratosCache.filter(c => matchFilters(c, field)); }
+
 function extrairAcaoId(c) { return c ? (c.acao_id ?? c.acaoId ?? c.acao_principal ?? c.acao_principal_id ?? null) : null; }
 
 async function onFilterChanged(which) {
     if (which === 'contrato' && estadoAtual.contrato) await autoFillFromContrato(estadoAtual.contrato);
-    if (which !== 'contrato' && estadoAtual.contrato) {
-        const c = contratosCache.find(x => x.numero === estadoAtual.contrato);
-        if (c && !matchContratoFiltros(c)) {
-            estadoAtual.contrato = '';
-            suppressChange = true;
-            $('#f-contrato').val(null).trigger('change.select2');
-            suppressChange = false;
-            $el('#cards').hidden = true; $el('#chart-box').hidden = true; $el('#mensal-box').hidden = true;
-        }
-    }
+    popularSelects(which);
     atualizarBadges();
     aplicarFiltrosTabela();
     if (which === 'contrato' && estadoAtual.contrato) await carregarDetalhe(estadoAtual.contrato);
     else if (!estadoAtual.contrato) {
-        $el('#cards').hidden = true; $el('#chart-box').hidden = true; $el('#mensal-box').hidden = true;
+        $el('#cards').hidden = true; 
+        $el('#chart-box').hidden = true; 
+        $el('#mensal-box').hidden = true;
+        $el('#sintese-box').hidden = true;
     }
 }
 
@@ -1176,6 +1471,7 @@ async function carregarDetalhe(numero) {
 
 function resetTudo() {
     estadoAtual = { acaoId:'', tipo:'', super:'', contrato:'', exercicio:EXERCICIO_INICIAL };
+    popularSelects('');
     suppressChange = true;
     $('#f-acao').val(null).trigger('change.select2');
     $('#f-tipo').val(null).trigger('change.select2');
@@ -1184,7 +1480,10 @@ function resetTudo() {
     $el('#f-exercicio').value = String(EXERCICIO_INICIAL);
     suppressChange = false;
     atualizarBadges(); aplicarFiltrosTabela();
-    $el('#cards').hidden = true; $el('#chart-box').hidden = true; $el('#mensal-box').hidden = true;
+    $el('#cards').hidden = true; 
+    $el('#chart-box').hidden = true; 
+    $el('#mensal-box').hidden = true;
+    $el('#sintese-box').hidden = true;
 }
 $el('#btn-reset-filtros').addEventListener('click', resetTudo);
 
@@ -1215,9 +1514,8 @@ function renderTabelaContratos(lista) {
         let alertasHtml = '—';
         if (c.alerta_planejamento) {
             const faltando = (c.meses_faltantes || []).map(dtCurto).join(', ');
-            alertasHtml = faltando
-                ? `<span class="text-warning">⚠ não planejado: ${faltando}</span>`
-                : '<span class="text-warning">⚠ planejamento incompleto</span>';
+            const textoCurto = faltando ? `Não planejado: ${faltando}` : 'Planejamento incompleto';
+            alertasHtml = `<span class="cell-alertas-inner text-warning" title="${escapeHtml(textoCurto)}">⚠ ${escapeHtml(textoCurto)}</span>`;
         }
         const nomeUsual = extrairNomeUsual(c);
         const brRod     = extrairBR(c);
@@ -1231,14 +1529,14 @@ function renderTabelaContratos(lista) {
             <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nomeCell}</td>
             <td>${brCell}</td>
             <td style="max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${empCell}</td>
-            <td>${c.tipo ?? '—'}</td>
+            <td><span class="cell-tipo-inner">${escapeHtml(c.tipo ?? '—')}</span></td>
             <td>${c.superintendencia ?? '—'}</td>
             <td class="text-end">${brl(c.total_instrumento)}</td>
             <td class="text-end">${brl(c.disponivel_real)}</td>
             <td class="text-end">${cobertura}</td>
-            <td>${renderFarolBadge(c)}</td>
+            <td><span class="cell-farol-inner">${renderFarolBadge(c)}</span></td>
             <td>${alertasHtml}</td>`;
-        tr.addEventListener('click', () => {
+            tr.addEventListener('click', () => {
             suppressChange = true;
             $('#f-contrato').val(c.numero).trigger('change.select2');
             suppressChange = false;
@@ -1281,9 +1579,13 @@ function atualizarBadges() {
             if (key === 'super')    { estadoAtual.super='';     $('#f-super').val(null).trigger('change.select2'); }
             if (key === 'contrato') { estadoAtual.contrato='';  $('#f-contrato').val(null).trigger('change.select2'); }
             suppressChange = false;
-            if (key === 'contrato') {
-                $el('#cards').hidden = true; $el('#chart-box').hidden = true; $el('#mensal-box').hidden = true;
+                        if (key === 'contrato') {
+                $el('#cards').hidden = true; 
+                $el('#chart-box').hidden = true; 
+                $el('#mensal-box').hidden = true;
+                $el('#sintese-box').hidden = true;
             }
+            popularSelects(key);
             atualizarBadges(); aplicarFiltrosTabela();
         });
     });
@@ -1367,8 +1669,25 @@ const IMPORTER_CONFIGS = [
       label:'Empenhos',           labelContador:'EMPENHOS',  clicksToReport:true },
 ];
 
+// ============================================================
+// Auto-refresh dos badges: quando algum estiver "rodando",
+// consulta o servidor a cada 5s (em vez de esperar o tick de 120s)
+// ============================================================
+let _badgeFastTimer = null;
+
+function _agendarBadgeFastRefresh() {
+    if (_badgeFastTimer) return; // já agendado
+    if (!document.querySelector('.siac-ultima-badge.rodando')) return;
+    _badgeFastTimer = setTimeout(async () => {
+        _badgeFastTimer = null;
+        await recarregarBadgeUltimaExtracao();
+        _agendarBadgeFastRefresh(); // re-agenda se ainda houver algum rodando
+    }, 5000);
+}
+
 async function recarregarBadgeUltimaExtracao() {
     for (const cfg of IMPORTER_CONFIGS) await atualizarBadgeUltimaExtracao(cfg);
+    _agendarBadgeFastRefresh();
 }
 
 async function atualizarBadgeUltimaExtracao(cfg) {
@@ -1385,7 +1704,8 @@ async function atualizarBadgeUltimaExtracao(cfg) {
         const ct = (resp.headers.get('Content-Type') || '').toLowerCase();
         if (!resp.ok || !ct.includes('application/json')) {
             badge.hidden = false;
-            badge.classList.remove('alerta', 'erro'); badge.classList.add('vazio');
+            badge.classList.remove('alerta', 'erro', 'rodando');   // ← NOVO: limpa rodando
+            badge.classList.add('vazio');
             let msg = 'Sem informações de última extração', dica = `HTTP ${resp.status}`;
             if (resp.status === 400 || resp.status === 404) {
                 msg = 'Endpoint não implementado';
@@ -1400,19 +1720,44 @@ async function atualizarBadgeUltimaExtracao(cfg) {
         const j = r.job || r.data || r.ultima || r.ultimo || (r.job_id ? r : null);
         if (!j || !j.job_id) {
             badge.hidden = false;
-            badge.classList.remove('alerta', 'erro'); badge.classList.add('vazio');
+            badge.classList.remove('alerta', 'erro', 'rodando');   // ← NOVO
+            badge.classList.add('vazio');
             aplicarTooltip(`<strong>${cfg.label}</strong><br><span class="text-muted">Nenhuma extração registrada ainda.</span>`);
             badge.onclick = null; return;
         }
-        badge.classList.remove('alerta', 'erro', 'vazio');
-        if (j.status === 'cancelado') badge.classList.add('alerta');
-        else if (j.status === 'erro') badge.classList.add('erro');
+
+        // ---- classificação de estado (rodando tem prioridade) ----
+        badge.classList.remove('alerta', 'erro', 'vazio', 'rodando');
+
+        const emAndamento = (j.status === 'iniciando' || j.status === 'rodando');
+
+        if (emAndamento)              badge.classList.add('rodando');
+        else if (j.status === 'cancelado') badge.classList.add('alerta');
+        else if (j.status === 'erro')      badge.classList.add('erro');
 
         const total = Number(j.total) || 0;
+        const proc  = Number(j.processados) || 0;
         const cnt   = Number(j.inseridos ?? j.medicoes ?? j.registros) || 0;
 
+        // ---- tooltip adaptado ao estado ----
+        if (emAndamento) {
+            const pct = total > 0 ? Math.round((proc / total) * 100) : null;
+            aplicarTooltip(
+                `<strong>Em andamento — ${escapeHtml(cfg.label)}</strong><br>` +
+                `Iniciado: ${fmtDataHora(j.iniciado_em || j.criado_em)}<br>` +
+                `Por: <strong>${escapeHtml(j.usuario || '—')}</strong><br>` +
+                `Etapa: <strong>${escapeHtml(j.etapa || '—')}</strong><br>` +
+                `Progresso: <strong>${proc.toLocaleString('pt-BR')} / ${total.toLocaleString('pt-BR')}</strong>` +
+                (pct !== null ? ` (${pct}%)` : '') +
+                (cfg.clicksToReport ? '<br><em style="color:#0d6efd">Clique para abrir o relatório parcial</em>' : '')
+            );
+            badge.onclick = () => { if (cfg.clicksToReport) abrirRelatorio(cfg, j.job_id); };
+            badge.hidden = false;
+            return;
+        }
+
         aplicarTooltip(
-            `<strong>Última extração — ${cfg.label}</strong><br>` +
+            `<strong>Última extração — ${escapeHtml(cfg.label)}</strong><br>` +
             `${fmtDataHora(j.iniciado_em || j.criado_em)} → ${fmtDataHora(j.finalizado_em || j.concluido_em)}<br>` +
             `Por: <strong>${escapeHtml(j.usuario || '—')}</strong><br>` +
             `${total.toLocaleString('pt-BR')} contrato(s) · ${cnt.toLocaleString('pt-BR')} inserido(s)<br>` +
@@ -1424,8 +1769,9 @@ async function atualizarBadgeUltimaExtracao(cfg) {
     } catch (e) {
         console.warn(`[badge ${cfg.key}] falhou:`, e);
         badge.hidden = false;
-        badge.classList.remove('alerta', 'erro'); badge.classList.add('vazio');
-        aplicarTooltip(`<strong>${cfg.label}</strong><br><span class="text-muted">Erro ao consultar.</span><br><small>${escapeHtml(e.message || '')}</small>`);
+        badge.classList.remove('alerta', 'erro', 'rodando');   // ← NOVO
+        badge.classList.add('vazio');
+        aplicarTooltip(`<strong>${escapeHtml(cfg.label)}</strong><br><span class="text-muted">Erro ao consultar.</span><br><small>${escapeHtml(e.message || '')}</small>`);
         badge.onclick = null;
     }
 }
@@ -1668,9 +2014,13 @@ function renderDetalhe(c) {
     $el('#c-ultimo-npo').innerHTML = ultimoNpo
         ? `${dtMesAno(ultimoNpo)} <span class="fonte">DS47</span>`
         : '—';
-    $el('#c-ultimo-proj').innerHTML = (ultimoProj || ultimoMesSerie)
-        ? `${dtMesAno(ultimoProj || ultimoMesSerie)} <span class="fonte">Projeção</span>`
-        : '—';
+    // #c-ultimo-proj está comentado no HTML — guarda referência
+    const elProj = $el('#c-ultimo-proj');
+    if (elProj) {
+        elProj.innerHTML = (ultimoProj || ultimoMesSerie)
+            ? `${dtMesAno(ultimoProj || ultimoMesSerie)} <span class="fonte">Projeção</span>`
+            : '—';
+    }
     $el('#c-meses-rest').textContent = mesesRest != null
         ? (mesesRest > 0 ? `${mesesRest} mês(es)` : 'Encerrado')
         : '—';
@@ -1682,6 +2032,10 @@ function renderDetalhe(c) {
     renderSerieMensal(c.serie_mensal, c.anomalias_saldo || 0, c.campo_planejamento || 'NPO');
     renderGrafico(c.serie_mensal);
     atualizarTooltipsCards(c, calcNec);
+
+    // SÍNTESE — protegido em try/catch: se der qualquer erro,
+    // o resto da tela continua funcionando.
+    try { renderSintese(c); } catch (e) { console.warn('[sintese] falhou:', e); }
 }
 
 // ============================================================
@@ -1803,13 +2157,6 @@ function atualizarTooltipsCards(c, calcNec) {
                         <div style="font-size:.7rem;color:#adb5bd;font-weight:500">DS47 · <code>planejado_npo_*</code></div>
                     </td>
                 </tr>
-                <tr style="border-bottom:1px solid #e9ecef">
-                    <td style="padding:6px 0;color:#495057"><b>Estimativa projetada até</b></td>
-                    <td style="text-align:right;font-weight:600;color:#1f2d3d">
-                        ${ultimoProj ? dtMesAno(ultimoProj) : '—'}
-                        <div style="font-size:.7rem;color:#adb5bd;font-weight:500">Cálculo (limitado ao fim do contrato)</div>
-                    </td>
-                </tr>
                 <tr>
                     <td style="padding:6px 0;color:#495057"><b>Meses restantes</b></td>
                     <td style="text-align:right;font-weight:600;color:#1f2d3d">
@@ -1889,14 +2236,66 @@ function renderCalculoModal(c) {
         </div>`;
     }
 
-    const u3 = calcNec.ultimas3Medicoes || [];
-    if (u3.length > 0) {
-        const soma = u3.reduce((s, m) => s + m.valor, 0);
+    const u3ComZeros = calcNec.ultimas3Medicoes   || [];
+    const u3NZ       = calcNec.ultimas3NaoZeradas || [];
+
+    if (u3ComZeros.length > 0 || u3NZ.length > 0) {
+
+        const somaCZ = u3ComZeros.reduce((s, m) => s + m.valor, 0);
+        const medCZ  = u3ComZeros.length ? somaCZ / u3ComZeros.length : 0;
+
+        const somaNZ = u3NZ.reduce((s, m) => s + m.valor, 0);
+        const medNZ  = u3NZ.length ? somaNZ / u3NZ.length : 0;
+
+        const colunaCZ = u3ComZeros.length
+            ? `<div class="linha-op">( ${u3ComZeros.map(m => brl(m.valor)).join(' + ')} ) ÷ ${u3ComZeros.length}</div>
+               <div class="resultado-final" style="color:#5a3e00">= ${brl(medCZ)}</div>`
+            : `<div class="text-muted small">Nenhuma medição no período.</div>`;
+
+        const colunaNZ = u3NZ.length
+            ? `<div class="linha-op">( ${u3NZ.map(m => brl(m.valor)).join(' + ')} ) ÷ ${u3NZ.length}</div>
+               <div class="resultado-final" style="color:#0d3b66">= ${brl(medNZ)}</div>`
+            : `<div class="text-muted small">Todas as medições do período estão zeradas.</div>`;
+
         html += `<div class="calc-bloco">
-            <div class="calc-bloco-titulo"><span class="num">4</span> Média das últimas ${u3.length} medições (não-zeradas)</div>
-            <div class="calc-memoria">
-                <div class="linha-op">( ${u3.map(m => brl(m.valor)).join(' + ')} ) ÷ ${u3.length}</div>
-                <div class="resultado-final">= ${brl(soma / u3.length)}</div>
+            <div class="calc-bloco-titulo">
+                <span class="num">4</span> Média das medições — comparação
+            </div>
+            <div class="row g-3">
+
+                <!-- Coluna 1: últimas 3 medições brutas (com zeros) -->
+                <div class="col-md-6">
+                    <div class="calc-memoria" style="border-color:#c7d2e8;background:#f4f8ff">
+                        <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+                                    color:#495057;font-weight:700;margin-bottom:10px">
+                            <i class="bi bi-list-ol"></i>
+                            Últimas ${u3ComZeros.length || 0} medições (brutas)
+                        </div>
+                        ${colunaCZ}
+                    </div>
+                    <div class="text-muted small mt-2">
+                        Inclui meses com medição igual a R$ 0,00.
+                    </div>
+                </div>
+
+                <!-- Coluna 2: últimas 3 medições não-zeradas (usada no cálculo) -->
+                <div class="col-md-6">
+                    <div class="calc-memoria" style="border-color:#f9e0a0;background:#fffaf0">
+                        <div style="font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;
+                                    color:#5a3e00;font-weight:700;margin-bottom:10px">
+                            <i class="bi bi-funnel-fill"></i>
+                            Últimas ${u3NZ.length || 0} medições não-zeradas
+                            <span class="badge bg-success ms-1" style="font-size:.6rem;vertical-align:middle">
+                                usada no cálculo
+                            </span>
+                        </div>
+                        ${colunaNZ}
+                    </div>
+                    <div class="text-muted small mt-2">
+                        Ignora meses com medição igual a R$ 0,00 — é a base da estimativa automática.
+                    </div>
+                </div>
+
             </div>
         </div>`;
     }
@@ -1971,61 +2370,154 @@ function renderSerieMensal(rows, anomalias, campoPref) {
     }
     aviso.hidden = false;
 
+    // Helper: normaliza o objeto "manual" vindo do backend.
+    // Aceita tanto o objeto completo (formato atual) quanto o antigo boolean `true`.
+    function normalizarManual(obj, fallback) {
+        if (obj && typeof obj === 'object') {
+            return {
+                valor_calculado: Number(obj.valor_calculado ?? 0),
+                justificativa:   obj.justificativa || '',
+                usuario:         obj.usuario || '—',
+                alterado_em:     obj.alterado_em || '—',
+            };
+        }
+        if (obj === true) {
+            return {
+                valor_calculado: Number(fallback?.calculado ?? 0),
+                justificativa:   fallback?.justificativa || '',
+                usuario:         fallback?.usuario || '—',
+                alterado_em:     fallback?.alterado_em || '—',
+            };
+        }
+        return null;
+    }
+
     const tb = $el('#tbl-mensal').querySelector('tbody');
     tb.innerHTML = '';
     rows.forEach(r => {
         const tr = document.createElement('tr');
+         if (r.fora_vigencia) tr.classList.add('fora-vigencia');
 
+        // ---------- NPO ----------
         let npoCell = '<span class="text-muted">—</span>';
         if (r.planejado !== null && r.planejado !== undefined) npoCell = brl(r.planejado);
 
         const temMedicao = r.medido !== null && r.medido !== undefined;
         const temNpo     = r.planejado !== null && r.planejado !== undefined;
 
+        // ---------- ESTIMATIVA ----------
+                // ---------- ESTIMATIVA ----------
         let estCell = '';
         if (temMedicao) {
             estCell = `<span class="badge-src med">MED</span> ${brl(r.medido)} <i class="bi bi-lock-fill lock-icon" title="Bloqueado: medição registrada"></i>`;
         } else if (temNpo) {
             estCell = `<span class="badge-src npo">NPO</span> ${brl(r.planejado)} <i class="bi bi-lock-fill lock-icon" title="Bloqueado: NPO planejado"></i>`;
+        } else if (r.fora_vigencia) {
+            // NOVO: mês após o término do contrato — sem estimativa, sem edição
+            estCell = `<span class="text-muted" title="Após término do contrato — sem estimativa">— <i class="bi bi-lock-fill" style="font-size:.7rem"></i></span>`;
         } else {
-            const estManual = r.estimado_manual === true || r.estimado_origem === 'MAN';
+            const estObj = normalizarManual(r.estimado_manual, {
+                calculado:     r.estimado_calculado ?? r.estimado ?? 0,
+                justificativa: r.estimado_justificativa || '',
+            });
+            const estManual = !!estObj;
             const estValor  = (r.estimado !== null && r.estimado !== undefined) ? r.estimado : '';
-            const estCalc   = r.estimado_calculado ?? r.estimado_auto ?? r.estimado ?? 0;
-            const estJust   = r.estimado_justificativa || '';
+            const estCalc   = estManual ? estObj.valor_calculado : Number(r.estimado_calculado ?? r.estimado ?? 0);
+            const estJust   = estManual ? estObj.justificativa   : '';
+            const estUser   = estManual ? estObj.usuario         : '';
+            const estData   = estManual ? estObj.alterado_em     : '';
+
+            const tooltipHtml = estManual
+                ? `Alterado por <b>${escapeHtml(estUser)}</b> em ${escapeHtml(estData)}`
+                  + `<br>Valor anterior (calculado): <b>${brl(estCalc)}</b>`
+                  + (estJust ? `<br><i>${escapeHtml(estJust)}</i>` : '')
+                : '';
+
+            const tooltipAttr = estManual
+                ? `data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" title="${escapeHtml(tooltipHtml)}"`
+                : (estValor !== '' ? 'title="Editar estimativa"' : 'title="Adicionar valor manual"');
+
+            const badgeSrc = estManual ? `<span class="badge-src man">MAN</span> ` : '';
+
             if (estValor !== '') {
-                estCell = `${brl(estValor)}
+                estCell = `${badgeSrc}${brl(estValor)}
                     <i class="bi bi-pencil-square edit-est ${estManual ? 'manual' : ''}"
-                       data-mes="${r.mes}" data-valor="${estValor}" data-calculado="${estCalc}"
+                       data-mes="${r.mes}"
+                       data-valor="${estValor}"
+                       data-calculado="${estCalc}"
                        data-justificativa="${escapeHtml(estJust)}"
-                       title="${estManual ? 'Editar estimativa (manual)' : 'Editar estimativa'}"></i>`;
+                       ${tooltipAttr}></i>`;
             } else {
                 estCell = `<span class="text-muted">—</span>
                     <i class="bi bi-pencil-square edit-est"
-                       data-mes="${r.mes}" data-valor="" data-calculado="${estCalc}"
-                       data-justificativa="" title="Adicionar valor manual"></i>`;
+                       data-mes="${r.mes}"
+                       data-valor=""
+                       data-calculado="${estCalc}"
+                       data-justificativa=""
+                       title="Adicionar valor manual"></i>`;
             }
         }
 
-        const anaManual = r.planejado_analista_manual === true || r.planejado_analista_origem === 'MAN';
+        // ---------- PLANEJADO ANALISTA ----------
+        const anaObj = normalizarManual(r.planejado_analista_manual, {
+            calculado:     r.planejado_analista_calculado ?? r.planejado_analista ?? 0,
+            justificativa: r.planejado_analista_justificativa || '',
+        });
+        const anaManual = !!anaObj;
         const anaValor  = (r.planejado_analista !== null && r.planejado_analista !== undefined) ? r.planejado_analista : '';
-        const anaCalc   = r.planejado_analista_calculado ?? r.planejado_analista_auto ?? r.planejado_analista ?? 0;
-        const anaJust   = r.planejado_analista_justificativa || '';
-        const anaCell   = anaValor !== ''
-            ? `${brl(anaValor)} <i class="bi bi-pencil-square edit-ana ${anaManual ? 'manual' : ''}" data-mes="${r.mes}" data-valor="${anaValor}" data-calculado="${anaCalc}" data-justificativa="${escapeHtml(anaJust)}" title="${anaManual ? 'Editar planejado analista (manual)' : 'Editar planejado analista'}"></i>`
-            : `<span class="text-muted">—</span> <i class="bi bi-pencil-square edit-ana" data-mes="${r.mes}" data-valor="" data-calculado="${anaCalc}" data-justificativa="" title="Adicionar planejado analista"></i>`;
+        const anaCalc   = anaManual ? anaObj.valor_calculado : Number(r.planejado_analista_calculado ?? r.planejado_analista ?? 0);
+        const anaJust   = anaManual ? anaObj.justificativa   : '';
+        const anaUser   = anaManual ? anaObj.usuario         : '';
+        const anaData   = anaManual ? anaObj.alterado_em     : '';
 
+        const anaTooltipHtml = anaManual
+            ? `Alterado por <b>${escapeHtml(anaUser)}</b> em ${escapeHtml(anaData)}`
+              + `<br>Valor anterior (calculado): <b>${brl(anaCalc)}</b>`
+              + (anaJust ? `<br><i>${escapeHtml(anaJust)}</i>` : '')
+            : '';
+
+        const anaTooltipAttr = anaManual
+            ? `data-bs-toggle="tooltip" data-bs-html="true" data-bs-placement="top" title="${escapeHtml(anaTooltipHtml)}"`
+            : (anaValor !== '' ? 'title="Editar planejado analista"' : 'title="Adicionar planejado analista"');
+
+        const anaBadgeSrc = anaManual ? `<span class="badge-src man">MAN</span> ` : '';
+
+        let anaCell;
+        if (r.fora_vigencia) {
+            // NOVO: mês após o término — mostra valor histórico se houver, sem lápis
+            anaCell = (anaValor !== '')
+                ? `${brl(anaValor)} <i class="bi bi-lock-fill text-muted" style="font-size:.7rem" title="Fora da vigência — não editável"></i>`
+                : `<span class="text-muted" title="Após término do contrato">— <i class="bi bi-lock-fill" style="font-size:.7rem"></i></span>`;
+        } else {
+            anaCell = anaValor !== ''
+                ? `${anaBadgeSrc}${brl(anaValor)}
+                   <i class="bi bi-pencil-square edit-ana ${anaManual ? 'manual' : ''}"
+                      data-mes="${r.mes}"
+                      data-valor="${anaValor}"
+                      data-calculado="${anaCalc}"
+                      data-justificativa="${escapeHtml(anaJust)}"
+                      ${anaTooltipAttr}></i>`
+                : `<span class="text-muted">—</span>
+                   <i class="bi bi-pencil-square edit-ana"
+                      data-mes="${r.mes}"
+                      data-valor=""
+                      data-calculado="${anaCalc}"
+                      data-justificativa=""
+                      title="Adicionar planejado analista"></i>`;
+        }
+
+        // ---------- MEDIDO / SALDO ----------
         const medidoCell = r.medido !== null ? brl(r.medido) : '<span class="text-muted">—</span>';
 
-        // ✅ CORREÇÃO CRÍTICA: Exibe o saldo acumulado e adiciona o ícone de alerta
         let saldoCell = '<span class="text-muted">—</span>';
-                if (r.saldo_medido_nao_liq !== null && r.saldo_medido_nao_liq !== undefined) {
-                    saldoCell = brl(r.saldo_medido_nao_liq);
-                    // Ícone só aparece se a diferença entre Medido e Liquidado for maior ou menor que zero
-                    if (Math.abs(Number(r.saldo_medido_nao_liq)) >= 0.01) {
-                        const msg = r.aviso_saldo || 'Atenção: Valor medido diferente do liquidado neste mês.';
-                        saldoCell += ` <i class="bi bi-exclamation-triangle-fill text-warning" style="cursor:help;" title="${escapeHtml(msg)}"></i>`;
-                    }
-                }
+        if (r.saldo_medido_nao_liq !== null && r.saldo_medido_nao_liq !== undefined) {
+            saldoCell = brl(r.saldo_medido_nao_liq);
+            if (Math.abs(Number(r.saldo_medido_nao_liq)) >= 0.01) {
+                const msg = r.aviso_saldo || 'Atenção: Valor medido diferente do liquidado neste mês.';
+                saldoCell += ` <i class="bi bi-exclamation-triangle-fill text-warning" style="cursor:help;" title="${escapeHtml(msg)}"></i>`;
+            }
+        }
+
         tr.innerHTML = `
             <td>${dtMesAno(r.mes)}</td>
             <td class="text-end">${npoCell}</td>
@@ -2036,6 +2528,14 @@ function renderSerieMensal(rows, anomalias, campoPref) {
             <td>${dt(r.data_ref_medicao)}</td>
             <td class="text-end">${saldoCell}</td>`;
         tb.appendChild(tr);
+    });
+
+    // ⚠️ CRÍTICO: re-inicializa os tooltips que acabaram de ser renderizados.
+    // Sem isso, só o primeiro render tem tooltip — é a razão do "sumiu".
+    tb.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(el => {
+        const old = bootstrap.Tooltip.getInstance(el);
+        if (old) old.dispose();
+        new bootstrap.Tooltip(el, { html: true, sanitize: false, placement: 'top' });
     });
 
     renderTotalMensal(rows);
@@ -2354,15 +2854,72 @@ const SIAC = { job: null, timer: null, cancelando: false };
 
 const btnSiac = $el('#btn-importar-siac');
 if (btnSiac) {
-    btnSiac.addEventListener('click', async () => {
+    btnSiac.addEventListener('click', () => {
         resetModalSiac();
-        try {
-            const c = await fetchAuth('analise_orc/contratos_disponiveis', { headers:{ 'X-Requested-With':'XMLHttpRequest' }});
-            const t = c.ok ? await c.json() : null;
-            $el('#siac-total-contratos').textContent = t && typeof t.total === 'number' ? `${t.total} contrato(s)` : '—';
-        } catch (e) { $el('#siac-total-contratos').textContent = '—'; }
         new bootstrap.Modal($el('#modal-siac')).show();
+        siacPrepararModal(false);
     });
+    $el('#siac-btn-reatualizar-ds38').addEventListener('click', () => siacPrepararModal(true));
+    $el('#siac-incluir-delegadas').addEventListener('change', siacRecontar);
+}
+
+function siacIncluirDelegadas() {
+    const el = $el('#siac-incluir-delegadas');
+    return el && el.checked ? 1 : 0;
+}
+
+async function siacRecontar() {
+    try {
+        const resp = await fetchAuth(`importar_siac_isabella.php?acao=ambiente_check&sem_atualizar=1&incluir_delegadas=${siacIncluirDelegadas()}`);
+        const r = await resp.json();
+        $el('#siac-total-contratos').textContent = typeof r.contratos_ds38 === 'number' ? `${r.contratos_ds38} contrato(s)` : '—';
+    } catch (e) {}
+}
+
+// Atualiza o DS38 e mostra o resultado ANTES de o scraper poder ser iniciado
+async function siacPrepararModal(forcar) {
+    const box = $el('#siac-ds38-status');
+    const btnExec = $el('#siac-btn-executar');
+    const btnRe = $el('#siac-btn-reatualizar-ds38');
+    SIAC.ds38Ok = false;
+    btnExec.disabled = true; btnRe.disabled = true;
+    box.className = 'alert alert-secondary py-2 small mb-2';
+    box.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Atualizando Dataset 38… (pode levar até 2 min)';
+
+    try {
+        const base = 'importar_siac_isabella.php?acao=';
+        let d;
+        if (forcar) {
+            const r1 = await fetchAuth(base + 'atualizar_ds38&forcar=1', { timeoutMs: 180000 });
+            d = await r1.json();
+        }
+        const resp = await fetchAuth(
+            base + 'ambiente_check&incluir_delegadas=' + siacIncluirDelegadas() + (forcar ? '&sem_atualizar=1' : ''),
+            { timeoutMs: 180000 }
+        );
+        const r = await resp.json();
+        if (!forcar) d = r.ds38_atualizacao;
+
+        if (d && d.ok && d.atualizado) {
+            box.className = 'alert alert-success py-2 small mb-2';
+            box.innerHTML = '<i class="bi bi-check-circle-fill"></i> <strong>Dataset 38 atualizado.</strong> ' + escapeHtml(d.mensagem || '');
+            SIAC.ds38Ok = true;
+        } else if (d && d.ok) {
+            box.className = 'alert alert-info py-2 small mb-2';
+            box.innerHTML = '<i class="bi bi-info-circle-fill"></i> ' + escapeHtml(d.mensagem || 'Dataset 38 já estava atualizado.');
+            SIAC.ds38Ok = true;
+        } else {
+            box.className = 'alert alert-danger py-2 small mb-2';
+            box.innerHTML = '<i class="bi bi-x-circle-fill"></i> <strong>Dataset 38 NÃO foi atualizado.</strong> '
+                + escapeHtml((d && (d.mensagem || d.erro)) || 'Sem resposta.') + ' Os dados antigos serão usados.';
+        }
+        $el('#siac-total-contratos').textContent = typeof r.contratos_ds38 === 'number' ? `${r.contratos_ds38} contrato(s)` : '—';
+    } catch (e) {
+        box.className = 'alert alert-danger py-2 small mb-2';
+        box.innerHTML = '<i class="bi bi-x-circle-fill"></i> <strong>Erro ao verificar o Dataset 38:</strong> ' + escapeHtml(e.message);
+    } finally {
+        btnExec.disabled = false; btnRe.disabled = false;
+    }
 }
 
 function setCancelarBtn(modo) {
@@ -2390,7 +2947,7 @@ function resetModalSiac() {
     $el('#siac-btn-executar').disabled = false;
     $el('#siac-btn-executar').innerHTML = '<i class="bi bi-play-fill"></i> Executar importação';
     setCancelarBtn('normal');
-    $el('#siac-atualizar-ds38').checked = true;
+    $el('#siac-incluir-delegadas').checked = false;
 }
 
 function setProgressoSiac(pctVal, etapa, info) {
@@ -2504,11 +3061,11 @@ if (siacBtnExecutar) {
         if (!$el('#siac-step-3').hidden) { resetModalSiac(); return; }
         const usuario = $el('#siac-usuario').value.trim();
         const senha   = $el('#siac-senha').value;
-        const atDs38  = $el('#siac-atualizar-ds38').checked;
         const contratoUnico = $el('#siac-contrato-unico').value.trim();
         const errBox = $el('#siac-erro');
         if (!usuario || !senha) { errBox.textContent = 'Informe usuário e senha.'; errBox.hidden = false; return; }
         errBox.hidden = true;
+        if (!SIAC.ds38Ok && !confirm('O Dataset 38 NÃO foi atualizado.\nContinuar com os dados antigos?')) return;
 
         const btn = $el('#siac-btn-executar');
         btn.disabled = true;
@@ -2517,21 +3074,13 @@ if (siacBtnExecutar) {
         atualizarLoginSiac({ login_ok: null });
         setCancelarBtn('cancelar');
 
-        if (atDs38 && !contratoUnico) {
-            setProgressoSiac(5, 'Atualizando Dataset 38…', '');
-            try {
-                const resp = await fetchAuth('analise_orc/atualizar_dataset38', { method: 'POST', headers: { 'X-Requested-With':'XMLHttpRequest' } });
-                const r = await resp.json();
-                if (!r.ok) throw new Error(r.erro || 'Falha ao atualizar Dataset 38');
-                setProgressoSiac(20, 'Dataset 38 atualizado', `${r.inseridos ?? '?'} registro(s)`);
-            } catch (e) { mostrarErroSiac('Falha ao atualizar Dataset 38: ' + e.message); setCancelarBtn('fechar'); return; }
-        } else if (contratoUnico) { setProgressoSiac(20, 'Modo teste (1 contrato)', contratoUnico); }
-        else { setProgressoSiac(20, 'Usando Dataset 38 atual', ''); }
+        setProgressoSiac(20, contratoUnico ? 'Modo teste (1 contrato)' : 'Dataset 38 verificado', contratoUnico);
 
         setProgressoSiac(25, 'Iniciando scraper SIAC…', '');
         try {
             const fd = new FormData();
             fd.append('usuario', usuario); fd.append('senha', senha);
+            fd.append('incluir_delegadas', siacIncluirDelegadas());
             if (contratoUnico) fd.append('contrato_unico', contratoUnico);
             const resp = await fetchAuth('importar_siac_isabella.php?acao=executar', { method: 'POST', body: fd, headers: { 'X-Requested-With':'XMLHttpRequest' } });
             const r = await resp.json();
@@ -2719,6 +3268,111 @@ if (btnCancelarSiac) {
         await executar();
     });
 })();
+// ============================================================
+// SÍNTESE — render + edição (à prova de falha)
+// ============================================================
+function renderSintese(c) {
+    const box    = $el('#sintese-box');
+    if (!box) return;              // segurança: HTML ausente
+    if (!c || !c.numero) { box.hidden = true; return; }
+
+    const txt    = $el('#sintese-texto');
+    const meta   = $el('#sintese-meta');
+    const status = $el('#sintese-status');
+    if (!txt || !meta || !status) { box.hidden = true; return; }
+
+    const auto    = c.sintese_auto || '';
+    const editada = c.sintese_editada === true;
+    const texto   = editada ? (c.sintese || auto) : auto;
+
+    box.hidden = false;
+    txt.textContent = texto || '—';
+    txt.classList.toggle('editada', editada);
+
+    if (editada) {
+        status.hidden = false;
+        meta.textContent = 'Editada por ' + (c.sintese_usuario || '—') + ' em ' + (c.sintese_alterado_em || '—') + '.';
+    } else {
+        status.hidden = true;
+        meta.textContent = 'Texto gerado automaticamente a partir dos indicadores deste contrato.';
+    }
+
+    window.__sinteseAtual = { auto: auto, texto: texto, editada: editada };
+}
+
+var _btnEditarSintese = $el('#btn-editar-sintese');
+if (_btnEditarSintese) {
+    _btnEditarSintese.addEventListener('click', function () {
+        var c = window.__contratoAtual;
+        if (!c) { alert('Selecione um contrato primeiro.'); return; }
+        var cur = window.__sinteseAtual || {};
+        $el('#sin-titulo').textContent = c.numero || '';
+        $el('#sin-texto').value = cur.texto || cur.auto || '';
+        $el('#sin-erro').hidden = true;
+        new bootstrap.Modal($el('#modal-sintese')).show();
+    });
+}
+
+var _btnSalvarSintese = $el('#sin-btn-salvar');
+if (_btnSalvarSintese) {
+    _btnSalvarSintese.addEventListener('click', async function () {
+        var c = window.__contratoAtual;
+        if (!c) return;
+        var texto = ($el('#sin-texto').value || '').trim();
+        if (!texto) {
+            $el('#sin-erro').textContent = 'Texto não pode ficar vazio.';
+            $el('#sin-erro').hidden = false;
+            return;
+        }
+        var fd = new FormData();
+        fd.append('contrato', c.numero);
+        fd.append('texto', texto);
+        try {
+            var r = await fetchJsonPost('sintese/salvar', fd);
+            if (r.erro) {
+                $el('#sin-erro').textContent = r.erro;
+                $el('#sin-erro').hidden = false;
+                return;
+            }
+            var modal = bootstrap.Modal.getInstance($el('#modal-sintese'));
+            if (modal) modal.hide();
+            toast('Síntese salva.');
+            var data = await apiGet('detalhe?numero=' + encodeURIComponent(c.numero) + '&exercicio=' + estadoAtual.exercicio);
+            renderDetalhe(data);
+        } catch (e) {
+            $el('#sin-erro').textContent = e.message;
+            $el('#sin-erro').hidden = false;
+        }
+    });
+}
+
+var _btnResetSintese = $el('#sin-btn-reset');
+if (_btnResetSintese) {
+    _btnResetSintese.addEventListener('click', async function () {
+        if (!confirm('Descartar a edição manual e voltar ao texto automático?')) return;
+        var c = window.__contratoAtual;
+        if (!c) return;
+        var fd = new FormData();
+        fd.append('contrato', c.numero);
+        try {
+            var r = await fetchJsonPost('sintese/reset', fd);
+            if (r.erro) {
+                $el('#sin-erro').textContent = r.erro;
+                $el('#sin-erro').hidden = false;
+                return;
+            }
+            var modal = bootstrap.Modal.getInstance($el('#modal-sintese'));
+            if (modal) modal.hide();
+            toast('Voltou ao texto automático.');
+            var data = await apiGet('detalhe?numero=' + encodeURIComponent(c.numero) + '&exercicio=' + estadoAtual.exercicio);
+            renderDetalhe(data);
+        } catch (e) {
+            $el('#sin-erro').textContent = e.message;
+            $el('#sin-erro').hidden = false;
+        }
+    });
+}
+
 </script>
 </body>
 </html>

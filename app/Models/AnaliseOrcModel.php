@@ -55,7 +55,6 @@ class AnaliseOrcModel
     // =============================================================
     // DATASET 47
     // =============================================================
-    // PHP 7.0: sem ?array no retorno
     public function datasetRow(string $numero)
     {
         if (array_key_exists($numero, $this->datasetRowCache)) return $this->datasetRowCache[$numero];
@@ -69,6 +68,7 @@ class AnaliseOrcModel
 
     // =============================================================
     // DATASET 38 — BR (prioritário), fallback nome/empresa
+    // Inclui tipo_contratacao (para filtro Direta/Delegada)
     // =============================================================
     public function ds38Row(string $numero)
     {
@@ -76,7 +76,7 @@ class AnaliseOrcModel
 
         try {
             $st = $this->pdo->prepare(
-                'SELECT instrumento, br, nome_usual, empresa
+                'SELECT instrumento, br, nome_usual, empresa, tipo_contratacao
                    FROM ' . self::TABELA_38 . '
                   WHERE instrumento = :n
                   ORDER BY id ASC
@@ -84,9 +84,34 @@ class AnaliseOrcModel
             );
             $st->execute([':n' => $numero]);
             $r = $st->fetch() ?: null;
-        } catch (Throwable $e) { $r = null; }
+        } catch (Throwable $e) {
+            // fallback: coluna tipo_contratacao pode não existir em instalações antigas
+            try {
+                $st = $this->pdo->prepare(
+                    'SELECT instrumento, br, nome_usual, empresa
+                       FROM ' . self::TABELA_38 . '
+                      WHERE instrumento = :n
+                      ORDER BY id ASC
+                      LIMIT 1'
+                );
+                $st->execute([':n' => $numero]);
+                $r = $st->fetch() ?: null;
+            } catch (Throwable $e2) { $r = null; }
+        }
 
         return $this->ds38RowCache[$numero] = $r;
+    }
+
+    /**
+     * Retorna true se o contrato é DIRETA ou DELEGADA (conforme DS38).
+     * Usado para o filtro "Só Direta/Delegada" no front.
+     */
+    public function isContratoReal(string $numero): bool
+    {
+        $r = $this->ds38Row($numero);
+        if (!$r) return false;
+        $tc = strtoupper(trim((string)($r['tipo_contratacao'] ?? '')));
+        return in_array($tc, ['DIRETA', 'DELEGADA'], true);
     }
 
     // =============================================================
@@ -158,7 +183,6 @@ class AnaliseOrcModel
         return $this->ds36RowCache[$numero] = null;
     }
 
-    // PHP 7.0: sem ?array, sem mixed
     private function pickFirst($row, array $keys)
     {
         if (!$row) return null;
@@ -197,7 +221,6 @@ class AnaliseOrcModel
         return $out;
     }
 
-    // PHP 7.0: sem ?int
     public function exercicioDisponivel()
     {
         return self::EXERCICIO_PADRAO;
@@ -219,13 +242,15 @@ class AnaliseOrcModel
         return $out;
     }
 
-    // PHP 7.0: sem ?string nos parâmetros
-    public function contratosDaAcao(string $acaoId, $tipo, $super): array
+    public function contratosDaAcao(string $acaoId, $tipo, $super, bool $apenasReais = false): array
     {
-        $sql = 'SELECT * FROM ' . self::TABELA . ' WHERE acao = :a';
-        $p = [':a' => $acaoId];
+        // Se $acaoId vier vazio, NÃO filtra por ação (retorna todos os contratos).
+        $sql = 'SELECT * FROM ' . self::TABELA . ' WHERE 1=1';
+        $p   = [];
+        if ($acaoId !== '') { $sql .= ' AND acao = :a'; $p[':a'] = $acaoId; }
         if ($super !== null && $super !== '') { $sql .= ' AND estado = :e'; $p[':e'] = $super; }
         $sql .= ' ORDER BY contrato';
+
         try {
             $st = $this->pdo->prepare($sql);
             $st->execute($p);
@@ -236,12 +261,17 @@ class AnaliseOrcModel
         foreach ($rows as $r) {
             $c = $this->mapearContrato($r);
             if ($tipo !== null && $tipo !== '' && $c['tipo'] !== $tipo) continue;
+
+            // Filtro "Só Direta/Delegada" — server-side
+            if ($apenasReais) {
+                $tc = strtoupper(trim((string)($c['tipo_contratacao'] ?? '')));
+                if ($tc !== 'DIRETA' && $tc !== 'DELEGADA') continue;
+            }
             $out[] = $c;
         }
         return $out;
     }
 
-    // PHP 7.0: sem ?array no retorno
     public function contratoPorNumero(string $numero)
     {
         $r = $this->datasetRow($numero);
@@ -262,7 +292,6 @@ class AnaliseOrcModel
         $cacheKey = $acaoId;
         if (array_key_exists($cacheKey, $this->ds48Cache)) return $this->ds48Cache[$cacheKey];
 
-        // 1) Match exato
         try {
             $st = $this->pdo->prepare(
                 'SELECT COUNT(*), COALESCE(SUM(loa_atualizada), 0)
@@ -273,7 +302,6 @@ class AnaliseOrcModel
             if ($row && (int)$row[0] > 0) return $this->ds48Cache[$cacheKey] = (float)$row[1];
         } catch (Throwable $e) { /* DS48 não importado */ }
 
-        // 2) Match normalizado
         $acaoNorm = preg_replace('/[^0-9A-Za-z]/', '', $acaoId);
         if ($acaoNorm !== '' && $acaoNorm !== $acaoId) {
             try {
@@ -288,7 +316,6 @@ class AnaliseOrcModel
             } catch (Throwable $e) {}
         }
 
-        // 3) Fallback legado
         try {
             $st = $this->pdo->prepare(
                 'SELECT COALESCE(SUM(d.valor), 0)
@@ -306,7 +333,6 @@ class AnaliseOrcModel
     // =============================================================
     // TOTAL LIQUIDADO (TODOS OS ANOS)
     // =============================================================
-    // PHP 7.0: sem ?float no retorno
     public function totalLiquidadoContrato(string $numero)
     {
         $r = $this->datasetRow($numero);
@@ -319,7 +345,6 @@ class AnaliseOrcModel
         $total = 0.0;
         $achou = false;
         foreach ($r as $key => $val) {
-            // PHP 7.0: strpos === 0 no lugar de str_starts_with
             if (strpos((string)$key, 'liquidado_') === 0 && $val !== null) {
                 $total += (float)$val;
                 $achou = true;
@@ -331,7 +356,6 @@ class AnaliseOrcModel
     // =============================================================
     // SIAC
     // =============================================================
-    // PHP 7.0: sem ?array; match → if/elseif; str_contains → strpos !== false
     public function siacCabecalho(string $numero)
     {
         $r = $this->datasetRow($numero);
@@ -414,7 +438,6 @@ class AnaliseOrcModel
     // =============================================================
     // NOTIFICAÇÕES
     // =============================================================
-    // PHP 7.0: sem ?string e sem : void
     public function registrarNotificacao(string $numero, string $tipo, string $mes, $obs = null)
     {
         try {
@@ -426,7 +449,6 @@ class AnaliseOrcModel
         } catch (Throwable $e) {}
     }
 
-    // PHP 7.0: sem ?string/?bool nos parâmetros
     public function listarNotificacoes($numero = null, $lida = null, int $limit = 100): array
     {
         try {
@@ -502,7 +524,6 @@ class AnaliseOrcModel
             $all = $_SESSION['analise_orc_estimativas'] ?? [];
             $out = [];
             foreach ($all as $k => $v) {
-                // PHP 7.0: strpos === 0 no lugar de str_starts_with
                 if (strpos($k, $numero . '|') === 0) {
                     $out[substr($k, strlen($numero) + 1)] = $v;
                 }
@@ -606,6 +627,45 @@ class AnaliseOrcModel
     }
 
     // =============================================================
+    // SÍNTESE (parágrafo-resumo por contrato)
+    // =============================================================
+    public function getSinteseContrato(string $numero)
+    {
+        try {
+            $st = $this->pdo->prepare(
+                'SELECT texto, usuario, alterado_em
+                   FROM analise_orc_sintese
+                  WHERE contrato = :n
+                  LIMIT 1'
+            );
+            $st->execute([':n' => $numero]);
+            return $st->fetch(PDO::FETCH_ASSOC) ?: null;
+        } catch (Throwable $e) { return null; }
+    }
+
+    public function setSinteseContrato(string $numero, string $texto, string $usuario)
+    {
+        try {
+            $this->pdo->prepare(
+                'INSERT INTO analise_orc_sintese (contrato, texto, usuario, alterado_em)
+                 VALUES (:c, :t, :u, NOW())
+                 ON DUPLICATE KEY UPDATE
+                    texto       = VALUES(texto),
+                    usuario     = VALUES(usuario),
+                    alterado_em = NOW()'
+            )->execute([':c' => $numero, ':t' => $texto, ':u' => $usuario]);
+        } catch (Throwable $e) {}
+    }
+
+    public function removerSinteseContrato(string $numero)
+    {
+        try {
+            $this->pdo->prepare('DELETE FROM analise_orc_sintese WHERE contrato = :c')
+                 ->execute([':c' => $numero]);
+        } catch (Throwable $e) {}
+    }
+
+    // =============================================================
     // PREFERÊNCIA (NPO vs ANALISTA)
     // =============================================================
     public function getPreferencia(string $numero): string
@@ -638,7 +698,6 @@ class AnaliseOrcModel
     // =============================================================
     // CLASSIFICAÇÃO DE COR DO NPO vs MÉDIA
     // =============================================================
-    // PHP 7.0: sem ?float/?float/?string
     public function classificarCorNpo($npo, $media)
     {
         if ($npo === null || $media === null || $media <= 0 || $npo <= 0) return null;
@@ -713,6 +772,12 @@ class AnaliseOrcModel
         $dataInicioFinal     = $inicio36  ?? $dataInicioServ  ?? $dataInicioVig;
         $dataTerminoServicos = $termino36 ?? $dataTerminoServ ?? $dataTerminoVig;
 
+        // NOVO: tipo_contratacao (DIRETA / DELEGADA / PREV / etc.)
+        $tipoContratacao = null;
+        if ($ds38 && array_key_exists('tipo_contratacao', $ds38)) {
+            $tipoContratacao = $ds38['tipo_contratacao'];
+        }
+
         return [
             'id'                      => crc32($numero),
             'numero'                  => $numero,
@@ -720,6 +785,7 @@ class AnaliseOrcModel
             'superintendencia'        => $r['estado']          ?? null,
             'acao_id_principal'       => $acao,
             'acoes'                   => $acao ? [$acao] : [],
+            'tipo_contratacao'        => $tipoContratacao,      // ← NOVO
 
             'nome_usual'              => $nomeUsual,
             'br'                      => $br,
@@ -753,7 +819,6 @@ class AnaliseOrcModel
         ];
     }
 
-    // PHP 7.0: strpos !== false no lugar de str_contains
     private function mapearTipo(string $raw): string
     {
         $u = mb_strtoupper($raw, 'UTF-8');

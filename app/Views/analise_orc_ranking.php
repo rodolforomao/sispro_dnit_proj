@@ -173,9 +173,19 @@ $h = function($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
                 <label class="form-label" style="font-size:.72rem;">Buscar contrato</label>
                 <input type="text" id="r-busca" class="form-control" placeholder="Ex.: 00245">
             </div>
+            <!-- NOVO: filtro Contratação (Direta/Delegada) -->
+            <div class="col-lg-2 col-md-3 col-sm-6 col-12">
+                <label class="form-label" style="font-size:.72rem;">Contratação</label>
+                <div class="form-check form-switch" style="padding-top:6px">
+                    <input class="form-check-input" type="checkbox" id="r-tipo-real" checked>
+                    <label class="form-check-label" for="r-tipo-real" style="font-size:.85rem;">
+                        Só Direta/Delegada
+                    </label>
+                </div>
+            </div>
             <div class="col-lg-1 col-md-2 col-sm-6 col-6 d-flex align-items-end">
                 <button type="button" id="r-limpar" class="btn btn-outline-secondary w-100" title="Limpar filtros">
-                    <i class="bi bi-x-circle"></i>
+                <i class="bi bi-x-circle"></i> Limpar filtros
                 </button>
             </div>
         </div>
@@ -378,6 +388,16 @@ async function apiGet(path) {
 }
 
 // ================================================================
+// HELPER: estado do filtro "Só Direta/Delegada"
+// ================================================================
+function soReaisAtivo() {
+    return $('#r-tipo-real').is(':checked');
+}
+function soReaisParam() {
+    return soReaisAtivo() ? 1 : 0;
+}
+
+// ================================================================
 // INICIALIZAÇÃO
 // ================================================================
 $(function () {
@@ -393,6 +413,11 @@ $(function () {
         width: '100%',
     });
 
+    // NOVO: restaura preferência do checkbox (default: marcado = só Direta/Delegada)
+    if (localStorage.getItem('rank_so_reais') === '0') {
+        $('#r-tipo-real').prop('checked', false);
+    }
+
     $('#r-acao, #r-tipo, #r-super, #r-farol').on('change', aplicarFiltrosERender);
 
     $('#r-busca').on('input', debounce(aplicarFiltrosERender, 250));
@@ -400,6 +425,13 @@ $(function () {
         ORDENACAO = modoParaOrdenacao(this.value);
         renderTabela();
     });
+
+    // NOVO: change do checkbox Contratação — precisa refetch do servidor
+    $('#r-tipo-real').on('change', function () {
+        localStorage.setItem('rank_so_reais', this.checked ? '1' : '0');
+        carregarTudo();
+    });
+
     $('#r-limpar').on('click', limparFiltros);
     $('#btn-recarregar').on('click', carregarTudo);
     $('#btn-export-csv').on('click', exportCSV);
@@ -428,7 +460,9 @@ function debounce(callback, ms) {
 async function carregarTudo() {
     mostrarLoading(true);
     try {
-        const data = await apiGet(`ranking_data?exercicio=${EXERCICIO}`);
+        // NOVO: envia so_reais (1 = só Direta/Delegada; 0 = todos)
+        const soReais = soReaisParam();
+        const data = await apiGet(`ranking_data?exercicio=${EXERCICIO}&so_reais=${soReais}`);
         if (data.erro) { alert(data.erro); return; }
 
         CONTRATOS = Array.isArray(data.contratos) ? data.contratos : [];
@@ -479,7 +513,9 @@ function aplicarFiltrosERender() {
         return true;
     });
 
-    $el('#info-count').textContent = `${FILTRADOS.length} de ${CONTRATOS.length} contrato(s) · exercício ${EXERCICIO}`;
+    // NOVO: indicador do modo ativo (útil para conferência)
+    const modoTxt = soReaisAtivo() ? 'Só Direta/Delegada' : 'Todos os tipos';
+    $el('#info-count').textContent = `${FILTRADOS.length} de ${CONTRATOS.length} contrato(s) · exercício ${EXERCICIO} · ${modoTxt}`;
 
     renderResumo(FILTRADOS);
     renderTabela();
@@ -491,7 +527,18 @@ function limparFiltros() {
     $el('#r-busca').value = '';
     $el('#r-modo').value = 'farol_critico';
     ORDENACAO = modoParaOrdenacao('farol_critico');
-    aplicarFiltrosERender();
+
+    // NOVO: reseta o checkbox Contratação para o padrão (marcado).
+    // Se estava desmarcado, precisa refetch pois CONTRATOS está com "todos".
+    const precisavaRefetch = !soReaisAtivo();
+    $('#r-tipo-real').prop('checked', true);
+    localStorage.setItem('rank_so_reais', '1');
+
+    if (precisavaRefetch) {
+        carregarTudo();
+    } else {
+        aplicarFiltrosERender();
+    }
 }
 
 // ================================================================

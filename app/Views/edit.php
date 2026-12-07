@@ -215,13 +215,16 @@ $semContrato = empty($processo['contrato_id']);
             flex-shrink: 0;
             white-space: nowrap;
         }
-        #divNomeUsual,
-        #divNomeUsual #nomeUsual {
+        #divNomeUsual {
             word-break: break-word;
             overflow-wrap: break-word;
             white-space: normal;
             max-width: 100%;
-            display: block;
+        }
+        #divNomeUsual #nomeUsual {
+            display: inline;
+            word-break: break-word;
+            overflow-wrap: break-word;
         }
     </style>
 </head>
@@ -336,10 +339,14 @@ $semContrato = empty($processo['contrato_id']);
                 <div class="col-md-6">
                     <div class="mb-3">
                         <label class="form-label required"><i class="bi bi-geo-alt"></i> UF</label>
+                        <?php
+                        $ufProcessoNorm = $processo['uf'] ?? '';
+                        if ($ufProcessoNorm === 'GO' || $ufProcessoNorm === 'DF') $ufProcessoNorm = 'GO/DF';
+                        ?>
                         <select name="uf_manual" id="uf_manual" class="form-select select2">
                             <option value="">Selecione</option>
                             <?php foreach ($uf_lista as $uf): ?>
-                            <option value="<?= htmlspecialchars($uf) ?>" <?= ($uf == ($processo['uf'] ?? '')) ? 'selected' : '' ?>><?= htmlspecialchars($uf) ?></option>
+                            <option value="<?= htmlspecialchars($uf) ?>" <?= ($uf == $ufProcessoNorm) ? 'selected' : '' ?>><?= htmlspecialchars($uf) ?></option>
                             <?php endforeach; ?>
                         </select>
                         <div class="help-text">Selecione a UF para filtrar contratos. Selecione "-" para nenhum contrato.</div>
@@ -382,7 +389,7 @@ $semContrato = empty($processo['contrato_id']);
                         <div class="help-text">Preenchido automaticamente ao selecionar um contrato.</div>
                     </div>
 
-                    <input type="hidden" name="uf" id="uf_hidden" value="<?= htmlspecialchars($processo['uf'] ?? '') ?>">
+                    <input type="hidden" name="uf" id="uf_hidden" value="<?= htmlspecialchars($ufProcessoNorm) ?>">
                     <input type="hidden" name="br" id="br_hidden" value="<?= htmlspecialchars($processo['br'] ?? '') ?>">
 
                     <div class="mb-3">
@@ -631,6 +638,24 @@ $(document).ready(function() {
                     var selected = (instrumentoSelecionado && c.numero == instrumentoSelecionado) ? 'selected' : '';
                     contratoSelect.append('<option value="' + c.id + '" data-uf="' + (c.uf || '') + '" data-br="' + (c.br || '') + '" data-nome-usual="' + (c.nome_usual || '') + '" ' + selected + '>' + c.numero + '</option>');
                 });
+                if (instrumentoSelecionado && instrumentoSelecionado !== '') {
+                    var jaTemAtual = false;
+                    contratoSelect.find('option').each(function() {
+                        if ($(this).text().trim() === instrumentoSelecionado) { jaTemAtual = true; return false; }
+                    });
+                    if (!jaTemAtual) {
+                        var cid  = '<?= (int)($processo['contrato_id'] ?? 0) ?>';
+                        var cuf  = '<?= htmlspecialchars($ufProcessoNorm, ENT_QUOTES) ?>';
+                        var cbr  = '<?= htmlspecialchars($processo['br'] ?? '', ENT_QUOTES) ?>';
+                        var cnom = '<?= htmlspecialchars($contratoNomeUsualAtual ?? '', ENT_QUOTES) ?>';
+                        contratoSelect.append(
+                            '<option value="' + cid + '" data-uf="' + cuf + '" data-br="' + cbr + '" ' +
+                            'data-nome-usual="' + cnom.replace(/"/g, '&quot;') + '" selected>' +
+                            instrumentoSelecionado + '</option>'
+                        );
+                    }
+                }
+
                 contratoSelect.trigger('change');
 
                 var brSelect = $('#br_manual');
@@ -666,6 +691,7 @@ $(document).ready(function() {
     $('#contrato_id').on('change', function() {
         var option = $(this).find(':selected');
         var uf = option.data('uf') || '';
+        if (uf === 'GO' || uf === 'DF') uf = 'GO/DF';
         var br = option.data('br') || '';
         var nomeUsual = option.data('nome-usual') || '';
         var contratoId = this.value;

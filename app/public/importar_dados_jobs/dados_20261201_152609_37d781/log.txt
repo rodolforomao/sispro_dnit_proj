@@ -1,0 +1,26 @@
+[2026-12-01 15:26:09] INICIANDO JOB dados_20261201_152609_37d781
+[modo] TESTE (1 contrato: 00 00262/2026)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_dados_contratos_isa.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_dados_jobs/dados_20261201_152609_37d781/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_dados_jobs/dados_20261201_152609_37d781/saida" --job="dados_20261201_152609_37d781" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-12-01 15:26:09] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[15:26:09] [spawn] job dados_20261201_152609_37d781, 1 contratos (headless=NAO)
+[15:26:09] [driver] iniciando porta 4770
+[15:26:10] [driver] pronto
+[15:26:11] [sess] criada, headless=NAO
+[15:26:11] ══════════════════════════════════════
+[15:26:11] [login] iniciando (3 tentativas se necessario)
+[15:26:11] [login] --- tentativa 1/3 ---
+[15:26:13] [login]   JS pronto=SIM {"ready":true,"form":true,"encriptar":true}
+[15:26:15] [login]   encriptarEnviar: OK
+[15:26:16] [login]   OK (conteudo) em ~1s
+[15:26:16] ══════════════════════════════════════
+[15:26:16] [loop] iniciando 1 contratos
+[15:26:16] [0/1] 00 00262/2026 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[15:26:30]     -> salvo (empresa=CONSÓRCIO MLS)
+[15:26:31] ══════════════════════════════════════
+[15:26:31] [fim] 1 contratos salvos, 0 ignorados, 22s total

@@ -1,0 +1,19 @@
+{
+    "status": "concluido",
+    "etapa": "concluido",
+    "progresso": 100,
+    "total": 1,
+    "processados": 1,
+    "medicoes_inseridas": 0,
+    "contratos_ignorados": 1,
+    "ignorados_detalhe": [
+        {
+            "Contrato": "00 00377\/2020",
+            "Estado": "CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA",
+            "Motivo": "Erro: Falha Unidade"
+        }
+    ],
+    "iniciado_em": "2026-12-02 10:10:59",
+    "finalizado_em": "2026-12-02 10:11:23",
+    "tempo_segundos": 24
+}

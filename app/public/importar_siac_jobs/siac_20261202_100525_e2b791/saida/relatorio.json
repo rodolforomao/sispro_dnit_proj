@@ -1,0 +1,10 @@
+[
+    {
+        "contrato": "00 00063\/2025",
+        "estado": "0",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Unidade",
+        "duracao_seg": 15
+    }
+]

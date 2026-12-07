@@ -1,6 +1,6 @@
 <?php
 // header.php - Barra superior fixa (idêntica à home)
-
+require_once APP_PATH . '/Config/session_tracker.php';
 // Obtém dados da sessão
 $usuario_nome = $_SESSION['usuario_nome'] ?? 'Usuário';
 $usuario_nivel = $_SESSION['usuario_nivel'] ?? 'usuario';
@@ -63,6 +63,7 @@ if ($usuario_id) {
 if (empty($setores_usuario)) {
     $setores_usuario[] = 'Nenhum setor associado';
 }
+
 ?>
 <!-- ============================================================
      BARRA SUPERIOR FIXA (MESMA DA HOME)

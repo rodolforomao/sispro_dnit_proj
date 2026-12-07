@@ -1,0 +1,2439 @@
+[2026-11-17 08:39:14] INICIANDO JOB siac_20261117_083914_081551
+[modo] COMPLETO (602 contratos)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_siac_isabella.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261117_083914_081551/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261117_083914_081551/saida" --job="siac_20261117_083914_081551" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-11-17 08:39:14] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[08:39:15] [spawn] job siac_20261117_083914_081551, 602 contratos (headless=NAO)
+[08:39:15] [driver] iniciando porta 4536
+[08:39:15] [driver] pronto
+[08:39:16] [sess] criada, headless=NAO
+[08:39:16] ══════════════════════════════════════
+[08:39:16] [login] iniciando (3 tentativas se necessario)
+[08:39:16] [login] --- tentativa 1/3 ---
+[08:39:19] [login]   JS pronto=SIM {"ready":true,"form":true,"encriptar":true}
+[08:39:21] [login]   encriptarEnviar: OK
+[08:39:22] [login]   OK (conteudo) em ~1s
+[08:39:22] ══════════════════════════════════════
+[08:39:22] [valid] abrindo pagina de relatorio...
+[08:39:24] [valid] pronto em 0s
+[08:39:24] ══════════════════════════════════════
+[08:39:24] [loop] iniciando 602 contratos
+[08:39:24] [0/602] 0 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[08:39:34]     -> gerando PDF...
+[08:39:36]     -> parse PDF...
+[08:39:36]     -> 10 medicoes parseadas
+[08:39:36]     -> 10 medicao(oes) inserida(s)
+[08:39:36] [1/602] 00 00011/2021 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:39:45]     -> gerando PDF...
+[08:39:48]     -> parse PDF...
+[08:39:48]     -> 61 medicoes parseadas
+[08:39:48]     -> 61 medicao(oes) inserida(s)
+[08:39:48] [2/602] 00 00022/2017 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:39:56]     -> gerando PDF...
+[08:39:58]     -> parse PDF...
+[08:39:58]     -> 23 medicoes parseadas
+[08:39:58]     -> 23 medicao(oes) inserida(s)
+[08:39:59] [3/602] 00 00033/2015 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:40:07]     -> gerando PDF...
+[08:40:12]     -> parse PDF...
+[08:40:12]     -> 98 medicoes parseadas
+[08:40:12]     -> 98 medicao(oes) inserida(s)
+[08:40:12] [4/602] 00 00035/2013 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:40:20]     -> gerando PDF...
+[08:40:24]     -> parse PDF...
+[08:40:24]     -> 97 medicoes parseadas
+[08:40:24]     -> 97 medicao(oes) inserida(s)
+[08:40:24] [5/602] 00 00041/2025 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:40:33]     -> gerando PDF...
+[08:40:35]     -> parse PDF...
+[08:40:35]     -> 14 medicoes parseadas
+[08:40:35]     -> 14 medicao(oes) inserida(s)
+[08:40:35] [6/602] 00 00049/2008 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:40:44]     -> gerando PDF...
+[08:40:50]     -> parse PDF...
+[08:40:50]     -> 186 medicoes parseadas
+[08:40:50]     -> 186 medicao(oes) inserida(s)
+[08:40:50] [7/602] 00 00054/2023 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:40:58]     -> gerando PDF...
+[08:41:01]     -> parse PDF...
+[08:41:01]     -> 40 medicoes parseadas
+[08:41:01]     -> 40 medicao(oes) inserida(s)
+[08:41:01] [8/602] 00 00057/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:41:09]     -> gerando PDF...
+[08:41:12]     -> parse PDF...
+[08:41:12]     -> 30 medicoes parseadas
+[08:41:12]     -> 30 medicao(oes) inserida(s)
+[08:41:12] [9/602] 00 00063/2025 (0)
+[08:41:27]     [UNIDADE] nenhuma opcao retornada
+[08:41:27]     ignorado: Erro: Falha Unidade
+[08:41:27] [10/602] 00 00083/2017 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:41:35]     -> gerando PDF...
+[08:41:43]     -> parse PDF...
+[08:41:43]     -> 115 medicoes parseadas
+[08:41:43]     -> 115 medicao(oes) inserida(s)
+[08:41:43] [11/602] 00 00093/2022 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:41:51]     -> gerando PDF...
+[08:41:53]     -> parse PDF...
+[08:41:53]     -> 31 medicoes parseadas
+[08:41:53]     -> 31 medicao(oes) inserida(s)
+[08:41:53] [12/602] 00 00100/2022 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:42:02]     -> gerando PDF...
+[08:42:05]     -> parse PDF...
+[08:42:05]     -> 52 medicoes parseadas
+[08:42:05]     -> 52 medicao(oes) inserida(s)
+[08:42:05] [13/602] 00 00202/2025 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:42:13]     -> gerando PDF...
+[08:42:15]     -> parse PDF...
+[08:42:15]     -> 15 medicoes parseadas
+[08:42:15]     -> 15 medicao(oes) inserida(s)
+[08:42:15] [14/602] 00 00217/2014 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:42:24]     -> gerando PDF...
+[08:42:28]     -> parse PDF...
+[08:42:28]     -> 90 medicoes parseadas
+[08:42:28]     -> 90 medicao(oes) inserida(s)
+[08:42:28] [15/602] 00 00245/2025 (S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE)
+[08:42:36]     -> gerando PDF...
+[08:42:38]     -> parse PDF...
+[08:42:38]     -> 8 medicoes parseadas
+[08:42:38]     -> 8 medicao(oes) inserida(s)
+[08:42:38] [16/602] 00 00246/2024 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:42:46]     -> gerando PDF...
+[08:42:49]     -> parse PDF...
+[08:42:49]     -> 23 medicoes parseadas
+[08:42:49]     -> 23 medicao(oes) inserida(s)
+[08:42:49] [17/602] 00 00246/2025 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:42:58]     -> gerando PDF...
+[08:43:00]     -> parse PDF...
+[08:43:00]     -> 11 medicoes parseadas
+[08:43:00]     -> 11 medicao(oes) inserida(s)
+[08:43:00] [18/602] 00 00247/2025 (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[08:43:08]     -> gerando PDF...
+[08:43:10]     -> parse PDF...
+[08:43:10]     -> 11 medicoes parseadas
+[08:43:10]     -> 11 medicao(oes) inserida(s)
+[08:43:10] [19/602] 00 00262/2026 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[08:43:28]     [CONTRATO] nenhuma opcao retornada
+[08:43:28]     ignorado: Erro: Falha Contrato
+[08:43:28] [20/602] 00 00263/2026 (N/A)
+[08:43:42]     [UNIDADE] nenhuma opcao retornada
+[08:43:42]     ignorado: Erro: Falha Unidade
+[08:43:42] [21/602] 00 00264/2019 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:43:50]     -> gerando PDF...
+[08:43:55]     -> parse PDF...
+[08:43:55]     -> 88 medicoes parseadas
+[08:43:55]     -> 88 medicao(oes) inserida(s)
+[08:43:55] [22/602] 00 00265/2026 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:44:13]     [CONTRATO] nenhuma opcao retornada
+[08:44:13]     ignorado: Erro: Falha Contrato
+[08:44:13] [23/602] 00 00267/2026 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[08:44:31]     [CONTRATO] nenhuma opcao retornada
+[08:44:31]     ignorado: Erro: Falha Contrato
+[08:44:31] [24/602] 00 00277/2022 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:44:40]     -> gerando PDF...
+[08:44:42]     -> parse PDF...
+[08:44:42]     -> 50 medicoes parseadas
+[08:44:42]     -> 50 medicao(oes) inserida(s)
+[08:44:42] [25/602] 00 00287/2024 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:44:50]     -> gerando PDF...
+[08:44:53]     -> parse PDF...
+[08:44:53]     -> 27 medicoes parseadas
+[08:44:53]     -> 27 medicao(oes) inserida(s)
+[08:44:53] [26/602] 00 00288/2024 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:45:01]     -> gerando PDF...
+[08:45:03]     -> parse PDF...
+[08:45:03]     -> 27 medicoes parseadas
+[08:45:03]     -> 27 medicao(oes) inserida(s)
+[08:45:03] [27/602] 00 00289/2024 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:45:11]     -> gerando PDF...
+[08:45:14]     -> parse PDF...
+[08:45:14]     -> 27 medicoes parseadas
+[08:45:14]     -> 27 medicao(oes) inserida(s)
+[08:45:14] [28/602] 00 00290/2024 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:45:22]     -> gerando PDF...
+[08:45:24]     -> parse PDF...
+[08:45:24]     -> 27 medicoes parseadas
+[08:45:24]     -> 27 medicao(oes) inserida(s)
+[08:45:24] [29/602] 00 00299/2026 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[08:45:42]     [CONTRATO] nenhuma opcao retornada
+[08:45:42]     ignorado: Erro: Falha Contrato
+[08:45:42] [30/602] 00 00320/2022 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:45:50]     -> gerando PDF...
+[08:45:53]     -> parse PDF...
+[08:45:53]     -> 50 medicoes parseadas
+[08:45:53]     -> 50 medicao(oes) inserida(s)
+[08:45:53] [31/602] 00 00326/2026 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:46:11]     [CONTRATO] nenhuma opcao retornada
+[08:46:11]     ignorado: Erro: Falha Contrato
+[08:46:11] [32/602] 00 00351/2013 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:46:20]     -> gerando PDF...
+[08:46:24]     -> parse PDF...
+[08:46:24]     -> 108 medicoes parseadas
+[08:46:24]     -> 108 medicao(oes) inserida(s)
+[08:46:24] [33/602] 00 00352/2013 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:46:32]     -> gerando PDF...
+[08:46:37]     -> parse PDF...
+[08:46:37]     -> 108 medicoes parseadas
+[08:46:37]     -> 108 medicao(oes) inserida(s)
+[08:46:37] [34/602] 00 00375/2024 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:46:45]     -> gerando PDF...
+[08:46:48]     -> parse PDF...
+[08:46:48]     -> 26 medicoes parseadas
+[08:46:48]     -> 26 medicao(oes) inserida(s)
+[08:46:48] [35/602] 00 00377/2020 (CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA)
+[08:47:02]     [UNIDADE] nenhuma opcao retornada
+[08:47:03]     ignorado: Erro: Falha Unidade
+[08:47:03] [36/602] 00 00379/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:47:11]     -> gerando PDF...
+[08:47:13]     -> parse PDF...
+[08:47:13]     -> 25 medicoes parseadas
+[08:47:13]     -> 25 medicao(oes) inserida(s)
+[08:47:13] [37/602] 00 00389/2024 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[08:47:21]     -> gerando PDF...
+[08:47:23]     -> parse PDF...
+[08:47:23]     -> 16 medicoes parseadas
+[08:47:23]     -> 16 medicao(oes) inserida(s)
+[08:47:23] [38/602] 00 00390/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:47:31]     -> gerando PDF...
+[08:47:34]     -> parse PDF...
+[08:47:34]     -> 25 medicoes parseadas
+[08:47:34]     -> 25 medicao(oes) inserida(s)
+[08:47:34] [39/602] 00 00391/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:47:42]     -> gerando PDF...
+[08:47:45]     -> parse PDF...
+[08:47:45]     -> 27 medicoes parseadas
+[08:47:45]     -> 27 medicao(oes) inserida(s)
+[08:47:45] [40/602] 00 00392/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[08:47:53]     -> gerando PDF...
+[08:47:55]     -> parse PDF...
+[08:47:55]     -> 28 medicoes parseadas
+[08:47:55]     -> 28 medicao(oes) inserida(s)
+[08:47:55] [41/602] 00 00402/2024 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:48:03]     -> gerando PDF...
+[08:48:05]     -> parse PDF...
+[08:48:05]     -> 14 medicoes parseadas
+[08:48:05]     -> 14 medicao(oes) inserida(s)
+[08:48:05] [42/602] 00 00409/2014 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:48:13]     -> gerando PDF...
+[08:48:20]     -> parse PDF...
+[08:48:20]     -> 151 medicoes parseadas
+[08:48:20]     -> 151 medicao(oes) inserida(s)
+[08:48:20] [43/602] 00 00412/2016 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:48:29]     -> gerando PDF...
+[08:48:33]     -> parse PDF...
+[08:48:33]     -> 89 medicoes parseadas
+[08:48:33]     -> 89 medicao(oes) inserida(s)
+[08:48:33] [44/602] 00 00412/2024 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:48:41]     -> gerando PDF...
+[08:48:44]     -> parse PDF...
+[08:48:44]     -> 26 medicoes parseadas
+[08:48:44]     -> 26 medicao(oes) inserida(s)
+[08:48:44] [45/602] 00 00431/2025 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[08:48:52]     -> gerando PDF...
+[08:48:54]     -> parse PDF...
+[08:48:54]     -> 13 medicoes parseadas
+[08:48:54]     -> 13 medicao(oes) inserida(s)
+[08:48:54] [46/602] 00 00459/2024 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:49:02]     -> gerando PDF...
+[08:49:04]     -> parse PDF...
+[08:49:04]     -> 26 medicoes parseadas
+[08:49:04]     -> 26 medicao(oes) inserida(s)
+[08:49:04] [47/602] 00 00461/2025 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[08:49:12]     -> gerando PDF...
+[08:49:14]     -> parse PDF...
+[08:49:14]     -> 13 medicoes parseadas
+[08:49:14]     -> 13 medicao(oes) inserida(s)
+[08:49:14] [48/602] 00 00462/2012 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:49:22]     -> gerando PDF...
+[08:49:30]     -> parse PDF...
+[08:49:30]     -> 102 medicoes parseadas
+[08:49:30]     -> 102 medicao(oes) inserida(s)
+[08:49:30] [49/602] 00 00463/2020 (CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA)
+[08:49:45]     [UNIDADE] nenhuma opcao retornada
+[08:49:45]     ignorado: Erro: Falha Unidade
+[08:49:45] [50/602] 00 00493/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:49:53]     -> gerando PDF...
+[08:50:00]     -> parse PDF...
+[08:50:00]     -> 153 medicoes parseadas
+[08:50:00]     -> 153 medicao(oes) inserida(s)
+[08:50:00] [51/602] 00 00494/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:50:08]     -> gerando PDF...
+[08:50:16]     -> parse PDF...
+[08:50:16]     -> 151 medicoes parseadas
+[08:50:16]     -> 151 medicao(oes) inserida(s)
+[08:50:16] [52/602] 00 00508/2011 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:50:24]     -> gerando PDF...
+[08:50:32]     -> parse PDF...
+[08:50:32]     -> 179 medicoes parseadas
+[08:50:32]     -> 179 medicao(oes) inserida(s)
+[08:50:32] [53/602] 00 00512/2022 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:50:40]     -> gerando PDF...
+[08:50:43]     -> parse PDF...
+[08:50:43]     -> 47 medicoes parseadas
+[08:50:43]     -> 47 medicao(oes) inserida(s)
+[08:50:43] [54/602] 00 00534/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:50:51]     -> gerando PDF...
+[08:50:57]     -> parse PDF...
+[08:50:57]     -> 146 medicoes parseadas
+[08:50:57]     -> 146 medicao(oes) inserida(s)
+[08:50:57] [55/602] 00 00544/2024 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[08:51:05]     -> gerando PDF...
+[08:51:08]     -> parse PDF...
+[08:51:08]     -> 26 medicoes parseadas
+[08:51:08]     -> 26 medicao(oes) inserida(s)
+[08:51:08] [56/602] 00 00563/2024 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[08:51:16]     -> gerando PDF...
+[08:51:18]     -> parse PDF...
+[08:51:18]     -> 25 medicoes parseadas
+[08:51:18]     -> 25 medicao(oes) inserida(s)
+[08:51:18] [57/602] 00 00590/2022 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:51:26]     -> gerando PDF...
+[08:51:29]     -> parse PDF...
+[08:51:29]     -> 23 medicoes parseadas
+[08:51:29]     -> 23 medicao(oes) inserida(s)
+[08:51:29] [58/602] 00 00608/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:51:37]     -> gerando PDF...
+[08:51:39]     -> parse PDF...
+[08:51:39]     -> 22 medicoes parseadas
+[08:51:39]     -> 22 medicao(oes) inserida(s)
+[08:51:39] [59/602] 00 00618/2021 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:51:47]     -> gerando PDF...
+[08:51:50]     -> parse PDF...
+[08:51:50]     -> 56 medicoes parseadas
+[08:51:50]     -> 56 medicao(oes) inserida(s)
+[08:51:50] [60/602] 00 00619/2024 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:51:59]     -> gerando PDF...
+[08:52:01]     -> parse PDF...
+[08:52:01]     -> 24 medicoes parseadas
+[08:52:01]     -> 24 medicao(oes) inserida(s)
+[08:52:01] [61/602] 00 00636/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:52:09]     -> gerando PDF...
+[08:52:11]     -> parse PDF...
+[08:52:11]     -> 22 medicoes parseadas
+[08:52:11]     -> 22 medicao(oes) inserida(s)
+[08:52:11] [62/602] 00 00676/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:52:19]     -> gerando PDF...
+[08:52:22]     -> parse PDF...
+[08:52:22]     -> 22 medicoes parseadas
+[08:52:22]     -> 22 medicao(oes) inserida(s)
+[08:52:22] [63/602] 00 00679/2023 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:52:30]     -> gerando PDF...
+[08:52:32]     -> parse PDF...
+[08:52:32]     -> 32 medicoes parseadas
+[08:52:32]     -> 32 medicao(oes) inserida(s)
+[08:52:32] [64/602] 00 00680/2023 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[08:52:40]     -> gerando PDF...
+[08:52:43]     -> parse PDF...
+[08:52:43]     -> 28 medicoes parseadas
+[08:52:43]     -> 28 medicao(oes) inserida(s)
+[08:52:43] [65/602] 00 00692/2020 (CGCONT - COORDENAÇÃO-GERAL DE CONSTRUÇÃO RODOVIÁRIA)
+[08:52:57]     [UNIDADE] nenhuma opcao retornada
+[08:52:57]     ignorado: Erro: Falha Unidade
+[08:52:57] [66/602] 00 00704/2022 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:53:05]     -> gerando PDF...
+[08:53:08]     -> parse PDF...
+[08:53:08]     -> 33 medicoes parseadas
+[08:53:08]     -> 33 medicao(oes) inserida(s)
+[08:53:08] [67/602] 00 00719/2023 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[08:53:16]     -> gerando PDF...
+[08:53:19]     -> parse PDF...
+[08:53:19]     -> 24 medicoes parseadas
+[08:53:19]     -> 24 medicao(oes) inserida(s)
+[08:53:19] [68/602] 00 00726/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:53:28]     -> gerando PDF...
+[08:53:32]     -> parse PDF...
+[08:53:32]     -> 102 medicoes parseadas
+[08:53:32]     -> 102 medicao(oes) inserida(s)
+[08:53:32] [69/602] 00 00727/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:53:41]     -> gerando PDF...
+[08:53:46]     -> parse PDF...
+[08:53:46]     -> 151 medicoes parseadas
+[08:53:46]     -> 151 medicao(oes) inserida(s)
+[08:53:46] [70/602] 00 00755/2023 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[08:53:54]     -> gerando PDF...
+[08:53:57]     -> parse PDF...
+[08:53:57]     -> 31 medicoes parseadas
+[08:53:57]     -> 31 medicao(oes) inserida(s)
+[08:53:57] [71/602] 00 00792/2018 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[08:54:05]     -> gerando PDF...
+[08:54:08]     -> parse PDF...
+[08:54:08]     -> 46 medicoes parseadas
+[08:54:08]     -> 46 medicao(oes) inserida(s)
+[08:54:08] [72/602] 00 00793/2025 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:54:16]     -> gerando PDF...
+[08:54:18]     -> parse PDF...
+[08:54:18]     -> 9 medicoes parseadas
+[08:54:18]     -> 9 medicao(oes) inserida(s)
+[08:54:18] [73/602] 00 00796/2025 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:54:27]     -> gerando PDF...
+[08:54:29]     -> parse PDF...
+[08:54:29]     -> 9 medicoes parseadas
+[08:54:29]     -> 9 medicao(oes) inserida(s)
+[08:54:29] [74/602] 00 00798/2025 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[08:54:37]     -> gerando PDF...
+[08:54:39]     -> parse PDF...
+[08:54:39]     -> 8 medicoes parseadas
+[08:54:39]     -> 8 medicao(oes) inserida(s)
+[08:54:39] [75/602] 00 00800/2025 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[08:54:48]     -> gerando PDF...
+[08:54:50]     -> parse PDF...
+[08:54:50]     -> 10 medicoes parseadas
+[08:54:50]     -> 10 medicao(oes) inserida(s)
+[08:54:50] [76/602] 00 00813/2012 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:55:08]     [CONTRATO] nenhuma opcao retornada
+[08:55:08]     ignorado: Erro: Falha Contrato
+[08:55:08] [77/602] 00 00817/2013 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[08:55:17]     -> gerando PDF...
+[08:55:22]     -> parse PDF...
+[08:55:22]     -> 110 medicoes parseadas
+[08:55:22]     -> 110 medicao(oes) inserida(s)
+[08:55:23] [78/602] 00 00829/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:55:31]     -> gerando PDF...
+[08:55:33]     -> parse PDF...
+[08:55:33]     -> 19 medicoes parseadas
+[08:55:33]     -> 19 medicao(oes) inserida(s)
+[08:55:33] [79/602] 00 00835/2025 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:55:41]     -> gerando PDF...
+[08:55:43]     -> parse PDF...
+[08:55:43]     -> 7 medicoes parseadas
+[08:55:43]     -> 7 medicao(oes) inserida(s)
+[08:55:43] [80/602] 00 00939/2015 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[08:55:51]     -> gerando PDF...
+[08:56:04]     -> parse PDF...
+[08:56:04]     -> 125 medicoes parseadas
+[08:56:04]     -> 125 medicao(oes) inserida(s)
+[08:56:04] [81/602] 00 00952/2024 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[08:56:12]     -> gerando PDF...
+[08:56:14]     -> parse PDF...
+[08:56:14]     -> 17 medicoes parseadas
+[08:56:14]     -> 17 medicao(oes) inserida(s)
+[08:56:14] [82/602] 00 00958/2024 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[08:56:22]     -> gerando PDF...
+[08:56:24]     -> parse PDF...
+[08:56:24]     -> 12 medicoes parseadas
+[08:56:24]     -> 12 medicao(oes) inserida(s)
+[08:56:24] [83/602] 00 01061/2014 (S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO)
+[08:56:33]     -> gerando PDF...
+[08:56:39]     -> parse PDF...
+[08:56:39]     -> 136 medicoes parseadas
+[08:56:39]     -> 136 medicao(oes) inserida(s)
+[08:56:39] [84/602] 00 01070/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:56:47]     -> gerando PDF...
+[08:56:50]     -> parse PDF...
+[08:56:50]     -> 42 medicoes parseadas
+[08:56:50]     -> 42 medicao(oes) inserida(s)
+[08:56:50] [85/602] 00 01086/2010 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:56:58]     -> gerando PDF...
+[08:57:04]     -> parse PDF...
+[08:57:05]     -> 171 medicoes parseadas
+[08:57:05]     -> 171 medicao(oes) inserida(s)
+[08:57:05] [86/602] 00 01126/2013 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[08:57:13]     -> gerando PDF...
+[08:57:19]     -> parse PDF...
+[08:57:19]     -> 152 medicoes parseadas
+[08:57:20]     -> 152 medicao(oes) inserida(s)
+[08:57:20] [87/602] 00000003/2007 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[08:57:37]     [CONTRATO] nenhuma opcao retornada
+[08:57:38]     ignorado: Erro: Falha Contrato
+[08:57:38] [88/602] 00000071/2022 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[08:57:56]     [CONTRATO] nenhuma opcao retornada
+[08:57:56]     ignorado: Erro: Falha Contrato
+[08:57:56] [89/602] 00000109/2022 (N/A)
+[08:58:10]     [UNIDADE] nenhuma opcao retornada
+[08:58:10]     ignorado: Erro: Falha Unidade
+[08:58:10] [90/602] 00000181/2024 (N/A)
+[08:58:25]     [UNIDADE] nenhuma opcao retornada
+[08:58:25]     ignorado: Erro: Falha Unidade
+[08:58:25] [91/602] 00000211/2019 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[08:58:43]     [CONTRATO] nenhuma opcao retornada
+[08:58:43]     ignorado: Erro: Falha Contrato
+[08:58:43] [92/602] 00000266/2007 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[08:59:01]     [CONTRATO] nenhuma opcao retornada
+[08:59:01]     ignorado: Erro: Falha Contrato
+[08:59:01] [93/602] 00000266/2023 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[08:59:19]     [CONTRATO] nenhuma opcao retornada
+[08:59:19]     ignorado: Erro: Falha Contrato
+[08:59:19] [94/602] 00000366/2023 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[08:59:38]     [CONTRATO] nenhuma opcao retornada
+[08:59:38]     ignorado: Erro: Falha Contrato
+[08:59:38] [95/602] 00000403/2022 (N/A)
+[08:59:52]     [UNIDADE] nenhuma opcao retornada
+[08:59:52]     ignorado: Erro: Falha Unidade
+[08:59:52] [96/602] 00000433/2023 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:00:11]     [CONTRATO] nenhuma opcao retornada
+[09:00:11]     ignorado: Erro: Falha Contrato
+[09:00:11] [97/602] 00000483/2024 (N/A)
+[09:00:25]     [UNIDADE] nenhuma opcao retornada
+[09:00:25]     ignorado: Erro: Falha Unidade
+[09:00:25] [98/602] 00000484/2024 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:00:43]     [CONTRATO] nenhuma opcao retornada
+[09:00:43]     ignorado: Erro: Falha Contrato
+[09:00:43] [99/602] 00000485/2024 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:01:01]     [CONTRATO] nenhuma opcao retornada
+[09:01:01]     ignorado: Erro: Falha Contrato
+[09:01:01] [100/602] 00000599/2020 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:01:19]     [CONTRATO] nenhuma opcao retornada
+[09:01:20]     ignorado: Erro: Falha Contrato
+[09:01:20] [101/602] 00000656/2020 (DELEGADA)
+[09:01:34]     [UNIDADE] nenhuma opcao retornada
+[09:01:34]     ignorado: Erro: Falha Unidade
+[09:01:34] [102/602] 00000764/2011 (N/A)
+[09:01:49]     [UNIDADE] nenhuma opcao retornada
+[09:01:49]     ignorado: Erro: Falha Unidade
+[09:01:49] [103/602] 00000870/2016 (N/A)
+[09:02:03]     [UNIDADE] nenhuma opcao retornada
+[09:02:03]     ignorado: Erro: Falha Unidade
+[09:02:03] [104/602] 00000884/2020 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[09:02:21]     [CONTRATO] nenhuma opcao retornada
+[09:02:21]     ignorado: Erro: Falha Contrato
+[09:02:21] [105/602] 01 00198/2026 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[09:02:40]     [CONTRATO] nenhuma opcao retornada
+[09:02:40]     ignorado: Erro: Falha Contrato
+[09:02:40] [106/602] 01 00425/2021 (S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS)
+[09:02:48]     -> gerando PDF...
+[09:02:51]     -> parse PDF...
+[09:02:51]     -> 44 medicoes parseadas
+[09:02:51]     -> 44 medicao(oes) inserida(s)
+[09:02:51] [107/602] 01 00512/2026 (N/A)
+[09:03:05]     [UNIDADE] nenhuma opcao retornada
+[09:03:05]     ignorado: Erro: Falha Unidade
+[09:03:05] [108/602] 02 00007/2026 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:03:13]     -> gerando PDF...
+[09:03:15]     -> parse PDF...
+[09:03:15]     -> 9 medicoes parseadas
+[09:03:15]     -> 9 medicao(oes) inserida(s)
+[09:03:15] [109/602] 02 00010/2018 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:03:24]     -> gerando PDF...
+[09:03:28]     -> parse PDF...
+[09:03:28]     -> 103 medicoes parseadas
+[09:03:28]     -> 103 medicao(oes) inserida(s)
+[09:03:28] [110/602] 02 00247/2023 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:03:36]     -> gerando PDF...
+[09:03:38]     -> parse PDF...
+[09:03:38]     -> 20 medicoes parseadas
+[09:03:38]     -> 20 medicao(oes) inserida(s)
+[09:03:38] [111/602] 02 00261/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:03:47]     -> gerando PDF...
+[09:03:49]     -> parse PDF...
+[09:03:50]     -> 27 medicoes parseadas
+[09:03:50]     -> 27 medicao(oes) inserida(s)
+[09:03:50] [112/602] 02 00263/2023 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:03:58]     -> gerando PDF...
+[09:04:00]     -> parse PDF...
+[09:04:00]     -> 21 medicoes parseadas
+[09:04:00]     -> 21 medicao(oes) inserida(s)
+[09:04:00] [113/602] 02 00341/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:04:08]     -> gerando PDF...
+[09:04:11]     -> parse PDF...
+[09:04:11]     -> 27 medicoes parseadas
+[09:04:11]     -> 27 medicao(oes) inserida(s)
+[09:04:11] [114/602] 02 00342/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:04:19]     -> gerando PDF...
+[09:04:22]     -> parse PDF...
+[09:04:22]     -> 28 medicoes parseadas
+[09:04:22]     -> 28 medicao(oes) inserida(s)
+[09:04:22] [115/602] 02 00398/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:04:30]     -> gerando PDF...
+[09:04:32]     -> parse PDF...
+[09:04:32]     -> 17 medicoes parseadas
+[09:04:32]     -> 17 medicao(oes) inserida(s)
+[09:04:32] [116/602] 02 00418/2018 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:04:40]     -> gerando PDF...
+[09:04:44]     -> parse PDF...
+[09:04:44]     -> 94 medicoes parseadas
+[09:04:44]     -> 94 medicao(oes) inserida(s)
+[09:04:44] [117/602] 02 00471/2021 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:04:52]     -> gerando PDF...
+[09:04:56]     -> parse PDF...
+[09:04:56]     -> 58 medicoes parseadas
+[09:04:56]     -> 58 medicao(oes) inserida(s)
+[09:04:56] [118/602] 02 00490/2022 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:04]     -> gerando PDF...
+[09:05:07]     -> parse PDF...
+[09:05:07]     -> 47 medicoes parseadas
+[09:05:07]     -> 47 medicao(oes) inserida(s)
+[09:05:07] [119/602] 02 00519/2023 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:16]     -> gerando PDF...
+[09:05:18]     -> parse PDF...
+[09:05:18]     -> 36 medicoes parseadas
+[09:05:18]     -> 36 medicao(oes) inserida(s)
+[09:05:18] [120/602] 02 00592/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:26]     -> gerando PDF...
+[09:05:29]     -> parse PDF...
+[09:05:29]     -> 22 medicoes parseadas
+[09:05:29]     -> 22 medicao(oes) inserida(s)
+[09:05:29] [121/602] 02 00731/2021 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:37]     -> gerando PDF...
+[09:05:40]     -> parse PDF...
+[09:05:40]     -> 48 medicoes parseadas
+[09:05:40]     -> 48 medicao(oes) inserida(s)
+[09:05:40] [122/602] 02 00762/2024 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:48]     -> gerando PDF...
+[09:05:51]     -> parse PDF...
+[09:05:51]     -> 22 medicoes parseadas
+[09:05:51]     -> 22 medicao(oes) inserida(s)
+[09:05:51] [123/602] 02 00898/2020 (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[09:05:59]     -> gerando PDF...
+[09:06:02]     -> parse PDF...
+[09:06:02]     -> 60 medicoes parseadas
+[09:06:02]     -> 60 medicao(oes) inserida(s)
+[09:06:02] [124/602] 03 00077/2024 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:06:10]     -> gerando PDF...
+[09:06:13]     -> parse PDF...
+[09:06:13]     -> 32 medicoes parseadas
+[09:06:13]     -> 32 medicao(oes) inserida(s)
+[09:06:13] [125/602] 03 00473/2021 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:06:21]     -> gerando PDF...
+[09:06:24]     -> parse PDF...
+[09:06:24]     -> 53 medicoes parseadas
+[09:06:24]     -> 53 medicao(oes) inserida(s)
+[09:06:24] [126/602] 03 00537/2015 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:06:32]     -> gerando PDF...
+[09:06:39]     -> parse PDF...
+[09:06:39]     -> 128 medicoes parseadas
+[09:06:39]     -> 128 medicao(oes) inserida(s)
+[09:06:39] [127/602] 03 00912/2020 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:06:47]     -> gerando PDF...
+[09:06:51]     -> parse PDF...
+[09:06:51]     -> 65 medicoes parseadas
+[09:06:51]     -> 65 medicao(oes) inserida(s)
+[09:06:51] [128/602] 03 00935/2024 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:06:59]     -> gerando PDF...
+[09:07:01]     -> parse PDF...
+[09:07:01]     -> 18 medicoes parseadas
+[09:07:01]     -> 18 medicao(oes) inserida(s)
+[09:07:01] [129/602] 04 00260/2021 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[09:07:09]     -> gerando PDF...
+[09:07:12]     -> parse PDF...
+[09:07:12]     -> 60 medicoes parseadas
+[09:07:12]     -> 60 medicao(oes) inserida(s)
+[09:07:12] [130/602] 04 00276/2023 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[09:07:21]     -> gerando PDF...
+[09:07:23]     -> parse PDF...
+[09:07:23]     -> 41 medicoes parseadas
+[09:07:23]     -> 41 medicao(oes) inserida(s)
+[09:07:23] [131/602] 04 00421/2024 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[09:07:31]     -> gerando PDF...
+[09:07:34]     -> parse PDF...
+[09:07:34]     -> 26 medicoes parseadas
+[09:07:34]     -> 26 medicao(oes) inserida(s)
+[09:07:34] [132/602] 04 00520/2022 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[09:07:42]     -> gerando PDF...
+[09:07:45]     -> parse PDF...
+[09:07:45]     -> 48 medicoes parseadas
+[09:07:45]     -> 48 medicao(oes) inserida(s)
+[09:07:45] [133/602] 04 00633/2026 (S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO)
+[09:08:03]     [CONTRATO] nenhuma opcao retornada
+[09:08:03]     ignorado: Erro: Falha Contrato
+[09:08:03] [134/602] 05 00028/2015 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:08:11]     -> gerando PDF...
+[09:08:16]     -> parse PDF...
+[09:08:16]     -> 112 medicoes parseadas
+[09:08:16]     -> 112 medicao(oes) inserida(s)
+[09:08:16] [135/602] 05 00030/2015 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:08:24]     -> gerando PDF...
+[09:08:30]     -> parse PDF...
+[09:08:30]     -> 124 medicoes parseadas
+[09:08:30]     -> 124 medicao(oes) inserida(s)
+[09:08:30] [136/602] 05 00059/2022 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:08:39]     -> gerando PDF...
+[09:08:42]     -> parse PDF...
+[09:08:42]     -> 45 medicoes parseadas
+[09:08:42]     -> 45 medicao(oes) inserida(s)
+[09:08:42] [137/602] 05 00068/2026 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:08:50]     -> gerando PDF...
+[09:08:52]     -> parse PDF...
+[09:08:52]     -> 9 medicoes parseadas
+[09:08:52]     -> 9 medicao(oes) inserida(s)
+[09:08:52] [138/602] 05 00105/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:09:00]     -> gerando PDF...
+[09:09:03]     -> parse PDF...
+[09:09:03]     -> 26 medicoes parseadas
+[09:09:03]     -> 26 medicao(oes) inserida(s)
+[09:09:03] [139/602] 05 00114/2017 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:09:11]     -> gerando PDF...
+[09:09:14]     -> parse PDF...
+[09:09:14]     -> 55 medicoes parseadas
+[09:09:14]     -> 55 medicao(oes) inserida(s)
+[09:09:14] [140/602] 05 00130/2022 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:09:22]     -> gerando PDF...
+[09:09:26]     -> parse PDF...
+[09:09:26]     -> 54 medicoes parseadas
+[09:09:26]     -> 54 medicao(oes) inserida(s)
+[09:09:26] [141/602] 05 00133/2026 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:09:34]     -> gerando PDF...
+[09:09:36]     -> parse PDF...
+[09:09:36]     -> 1 medicoes parseadas
+[09:09:36]     -> 1 medicao(oes) inserida(s)
+[09:09:36] [142/602] 05 00135/2026 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:09:54]     [CONTRATO] nenhuma opcao retornada
+[09:09:54]     ignorado: Erro: Falha Contrato
+[09:09:54] [143/602] 05 00155/2023 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:10:03]     -> gerando PDF...
+[09:10:07]     -> parse PDF...
+[09:10:07]     -> 42 medicoes parseadas
+[09:10:07]     -> 42 medicao(oes) inserida(s)
+[09:10:07] [144/602] 05 00179/2023 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:10:15]     -> gerando PDF...
+[09:10:18]     -> parse PDF...
+[09:10:18]     -> 28 medicoes parseadas
+[09:10:18]     -> 28 medicao(oes) inserida(s)
+[09:10:18] [145/602] 05 00189/2017 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:10:26]     -> gerando PDF...
+[09:10:30]     -> parse PDF...
+[09:10:30]     -> 58 medicoes parseadas
+[09:10:30]     -> 58 medicao(oes) inserida(s)
+[09:10:30] [146/602] 05 00286/2025 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:10:38]     -> gerando PDF...
+[09:10:40]     -> parse PDF...
+[09:10:40]     -> 14 medicoes parseadas
+[09:10:40]     -> 14 medicao(oes) inserida(s)
+[09:10:40] [147/602] 05 00287/2025 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:10:49]     -> gerando PDF...
+[09:10:51]     -> parse PDF...
+[09:10:51]     -> 16 medicoes parseadas
+[09:10:51]     -> 16 medicao(oes) inserida(s)
+[09:10:51] [148/602] 05 00291/2026 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:00]     -> gerando PDF...
+[09:11:01]     -> parse PDF...
+[09:11:01]     -> 2 medicoes parseadas
+[09:11:01]     -> 2 medicao(oes) inserida(s)
+[09:11:01] [149/602] 05 00312/2023 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:10]     -> gerando PDF...
+[09:11:12]     -> parse PDF...
+[09:11:12]     -> 38 medicoes parseadas
+[09:11:12]     -> 38 medicao(oes) inserida(s)
+[09:11:12] [150/602] 05 00402/2021 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:21]     -> gerando PDF...
+[09:11:24]     -> parse PDF...
+[09:11:24]     -> 53 medicoes parseadas
+[09:11:24]     -> 53 medicao(oes) inserida(s)
+[09:11:24] [151/602] 05 00523/2023 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:32]     -> gerando PDF...
+[09:11:35]     -> parse PDF...
+[09:11:35]     -> 35 medicoes parseadas
+[09:11:35]     -> 35 medicao(oes) inserida(s)
+[09:11:35] [152/602] 05 00540/2024 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:43]     -> gerando PDF...
+[09:11:45]     -> parse PDF...
+[09:11:45]     -> 13 medicoes parseadas
+[09:11:45]     -> 13 medicao(oes) inserida(s)
+[09:11:45] [153/602] 05 00604/2022 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:11:53]     -> gerando PDF...
+[09:11:56]     -> parse PDF...
+[09:11:56]     -> 46 medicoes parseadas
+[09:11:56]     -> 46 medicao(oes) inserida(s)
+[09:11:56] [154/602] 05 00629/2014 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:12:04]     -> gerando PDF...
+[09:12:08]     -> parse PDF...
+[09:12:08]     -> 73 medicoes parseadas
+[09:12:08]     -> 73 medicao(oes) inserida(s)
+[09:12:08] [155/602] 05 00664/2025 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:12:17]     -> gerando PDF...
+[09:12:19]     -> parse PDF...
+[09:12:19]     -> 3 medicoes parseadas
+[09:12:19]     -> 3 medicao(oes) inserida(s)
+[09:12:19] [156/602] 05 00858/2014 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:12:27]     -> gerando PDF...
+[09:12:31]     -> parse PDF...
+[09:12:31]     -> 65 medicoes parseadas
+[09:12:31]     -> 65 medicao(oes) inserida(s)
+[09:12:31] [157/602] 05 00875/2014 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:12:39]     -> gerando PDF...
+[09:12:43]     -> parse PDF...
+[09:12:43]     -> 76 medicoes parseadas
+[09:12:43]     -> 76 medicao(oes) inserida(s)
+[09:12:43] [158/602] 05 00879/2014 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:12:52]     -> gerando PDF...
+[09:12:58]     -> parse PDF...
+[09:12:58]     -> 118 medicoes parseadas
+[09:12:58]     -> 118 medicao(oes) inserida(s)
+[09:12:58] [159/602] 05 00911/2016 (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[09:13:06]     -> gerando PDF...
+[09:13:10]     -> parse PDF...
+[09:13:10]     -> 92 medicoes parseadas
+[09:13:10]     -> 92 medicao(oes) inserida(s)
+[09:13:10] [160/602] 06 00111/2026 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:13:19]     -> gerando PDF...
+[09:13:21]     -> parse PDF...
+[09:13:21]     -> 3 medicoes parseadas
+[09:13:21]     -> 3 medicao(oes) inserida(s)
+[09:13:21] [161/602] 06 00120/2025 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:13:29]     -> gerando PDF...
+[09:13:32]     -> parse PDF...
+[09:13:32]     -> 20 medicoes parseadas
+[09:13:32]     -> 20 medicao(oes) inserida(s)
+[09:13:32] [162/602] 06 00298/2023 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:13:40]     -> gerando PDF...
+[09:13:43]     -> parse PDF...
+[09:13:43]     -> 40 medicoes parseadas
+[09:13:43]     -> 40 medicao(oes) inserida(s)
+[09:13:43] [163/602] 06 00331/2023 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:13:52]     -> gerando PDF...
+[09:13:54]     -> parse PDF...
+[09:13:54]     -> 38 medicoes parseadas
+[09:13:54]     -> 38 medicao(oes) inserida(s)
+[09:13:54] [164/602] 06 00343/2023 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:03]     -> gerando PDF...
+[09:14:05]     -> parse PDF...
+[09:14:05]     -> 16 medicoes parseadas
+[09:14:05]     -> 16 medicao(oes) inserida(s)
+[09:14:05] [165/602] 06 00416/2022 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:14]     -> gerando PDF...
+[09:14:16]     -> parse PDF...
+[09:14:16]     -> 31 medicoes parseadas
+[09:14:16]     -> 31 medicao(oes) inserida(s)
+[09:14:16] [166/602] 06 00428/2023 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:25]     -> gerando PDF...
+[09:14:27]     -> parse PDF...
+[09:14:27]     -> 38 medicoes parseadas
+[09:14:27]     -> 38 medicao(oes) inserida(s)
+[09:14:27] [167/602] 06 00625/2021 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:36]     -> gerando PDF...
+[09:14:38]     -> parse PDF...
+[09:14:38]     -> 36 medicoes parseadas
+[09:14:38]     -> 36 medicao(oes) inserida(s)
+[09:14:38] [168/602] 06 00645/2025 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:47]     -> gerando PDF...
+[09:14:49]     -> parse PDF...
+[09:14:49]     -> 9 medicoes parseadas
+[09:14:49]     -> 9 medicao(oes) inserida(s)
+[09:14:49] [169/602] 06 00646/2025 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:14:57]     -> gerando PDF...
+[09:14:59]     -> parse PDF...
+[09:14:59]     -> 8 medicoes parseadas
+[09:14:59]     -> 8 medicao(oes) inserida(s)
+[09:14:59] [170/602] 06 00798/2020 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:15:08]     -> gerando PDF...
+[09:15:10]     -> parse PDF...
+[09:15:10]     -> 8 medicoes parseadas
+[09:15:10]     -> 8 medicao(oes) inserida(s)
+[09:15:10] [171/602] 06 00834/2020 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:15:18]     -> gerando PDF...
+[09:15:21]     -> parse PDF...
+[09:15:21]     -> 48 medicoes parseadas
+[09:15:21]     -> 48 medicao(oes) inserida(s)
+[09:15:21] [172/602] 06 00919/2024 (S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS)
+[09:15:29]     -> gerando PDF...
+[09:15:32]     -> parse PDF...
+[09:15:32]     -> 19 medicoes parseadas
+[09:15:32]     -> 19 medicao(oes) inserida(s)
+[09:15:32] [173/602] 09 00047/2023 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:15:40]     -> gerando PDF...
+[09:15:43]     -> parse PDF...
+[09:15:43]     -> 42 medicoes parseadas
+[09:15:43]     -> 42 medicao(oes) inserida(s)
+[09:15:43] [174/602] 09 00070/2022 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:15:51]     -> gerando PDF...
+[09:15:54]     -> parse PDF...
+[09:15:54]     -> 52 medicoes parseadas
+[09:15:54]     -> 52 medicao(oes) inserida(s)
+[09:15:54] [175/602] 09 00397/2021 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:16:03]     -> gerando PDF...
+[09:16:05]     -> parse PDF...
+[09:16:06]     -> 43 medicoes parseadas
+[09:16:06]     -> 43 medicao(oes) inserida(s)
+[09:16:06] [176/602] 09 00498/2023 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:16:14]     -> gerando PDF...
+[09:16:16]     -> parse PDF...
+[09:16:16]     -> 13 medicoes parseadas
+[09:16:16]     -> 13 medicao(oes) inserida(s)
+[09:16:16] [177/602] 09 00705/2022 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:16:24]     -> gerando PDF...
+[09:16:27]     -> parse PDF...
+[09:16:27]     -> 31 medicoes parseadas
+[09:16:27]     -> 31 medicao(oes) inserida(s)
+[09:16:27] [178/602] 09 00837/2014 (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:16:35]     -> gerando PDF...
+[09:16:42]     -> parse PDF...
+[09:16:42]     -> 106 medicoes parseadas
+[09:16:42]     -> 106 medicao(oes) inserida(s)
+[09:16:42] [179/602] 10 00041/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:16:50]     -> gerando PDF...
+[09:16:53]     -> parse PDF...
+[09:16:53]     -> 44 medicoes parseadas
+[09:16:53]     -> 44 medicao(oes) inserida(s)
+[09:16:53] [180/602] 10 00058/2022 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:17:01]     -> gerando PDF...
+[09:17:06]     -> parse PDF...
+[09:17:06]     -> 56 medicoes parseadas
+[09:17:06]     -> 56 medicao(oes) inserida(s)
+[09:17:06] [181/602] 10 00062/2024 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:17:14]     -> gerando PDF...
+[09:17:17]     -> parse PDF...
+[09:17:17]     -> 28 medicoes parseadas
+[09:17:17]     -> 28 medicao(oes) inserida(s)
+[09:17:17] [182/602] 10 00094/2021 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:17:25]     -> gerando PDF...
+[09:17:29]     -> parse PDF...
+[09:17:29]     -> 64 medicoes parseadas
+[09:17:29]     -> 64 medicao(oes) inserida(s)
+[09:17:29] [183/602] 10 00136/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:17:37]     -> gerando PDF...
+[09:17:40]     -> parse PDF...
+[09:17:40]     -> 42 medicoes parseadas
+[09:17:40]     -> 42 medicao(oes) inserida(s)
+[09:17:40] [184/602] 10 00138/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:17:49]     -> gerando PDF...
+[09:17:52]     -> parse PDF...
+[09:17:52]     -> 44 medicoes parseadas
+[09:17:52]     -> 44 medicao(oes) inserida(s)
+[09:17:52] [185/602] 10 00169/2024 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:00]     -> gerando PDF...
+[09:18:03]     -> parse PDF...
+[09:18:03]     -> 32 medicoes parseadas
+[09:18:03]     -> 32 medicao(oes) inserida(s)
+[09:18:03] [186/602] 10 00230/2025 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:11]     -> gerando PDF...
+[09:18:14]     -> parse PDF...
+[09:18:14]     -> 17 medicoes parseadas
+[09:18:14]     -> 17 medicao(oes) inserida(s)
+[09:18:14] [187/602] 10 00325/2026 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:22]     -> gerando PDF...
+[09:18:24]     -> parse PDF...
+[09:18:24]     -> 2 medicoes parseadas
+[09:18:24]     -> 2 medicao(oes) inserida(s)
+[09:18:24] [188/602] 10 00329/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:32]     -> gerando PDF...
+[09:18:35]     -> parse PDF...
+[09:18:35]     -> 39 medicoes parseadas
+[09:18:35]     -> 39 medicao(oes) inserida(s)
+[09:18:35] [189/602] 10 00391/2022 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:43]     -> gerando PDF...
+[09:18:46]     -> parse PDF...
+[09:18:46]     -> 51 medicoes parseadas
+[09:18:46]     -> 51 medicao(oes) inserida(s)
+[09:18:46] [190/602] 10 00427/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:18:55]     -> gerando PDF...
+[09:18:58]     -> parse PDF...
+[09:18:58]     -> 38 medicoes parseadas
+[09:18:58]     -> 38 medicao(oes) inserida(s)
+[09:18:58] [191/602] 10 00547/2015 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:19:06]     -> gerando PDF...
+[09:19:16]     -> parse PDF...
+[09:19:16]     -> 140 medicoes parseadas
+[09:19:17]     -> 140 medicao(oes) inserida(s)
+[09:19:17] [192/602] 10 00588/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:19:25]     -> gerando PDF...
+[09:19:27]     -> parse PDF...
+[09:19:27]     -> 34 medicoes parseadas
+[09:19:27]     -> 34 medicao(oes) inserida(s)
+[09:19:27] [193/602] 10 00605/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:19:36]     -> gerando PDF...
+[09:19:39]     -> parse PDF...
+[09:19:39]     -> 36 medicoes parseadas
+[09:19:39]     -> 36 medicao(oes) inserida(s)
+[09:19:39] [194/602] 10 00631/2012 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:19:47]     -> gerando PDF...
+[09:19:53]     -> parse PDF...
+[09:19:53]     -> 170 medicoes parseadas
+[09:19:53]     -> 170 medicao(oes) inserida(s)
+[09:19:53] [195/602] 10 00635/2012 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:20:02]     -> gerando PDF...
+[09:20:08]     -> parse PDF...
+[09:20:09]     -> 144 medicoes parseadas
+[09:20:09]     -> 144 medicao(oes) inserida(s)
+[09:20:09] [196/602] 10 00635/2015 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:20:17]     -> gerando PDF...
+[09:20:30]     -> parse PDF...
+[09:20:30]     -> 145 medicoes parseadas
+[09:20:30]     -> 145 medicao(oes) inserida(s)
+[09:20:30] [197/602] 10 00636/2012 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:20:38]     -> gerando PDF...
+[09:20:45]     -> parse PDF...
+[09:20:45]     -> 166 medicoes parseadas
+[09:20:45]     -> 166 medicao(oes) inserida(s)
+[09:20:45] [198/602] 10 00650/2016 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:20:54]     -> gerando PDF...
+[09:20:59]     -> parse PDF...
+[09:20:59]     -> 119 medicoes parseadas
+[09:20:59]     -> 119 medicao(oes) inserida(s)
+[09:20:59] [199/602] 10 00717/2023 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:21:07]     -> gerando PDF...
+[09:21:10]     -> parse PDF...
+[09:21:10]     -> 27 medicoes parseadas
+[09:21:10]     -> 27 medicao(oes) inserida(s)
+[09:21:10] [200/602] 10 00802/2020 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:21:19]     -> gerando PDF...
+[09:21:22]     -> parse PDF...
+[09:21:22]     -> 63 medicoes parseadas
+[09:21:22]     -> 63 medicao(oes) inserida(s)
+[09:21:22] [201/602] 10 00821/2019 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:21:31]     -> gerando PDF...
+[09:21:35]     -> parse PDF...
+[09:21:35]     -> 78 medicoes parseadas
+[09:21:35]     -> 78 medicao(oes) inserida(s)
+[09:21:35] [202/602] 10 00844/2020 (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[09:21:43]     -> gerando PDF...
+[09:21:46]     -> parse PDF...
+[09:21:46]     -> 50 medicoes parseadas
+[09:21:46]     -> 50 medicao(oes) inserida(s)
+[09:21:46] [203/602] 11 00031/2024 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:21:55]     -> gerando PDF...
+[09:21:56]     -> parse PDF...
+[09:21:56]     -> 9 medicoes parseadas
+[09:21:56]     -> 9 medicao(oes) inserida(s)
+[09:21:57] [204/602] 11 00159/2022 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:22:05]     -> gerando PDF...
+[09:22:08]     -> parse PDF...
+[09:22:08]     -> 54 medicoes parseadas
+[09:22:08]     -> 54 medicao(oes) inserida(s)
+[09:22:08] [205/602] 11 00174/2017 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:22:16]     -> gerando PDF...
+[09:22:20]     -> parse PDF...
+[09:22:21]     -> 92 medicoes parseadas
+[09:22:21]     -> 92 medicao(oes) inserida(s)
+[09:22:21] [206/602] 11 00209/2025 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:22:29]     -> gerando PDF...
+[09:22:31]     -> parse PDF...
+[09:22:31]     -> 17 medicoes parseadas
+[09:22:31]     -> 17 medicao(oes) inserida(s)
+[09:22:31] [207/602] 11 00259/2016 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:22:39]     -> gerando PDF...
+[09:22:42]     -> parse PDF...
+[09:22:42]     -> 40 medicoes parseadas
+[09:22:42]     -> 40 medicao(oes) inserida(s)
+[09:22:42] [208/602] 11 00371/2017 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:22:50]     -> gerando PDF...
+[09:22:54]     -> parse PDF...
+[09:22:54]     -> 82 medicoes parseadas
+[09:22:54]     -> 82 medicao(oes) inserida(s)
+[09:22:54] [209/602] 11 00485/2020 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:02]     -> gerando PDF...
+[09:23:05]     -> parse PDF...
+[09:23:05]     -> 55 medicoes parseadas
+[09:23:06]     -> 55 medicao(oes) inserida(s)
+[09:23:06] [210/602] 11 00488/2020 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:14]     -> gerando PDF...
+[09:23:17]     -> parse PDF...
+[09:23:17]     -> 53 medicoes parseadas
+[09:23:17]     -> 53 medicao(oes) inserida(s)
+[09:23:17] [211/602] 11 00551/2023 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:25]     -> gerando PDF...
+[09:23:28]     -> parse PDF...
+[09:23:28]     -> 36 medicoes parseadas
+[09:23:28]     -> 36 medicao(oes) inserida(s)
+[09:23:28] [212/602] 11 00567/2023 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:36]     -> gerando PDF...
+[09:23:39]     -> parse PDF...
+[09:23:39]     -> 30 medicoes parseadas
+[09:23:39]     -> 30 medicao(oes) inserida(s)
+[09:23:39] [213/602] 11 00594/2026 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:47]     -> gerando PDF...
+[09:23:48]     -> parse PDF...
+[09:23:48]     -> 1 medicoes parseadas
+[09:23:48]     -> 1 medicao(oes) inserida(s)
+[09:23:48] [214/602] 11 00603/2018 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:23:57]     -> gerando PDF...
+[09:24:00]     -> parse PDF...
+[09:24:00]     -> 77 medicoes parseadas
+[09:24:00]     -> 77 medicao(oes) inserida(s)
+[09:24:00] [215/602] 11 00655/2025 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:24:08]     -> gerando PDF...
+[09:24:10]     -> parse PDF...
+[09:24:10]     -> 11 medicoes parseadas
+[09:24:10]     -> 11 medicao(oes) inserida(s)
+[09:24:10] [216/602] 11 00658/2017 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:24:28]     [CONTRATO] nenhuma opcao retornada
+[09:24:29]     ignorado: Erro: Falha Contrato
+[09:24:29] [217/602] 11 00824/2025 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:24:47]     [CONTRATO] nenhuma opcao retornada
+[09:24:47]     ignorado: Erro: Falha Contrato
+[09:24:47] [218/602] 11 00927/2015 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:24:55]     -> gerando PDF...
+[09:24:58]     -> parse PDF...
+[09:24:58]     -> 18 medicoes parseadas
+[09:24:58]     -> 18 medicao(oes) inserida(s)
+[09:24:58] [219/602] 11 00960/2015 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[09:25:06]     -> gerando PDF...
+[09:25:10]     -> parse PDF...
+[09:25:10]     -> 64 medicoes parseadas
+[09:25:10]     -> 64 medicao(oes) inserida(s)
+[09:25:10] [220/602] 12 00089/2023 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:25:18]     -> gerando PDF...
+[09:25:21]     -> parse PDF...
+[09:25:21]     -> 42 medicoes parseadas
+[09:25:21]     -> 42 medicao(oes) inserida(s)
+[09:25:21] [221/602] 12 00214/2019 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:25:30]     -> gerando PDF...
+[09:25:33]     -> parse PDF...
+[09:25:33]     -> 48 medicoes parseadas
+[09:25:33]     -> 48 medicao(oes) inserida(s)
+[09:25:33] [222/602] 12 00218/2022 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:25:41]     -> gerando PDF...
+[09:25:43]     -> parse PDF...
+[09:25:43]     -> 20 medicoes parseadas
+[09:25:43]     -> 20 medicao(oes) inserida(s)
+[09:25:43] [223/602] 12 00293/2021 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:25:51]     -> gerando PDF...
+[09:25:55]     -> parse PDF...
+[09:25:55]     -> 36 medicoes parseadas
+[09:25:55]     -> 36 medicao(oes) inserida(s)
+[09:25:55] [224/602] 12 00318/2025 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:26:13]     [CONTRATO] nenhuma opcao retornada
+[09:26:13]     ignorado: Erro: Falha Contrato
+[09:26:13] [225/602] 12 00350/2024 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:26:21]     -> gerando PDF...
+[09:26:24]     -> parse PDF...
+[09:26:24]     -> 28 medicoes parseadas
+[09:26:24]     -> 28 medicao(oes) inserida(s)
+[09:26:24] [226/602] 12 00368/2023 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:26:32]     -> gerando PDF...
+[09:26:35]     -> parse PDF...
+[09:26:35]     -> 37 medicoes parseadas
+[09:26:35]     -> 37 medicao(oes) inserida(s)
+[09:26:35] [227/602] 12 00384/2024 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:26:43]     -> gerando PDF...
+[09:26:45]     -> parse PDF...
+[09:26:45]     -> 28 medicoes parseadas
+[09:26:45]     -> 28 medicao(oes) inserida(s)
+[09:26:46] [228/602] 12 00439/2024 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:26:54]     -> gerando PDF...
+[09:26:56]     -> parse PDF...
+[09:26:56]     -> 17 medicoes parseadas
+[09:26:56]     -> 17 medicao(oes) inserida(s)
+[09:26:56] [229/602] 12 00480/2021 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:27:04]     -> gerando PDF...
+[09:27:07]     -> parse PDF...
+[09:27:07]     -> 28 medicoes parseadas
+[09:27:07]     -> 28 medicao(oes) inserida(s)
+[09:27:07] [230/602] 12 00568/2026 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:27:15]     -> gerando PDF...
+[09:27:17]     -> parse PDF...
+[09:27:17]     -> 3 medicoes parseadas
+[09:27:17]     -> 3 medicao(oes) inserida(s)
+[09:27:17] [231/602] 12 00575/2026 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:27:35]     [CONTRATO] nenhuma opcao retornada
+[09:27:35]     ignorado: Erro: Falha Contrato
+[09:27:35] [232/602] 12 00588/2024 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:27:43]     -> gerando PDF...
+[09:27:46]     -> parse PDF...
+[09:27:46]     -> 24 medicoes parseadas
+[09:27:46]     -> 24 medicao(oes) inserida(s)
+[09:27:46] [233/602] 12 00600/2025 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:27:54]     -> gerando PDF...
+[09:27:56]     -> parse PDF...
+[09:27:56]     -> 7 medicoes parseadas
+[09:27:56]     -> 7 medicao(oes) inserida(s)
+[09:27:56] [234/602] 12 00686/2020 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:28:04]     -> gerando PDF...
+[09:28:08]     -> parse PDF...
+[09:28:08]     -> 59 medicoes parseadas
+[09:28:08]     -> 59 medicao(oes) inserida(s)
+[09:28:08] [235/602] 12 00737/2025 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:28:26]     [CONTRATO] nenhuma opcao retornada
+[09:28:26]     ignorado: Erro: Falha Contrato
+[09:28:26] [236/602] 12 00799/2018 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:28:34]     -> gerando PDF...
+[09:28:37]     -> parse PDF...
+[09:28:37]     -> 46 medicoes parseadas
+[09:28:37]     -> 46 medicao(oes) inserida(s)
+[09:28:37] [237/602] 12 00857/2015 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:28:45]     -> gerando PDF...
+[09:28:49]     -> parse PDF...
+[09:28:49]     -> 66 medicoes parseadas
+[09:28:49]     -> 66 medicao(oes) inserida(s)
+[09:28:49] [238/602] 12 00961/2015 (S.R.E - GO/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL)
+[09:28:57]     -> gerando PDF...
+[09:29:03]     -> parse PDF...
+[09:29:03]     -> 101 medicoes parseadas
+[09:29:03]     -> 101 medicao(oes) inserida(s)
+[09:29:03] [239/602] 13 00425/2018 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:29:11]     -> gerando PDF...
+[09:29:16]     -> parse PDF...
+[09:29:16]     -> 90 medicoes parseadas
+[09:29:16]     -> 90 medicao(oes) inserida(s)
+[09:29:16] [240/602] 13 00434/2023 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:29:24]     -> gerando PDF...
+[09:29:27]     -> parse PDF...
+[09:29:27]     -> 38 medicoes parseadas
+[09:29:27]     -> 38 medicao(oes) inserida(s)
+[09:29:27] [241/602] 13 00607/2022 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:29:35]     -> gerando PDF...
+[09:29:37]     -> parse PDF...
+[09:29:37]     -> 8 medicoes parseadas
+[09:29:37]     -> 8 medicao(oes) inserida(s)
+[09:29:37] [242/602] 13 00651/2025 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:29:45]     -> gerando PDF...
+[09:29:47]     -> parse PDF...
+[09:29:47]     -> 10 medicoes parseadas
+[09:29:47]     -> 10 medicao(oes) inserida(s)
+[09:29:47] [243/602] 13 00655/2023 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:29:55]     -> gerando PDF...
+[09:29:58]     -> parse PDF...
+[09:29:58]     -> 35 medicoes parseadas
+[09:29:58]     -> 35 medicao(oes) inserida(s)
+[09:29:58] [244/602] 13 00685/2023 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:30:06]     -> gerando PDF...
+[09:30:08]     -> parse PDF...
+[09:30:08]     -> 15 medicoes parseadas
+[09:30:08]     -> 15 medicao(oes) inserida(s)
+[09:30:08] [245/602] 13 00938/2017 (S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA)
+[09:30:17]     -> gerando PDF...
+[09:30:22]     -> parse PDF...
+[09:30:22]     -> 103 medicoes parseadas
+[09:30:22]     -> 103 medicao(oes) inserida(s)
+[09:30:22] [246/602] 14 00070/2026 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[09:30:31]     -> gerando PDF...
+[09:30:33]     -> parse PDF...
+[09:30:33]     -> 7 medicoes parseadas
+[09:30:33]     -> 7 medicao(oes) inserida(s)
+[09:30:33] [247/602] 14 00335/2022 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[09:30:41]     -> gerando PDF...
+[09:30:45]     -> parse PDF...
+[09:30:45]     -> 51 medicoes parseadas
+[09:30:45]     -> 51 medicao(oes) inserida(s)
+[09:30:45] [248/602] 14 00360/2022 (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[09:30:53]     -> gerando PDF...
+[09:30:56]     -> parse PDF...
+[09:30:56]     -> 46 medicoes parseadas
+[09:30:56]     -> 46 medicao(oes) inserida(s)
+[09:30:56] [249/602] 15 00039/2023 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:31:04]     -> gerando PDF...
+[09:31:07]     -> parse PDF...
+[09:31:07]     -> 34 medicoes parseadas
+[09:31:07]     -> 34 medicao(oes) inserida(s)
+[09:31:07] [250/602] 15 00160/2026 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:31:16]     -> gerando PDF...
+[09:31:18]     -> parse PDF...
+[09:31:18]     -> 2 medicoes parseadas
+[09:31:18]     -> 2 medicao(oes) inserida(s)
+[09:31:18] [251/602] 15 00441/2014 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:31:26]     -> gerando PDF...
+[09:31:37]     -> parse PDF...
+[09:31:37]     -> 109 medicoes parseadas
+[09:31:37]     -> 109 medicao(oes) inserida(s)
+[09:31:37] [252/602] 15 00459/2022 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:31:45]     -> gerando PDF...
+[09:31:48]     -> parse PDF...
+[09:31:48]     -> 40 medicoes parseadas
+[09:31:48]     -> 40 medicao(oes) inserida(s)
+[09:31:48] [253/602] 15 00536/2022 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:31:56]     -> gerando PDF...
+[09:31:59]     -> parse PDF...
+[09:31:59]     -> 27 medicoes parseadas
+[09:31:59]     -> 27 medicao(oes) inserida(s)
+[09:31:59] [254/602] 15 00537/2022 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:32:07]     -> gerando PDF...
+[09:32:10]     -> parse PDF...
+[09:32:10]     -> 22 medicoes parseadas
+[09:32:10]     -> 22 medicao(oes) inserida(s)
+[09:32:10] [255/602] 15 00626/2023 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:32:18]     -> gerando PDF...
+[09:32:21]     -> parse PDF...
+[09:32:21]     -> 25 medicoes parseadas
+[09:32:21]     -> 25 medicao(oes) inserida(s)
+[09:32:21] [256/602] 15 00627/2023 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:32:29]     -> gerando PDF...
+[09:32:31]     -> parse PDF...
+[09:32:31]     -> 21 medicoes parseadas
+[09:32:31]     -> 21 medicao(oes) inserida(s)
+[09:32:31] [257/602] 15 00699/2025 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:32:40]     -> gerando PDF...
+[09:32:42]     -> parse PDF...
+[09:32:42]     -> 12 medicoes parseadas
+[09:32:42]     -> 12 medicao(oes) inserida(s)
+[09:32:42] [258/602] 15 00710/2020 (S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO)
+[09:32:50]     -> gerando PDF...
+[09:32:55]     -> parse PDF...
+[09:32:55]     -> 72 medicoes parseadas
+[09:32:55]     -> 72 medicao(oes) inserida(s)
+[09:32:55] [259/602] 16 00180/2021 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:33:03]     -> gerando PDF...
+[09:33:07]     -> parse PDF...
+[09:33:07]     -> 60 medicoes parseadas
+[09:33:07]     -> 60 medicao(oes) inserida(s)
+[09:33:07] [260/602] 16 00192/2019 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:33:15]     -> gerando PDF...
+[09:33:21]     -> parse PDF...
+[09:33:22]     -> 87 medicoes parseadas
+[09:33:22]     -> 87 medicao(oes) inserida(s)
+[09:33:22] [261/602] 16 00332/2023 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:33:30]     -> gerando PDF...
+[09:33:33]     -> parse PDF...
+[09:33:33]     -> 40 medicoes parseadas
+[09:33:33]     -> 40 medicao(oes) inserida(s)
+[09:33:33] [262/602] 16 00355/2014 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:33:41]     -> gerando PDF...
+[09:33:49]     -> parse PDF...
+[09:33:49]     -> 145 medicoes parseadas
+[09:33:49]     -> 145 medicao(oes) inserida(s)
+[09:33:49] [263/602] 16 00361/2026 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:34:07]     [CONTRATO] nenhuma opcao retornada
+[09:34:07]     ignorado: Erro: Falha Contrato
+[09:34:07] [264/602] 16 00381/2023 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:34:16]     -> gerando PDF...
+[09:34:19]     -> parse PDF...
+[09:34:19]     -> 37 medicoes parseadas
+[09:34:19]     -> 37 medicao(oes) inserida(s)
+[09:34:19] [265/602] 16 00503/2015 (CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE)
+[09:34:27]     -> gerando PDF...
+[09:34:35]     -> parse PDF...
+[09:34:35]     -> 130 medicoes parseadas
+[09:34:35]     -> 130 medicao(oes) inserida(s)
+[09:34:35] [266/602] 16 00534/2014 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:34:43]     -> gerando PDF...
+[09:34:48]     -> parse PDF...
+[09:34:48]     -> 95 medicoes parseadas
+[09:34:48]     -> 95 medicao(oes) inserida(s)
+[09:34:48] [267/602] 16 00574/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:34:56]     -> gerando PDF...
+[09:35:03]     -> parse PDF...
+[09:35:03]     -> 151 medicoes parseadas
+[09:35:03]     -> 151 medicao(oes) inserida(s)
+[09:35:03] [268/602] 16 00603/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:35:12]     -> gerando PDF...
+[09:35:22]     -> parse PDF...
+[09:35:22]     -> 123 medicoes parseadas
+[09:35:22]     -> 123 medicao(oes) inserida(s)
+[09:35:22] [269/602] 16 00606/2024 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:35:30]     -> gerando PDF...
+[09:35:33]     -> parse PDF...
+[09:35:33]     -> 22 medicoes parseadas
+[09:35:33]     -> 22 medicao(oes) inserida(s)
+[09:35:33] [270/602] 16 00614/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:35:42]     -> gerando PDF...
+[09:35:51]     -> parse PDF...
+[09:35:52]     -> 151 medicoes parseadas
+[09:35:52]     -> 151 medicao(oes) inserida(s)
+[09:35:52] [271/602] 16 00641/2023 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:36:00]     -> gerando PDF...
+[09:36:03]     -> parse PDF...
+[09:36:03]     -> 33 medicoes parseadas
+[09:36:03]     -> 33 medicao(oes) inserida(s)
+[09:36:03] [272/602] 16 00654/2022 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:36:11]     -> gerando PDF...
+[09:36:14]     -> parse PDF...
+[09:36:14]     -> 37 medicoes parseadas
+[09:36:14]     -> 37 medicao(oes) inserida(s)
+[09:36:14] [273/602] 16 00674/2024 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:36:22]     -> gerando PDF...
+[09:36:25]     -> parse PDF...
+[09:36:25]     -> 20 medicoes parseadas
+[09:36:25]     -> 20 medicao(oes) inserida(s)
+[09:36:25] [274/602] 16 00703/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:36:33]     -> gerando PDF...
+[09:36:42]     -> parse PDF...
+[09:36:42]     -> 141 medicoes parseadas
+[09:36:42]     -> 141 medicao(oes) inserida(s)
+[09:36:42] [275/602] 16 00734/2023 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:36:50]     -> gerando PDF...
+[09:36:53]     -> parse PDF...
+[09:36:53]     -> 31 medicoes parseadas
+[09:36:53]     -> 31 medicao(oes) inserida(s)
+[09:36:53] [276/602] 16 00840/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:37:01]     -> gerando PDF...
+[09:37:07]     -> parse PDF...
+[09:37:07]     -> 122 medicoes parseadas
+[09:37:07]     -> 122 medicao(oes) inserida(s)
+[09:37:07] [277/602] 16 00846/2025 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:37:16]     -> gerando PDF...
+[09:37:18]     -> parse PDF...
+[09:37:18]     -> 8 medicoes parseadas
+[09:37:18]     -> 8 medicao(oes) inserida(s)
+[09:37:18] [278/602] 16 00929/2014 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:37:26]     -> gerando PDF...
+[09:37:30]     -> parse PDF...
+[09:37:30]     -> 60 medicoes parseadas
+[09:37:30]     -> 60 medicao(oes) inserida(s)
+[09:37:30] [279/602] 16 01093/2013 (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[09:37:38]     -> gerando PDF...
+[09:37:50]     -> parse PDF...
+[09:37:50]     -> 151 medicoes parseadas
+[09:37:50]     -> 151 medicao(oes) inserida(s)
+[09:37:50] [280/602] 17 00261/2022 (S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO)
+[09:37:58]     -> gerando PDF...
+[09:38:01]     -> parse PDF...
+[09:38:01]     -> 33 medicoes parseadas
+[09:38:01]     -> 33 medicao(oes) inserida(s)
+[09:38:01] [281/602] 17 00280/2025 (S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO)
+[09:38:10]     -> gerando PDF...
+[09:38:12]     -> parse PDF...
+[09:38:12]     -> 16 medicoes parseadas
+[09:38:12]     -> 16 medicao(oes) inserida(s)
+[09:38:12] [282/602] 17 00432/2023 (S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO)
+[09:38:20]     -> gerando PDF...
+[09:38:23]     -> parse PDF...
+[09:38:23]     -> 32 medicoes parseadas
+[09:38:23]     -> 32 medicao(oes) inserida(s)
+[09:38:23] [283/602] 18 00131/2022 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:38:31]     -> gerando PDF...
+[09:38:34]     -> parse PDF...
+[09:38:34]     -> 33 medicoes parseadas
+[09:38:34]     -> 33 medicao(oes) inserida(s)
+[09:38:34] [284/602] 18 00191/2019 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:38:42]     -> gerando PDF...
+[09:38:47]     -> parse PDF...
+[09:38:48]     -> 60 medicoes parseadas
+[09:38:48]     -> 60 medicao(oes) inserida(s)
+[09:38:48] [285/602] 18 00255/2022 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:38:56]     -> gerando PDF...
+[09:38:59]     -> parse PDF...
+[09:38:59]     -> 33 medicoes parseadas
+[09:38:59]     -> 33 medicao(oes) inserida(s)
+[09:38:59] [286/602] 18 00324/2026 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:39:07]     -> gerando PDF...
+[09:39:09]     -> parse PDF...
+[09:39:09]     -> 3 medicoes parseadas
+[09:39:09]     -> 3 medicao(oes) inserida(s)
+[09:39:09] [287/602] 18 00493/2025 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:39:17]     -> gerando PDF...
+[09:39:19]     -> parse PDF...
+[09:39:19]     -> 14 medicoes parseadas
+[09:39:19]     -> 14 medicao(oes) inserida(s)
+[09:39:19] [288/602] 18 00517/2022 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:39:27]     -> gerando PDF...
+[09:39:30]     -> parse PDF...
+[09:39:30]     -> 39 medicoes parseadas
+[09:39:30]     -> 39 medicao(oes) inserida(s)
+[09:39:30] [289/602] 18 00557/2023 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:39:38]     -> gerando PDF...
+[09:39:41]     -> parse PDF...
+[09:39:41]     -> 21 medicoes parseadas
+[09:39:41]     -> 21 medicao(oes) inserida(s)
+[09:39:41] [290/602] 18 00569/2025 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:39:49]     -> gerando PDF...
+[09:39:51]     -> parse PDF...
+[09:39:51]     -> 12 medicoes parseadas
+[09:39:51]     -> 12 medicao(oes) inserida(s)
+[09:39:51] [291/602] 18 00679/2025 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:40:00]     -> gerando PDF...
+[09:40:02]     -> parse PDF...
+[09:40:02]     -> 9 medicoes parseadas
+[09:40:02]     -> 9 medicao(oes) inserida(s)
+[09:40:02] [292/602] 18 00687/2024 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:40:10]     -> gerando PDF...
+[09:40:12]     -> parse PDF...
+[09:40:12]     -> 23 medicoes parseadas
+[09:40:12]     -> 23 medicao(oes) inserida(s)
+[09:40:12] [293/602] 18 00843/2019 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:40:21]     -> gerando PDF...
+[09:40:25]     -> parse PDF...
+[09:40:25]     -> 53 medicoes parseadas
+[09:40:25]     -> 53 medicao(oes) inserida(s)
+[09:40:25] [294/602] 18 00899/2019 (S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ)
+[09:40:33]     -> gerando PDF...
+[09:40:38]     -> parse PDF...
+[09:40:38]     -> 72 medicoes parseadas
+[09:40:38]     -> 72 medicao(oes) inserida(s)
+[09:40:38] [295/602] 19 00127/2022 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:40:47]     -> gerando PDF...
+[09:40:50]     -> parse PDF...
+[09:40:50]     -> 50 medicoes parseadas
+[09:40:50]     -> 50 medicao(oes) inserida(s)
+[09:40:50] [296/602] 19 00142/2024 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:40:59]     -> gerando PDF...
+[09:41:01]     -> parse PDF...
+[09:41:01]     -> 28 medicoes parseadas
+[09:41:01]     -> 28 medicao(oes) inserida(s)
+[09:41:01] [297/602] 19 00194/2021 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:41:09]     -> gerando PDF...
+[09:41:13]     -> parse PDF...
+[09:41:13]     -> 60 medicoes parseadas
+[09:41:13]     -> 60 medicao(oes) inserida(s)
+[09:41:13] [298/602] 19 00324/2024 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:41:22]     -> gerando PDF...
+[09:41:24]     -> parse PDF...
+[09:41:25]     -> 23 medicoes parseadas
+[09:41:25]     -> 23 medicao(oes) inserida(s)
+[09:41:25] [299/602] 19 00345/2022 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:41:33]     -> gerando PDF...
+[09:41:36]     -> parse PDF...
+[09:41:36]     -> 48 medicoes parseadas
+[09:41:36]     -> 48 medicao(oes) inserida(s)
+[09:41:36] [300/602] 19 00526/2023 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:41:45]     -> gerando PDF...
+[09:41:48]     -> parse PDF...
+[09:41:48]     -> 35 medicoes parseadas
+[09:41:48]     -> 35 medicao(oes) inserida(s)
+[09:41:48] [301/602] 19 00587/2017 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:41:56]     -> gerando PDF...
+[09:42:01]     -> parse PDF...
+[09:42:01]     -> 70 medicoes parseadas
+[09:42:01]     -> 70 medicao(oes) inserida(s)
+[09:42:01] [302/602] 19 00644/2021 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:42:10]     -> gerando PDF...
+[09:42:13]     -> parse PDF...
+[09:42:13]     -> 51 medicoes parseadas
+[09:42:13]     -> 51 medicao(oes) inserida(s)
+[09:42:13] [303/602] 19 00695/2022 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:42:21]     -> gerando PDF...
+[09:42:26]     -> parse PDF...
+[09:42:26]     -> 46 medicoes parseadas
+[09:42:26]     -> 46 medicao(oes) inserida(s)
+[09:42:26] [304/602] 19 00716/2017 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:42:34]     -> gerando PDF...
+[09:42:39]     -> parse PDF...
+[09:42:39]     -> 76 medicoes parseadas
+[09:42:39]     -> 76 medicao(oes) inserida(s)
+[09:42:39] [305/602] 19 00758/2023 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:42:48]     -> gerando PDF...
+[09:42:51]     -> parse PDF...
+[09:42:51]     -> 33 medicoes parseadas
+[09:42:51]     -> 33 medicao(oes) inserida(s)
+[09:42:51] [306/602] 19 00934/2020 (S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL)
+[09:42:59]     -> gerando PDF...
+[09:43:02]     -> parse PDF...
+[09:43:02]     -> 55 medicoes parseadas
+[09:43:02]     -> 55 medicao(oes) inserida(s)
+[09:43:02] [307/602] 20 00074/2025 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:43:11]     -> gerando PDF...
+[09:43:13]     -> parse PDF...
+[09:43:13]     -> 19 medicoes parseadas
+[09:43:13]     -> 19 medicao(oes) inserida(s)
+[09:43:13] [308/602] 20 00101/2023 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:43:21]     -> gerando PDF...
+[09:43:24]     -> parse PDF...
+[09:43:24]     -> 42 medicoes parseadas
+[09:43:24]     -> 42 medicao(oes) inserida(s)
+[09:43:24] [309/602] 20 00245/2026 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:43:33]     -> gerando PDF...
+[09:43:35]     -> parse PDF...
+[09:43:35]     -> 3 medicoes parseadas
+[09:43:35]     -> 3 medicao(oes) inserida(s)
+[09:43:35] [310/602] 20 00308/2022 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:43:43]     -> gerando PDF...
+[09:43:45]     -> parse PDF...
+[09:43:45]     -> 31 medicoes parseadas
+[09:43:45]     -> 31 medicao(oes) inserida(s)
+[09:43:45] [311/602] 20 00563/2023 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:43:54]     -> gerando PDF...
+[09:43:56]     -> parse PDF...
+[09:43:56]     -> 19 medicoes parseadas
+[09:43:56]     -> 19 medicao(oes) inserida(s)
+[09:43:56] [312/602] 20 00580/2022 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:44:04]     -> gerando PDF...
+[09:44:06]     -> parse PDF...
+[09:44:06]     -> 15 medicoes parseadas
+[09:44:06]     -> 15 medicao(oes) inserida(s)
+[09:44:06] [313/602] 20 00866/2019 (S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS)
+[09:44:15]     -> gerando PDF...
+[09:44:18]     -> parse PDF...
+[09:44:18]     -> 42 medicoes parseadas
+[09:44:18]     -> 42 medicao(oes) inserida(s)
+[09:44:18] [314/602] 21 00087/2026 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:44:26]     -> gerando PDF...
+[09:44:28]     -> parse PDF...
+[09:44:28]     -> 6 medicoes parseadas
+[09:44:28]     -> 6 medicao(oes) inserida(s)
+[09:44:28] [315/602] 21 00241/2026 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:44:36]     -> gerando PDF...
+[09:44:38]     -> parse PDF...
+[09:44:38]     -> 4 medicoes parseadas
+[09:44:38]     -> 4 medicao(oes) inserida(s)
+[09:44:38] [316/602] 21 00259/2025 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:44:46]     -> gerando PDF...
+[09:44:48]     -> parse PDF...
+[09:44:48]     -> 16 medicoes parseadas
+[09:44:48]     -> 16 medicao(oes) inserida(s)
+[09:44:48] [317/602] 21 00409/2021 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:44:56]     -> gerando PDF...
+[09:45:01]     -> parse PDF...
+[09:45:01]     -> 63 medicoes parseadas
+[09:45:02]     -> 63 medicao(oes) inserida(s)
+[09:45:02] [318/602] 21 00512/2024 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:45:10]     -> gerando PDF...
+[09:45:12]     -> parse PDF...
+[09:45:12]     -> 26 medicoes parseadas
+[09:45:12]     -> 26 medicao(oes) inserida(s)
+[09:45:12] [319/602] 21 00566/2022 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:45:20]     -> gerando PDF...
+[09:45:23]     -> parse PDF...
+[09:45:23]     -> 27 medicoes parseadas
+[09:45:23]     -> 27 medicao(oes) inserida(s)
+[09:45:23] [320/602] 21 00820/2025 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:45:31]     -> gerando PDF...
+[09:45:33]     -> parse PDF...
+[09:45:33]     -> 9 medicoes parseadas
+[09:45:33]     -> 9 medicao(oes) inserida(s)
+[09:45:33] [321/602] 21 00923/2024 (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[09:45:41]     -> gerando PDF...
+[09:45:44]     -> parse PDF...
+[09:45:44]     -> 22 medicoes parseadas
+[09:45:44]     -> 22 medicao(oes) inserida(s)
+[09:45:44] [322/602] 22 00111/2025 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:45:52]     -> gerando PDF...
+[09:45:54]     -> parse PDF...
+[09:45:54]     -> 4 medicoes parseadas
+[09:45:54]     -> 4 medicao(oes) inserida(s)
+[09:45:54] [323/602] 22 00513/2023 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:02]     -> gerando PDF...
+[09:46:04]     -> parse PDF...
+[09:46:04]     -> 21 medicoes parseadas
+[09:46:04]     -> 21 medicao(oes) inserida(s)
+[09:46:05] [324/602] 22 00541/2021 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:13]     -> gerando PDF...
+[09:46:16]     -> parse PDF...
+[09:46:16]     -> 42 medicoes parseadas
+[09:46:16]     -> 42 medicao(oes) inserida(s)
+[09:46:16] [325/602] 22 00686/2023 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:24]     -> gerando PDF...
+[09:46:27]     -> parse PDF...
+[09:46:27]     -> 27 medicoes parseadas
+[09:46:27]     -> 27 medicao(oes) inserida(s)
+[09:46:27] [326/602] 22 00757/2023 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:35]     -> gerando PDF...
+[09:46:37]     -> parse PDF...
+[09:46:37]     -> 20 medicoes parseadas
+[09:46:37]     -> 20 medicao(oes) inserida(s)
+[09:46:38] [327/602] 22 00761/2024 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:46]     -> gerando PDF...
+[09:46:48]     -> parse PDF...
+[09:46:48]     -> 17 medicoes parseadas
+[09:46:48]     -> 17 medicao(oes) inserida(s)
+[09:46:48] [328/602] 22 00794/2021 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:46:56]     -> gerando PDF...
+[09:47:00]     -> parse PDF...
+[09:47:00]     -> 58 medicoes parseadas
+[09:47:00]     -> 58 medicao(oes) inserida(s)
+[09:47:00] [329/602] 22 00902/2020 (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[09:47:08]     -> gerando PDF...
+[09:47:13]     -> parse PDF...
+[09:47:13]     -> 65 medicoes parseadas
+[09:47:13]     -> 65 medicao(oes) inserida(s)
+[09:47:13] [330/602] 23 00217/2017 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:47:21]     -> gerando PDF...
+[09:47:25]     -> parse PDF...
+[09:47:25]     -> 70 medicoes parseadas
+[09:47:25]     -> 70 medicao(oes) inserida(s)
+[09:47:25] [331/602] 23 00426/2024 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:47:33]     -> gerando PDF...
+[09:47:35]     -> parse PDF...
+[09:47:35]     -> 12 medicoes parseadas
+[09:47:35]     -> 12 medicao(oes) inserida(s)
+[09:47:35] [332/602] 23 00456/2024 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:47:44]     -> gerando PDF...
+[09:47:46]     -> parse PDF...
+[09:47:46]     -> 27 medicoes parseadas
+[09:47:46]     -> 27 medicao(oes) inserida(s)
+[09:47:46] [333/602] 23 00565/2012 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:47:54]     -> gerando PDF...
+[09:47:59]     -> parse PDF...
+[09:47:59]     -> 75 medicoes parseadas
+[09:47:59]     -> 75 medicao(oes) inserida(s)
+[09:47:59] [334/602] 23 00658/2023 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:48:07]     -> gerando PDF...
+[09:48:09]     -> parse PDF...
+[09:48:09]     -> 21 medicoes parseadas
+[09:48:09]     -> 21 medicao(oes) inserida(s)
+[09:48:09] [335/602] 23 00662/2025 (0)
+[09:48:24]     [UNIDADE] nenhuma opcao retornada
+[09:48:24]     ignorado: Erro: Falha Unidade
+[09:48:24] [336/602] 23 00713/2019 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:48:32]     -> gerando PDF...
+[09:48:36]     -> parse PDF...
+[09:48:36]     -> 81 medicoes parseadas
+[09:48:36]     -> 81 medicao(oes) inserida(s)
+[09:48:36] [337/602] 23 00748/2023 (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[09:48:54]     [CONTRATO] nenhuma opcao retornada
+[09:48:54]     ignorado: Erro: Falha Contrato
+[09:48:54] [338/602] 24 00516/2023 (S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE)
+[09:49:02]     -> gerando PDF...
+[09:49:04]     -> parse PDF...
+[09:49:04]     -> 21 medicoes parseadas
+[09:49:04]     -> 21 medicao(oes) inserida(s)
+[09:49:04] [339/602] 24 00517/2023 (S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE)
+[09:49:13]     -> gerando PDF...
+[09:49:15]     -> parse PDF...
+[09:49:15]     -> 33 medicoes parseadas
+[09:49:15]     -> 33 medicao(oes) inserida(s)
+[09:49:15] [340/602] 25 00315/2025 (S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ)
+[09:49:23]     -> gerando PDF...
+[09:49:26]     -> parse PDF...
+[09:49:26]     -> 15 medicoes parseadas
+[09:49:26]     -> 15 medicao(oes) inserida(s)
+[09:49:26] [341/602] 26 00008/2024 (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[09:49:34]     -> gerando PDF...
+[09:49:37]     -> parse PDF...
+[09:49:37]     -> 31 medicoes parseadas
+[09:49:37]     -> 31 medicao(oes) inserida(s)
+[09:49:37] [342/602] 26 00504/2020 (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[09:49:45]     -> gerando PDF...
+[09:49:48]     -> parse PDF...
+[09:49:48]     -> 59 medicoes parseadas
+[09:49:48]     -> 59 medicao(oes) inserida(s)
+[09:49:48] [343/602] A Licitar - BR-158 - Implantação Campo Mourão – Roncador (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:50:06]     [CONTRATO] nenhuma opcao retornada
+[09:50:07]     ignorado: Erro: Falha Contrato
+[09:50:07] [344/602] A Licitar - BR-158 - Implantação Roncador – Palmital (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:50:25]     [CONTRATO] nenhuma opcao retornada
+[09:50:25]     ignorado: Erro: Falha Contrato
+[09:50:25] [345/602] A Licitar - Construção de trecho rodoviário Entr. TO-020 - Div. TO/MA (Goiatins) (0)
+[09:50:39]     [UNIDADE] nenhuma opcao retornada
+[09:50:40]     ignorado: Erro: Falha Unidade
+[09:50:40] [346/602] A Licitar - Contorno de Guaíra (S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ)
+[09:50:58]     [CONTRATO] nenhuma opcao retornada
+[09:50:58]     ignorado: Erro: Falha Contrato
+[09:50:58] [347/602] A Licitar - Implantação de rodovia Entr. BR-405 - Div. RN/CE (Estrada do Cajueiro) (0)
+[09:51:13]     [UNIDADE] nenhuma opcao retornada
+[09:51:13]     ignorado: Erro: Falha Unidade
+[09:51:13] [348/602] A Licitar: Construção de 14 OAEs - Trecho do Meio (0)
+[09:51:27]     [UNIDADE] nenhuma opcao retornada
+[09:51:27]     ignorado: Erro: Falha Unidade
+[09:51:27] [349/602] Adequação de trecho rodoviário Pecém – São Luís do Curu BR-222/CE (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:51:45]     [CONTRATO] nenhuma opcao retornada
+[09:51:46]     ignorado: Erro: Falha Contrato
+[09:51:46] [350/602] Adequação Marmelândia – Barracão - BR - 163 (PREV/FUTURA CONTRATAÇÃO)
+[09:52:00]     [UNIDADE] nenhuma opcao retornada
+[09:52:00]     ignorado: Erro: Falha Unidade
+[09:52:00] [351/602] BR-020/CE – Adequação Caucaia – Div. CE/PI (PREV/FUTURA CONTRATAÇÃO)
+[09:52:15]     [UNIDADE] nenhuma opcao retornada
+[09:52:15]     ignorado: Erro: Falha Unidade
+[09:52:15] [352/602] BR-101 - Travessia de Estância (PREV/FUTURA CONTRATAÇÃO)
+[09:52:29]     [UNIDADE] nenhuma opcao retornada
+[09:52:30]     ignorado: Erro: Falha Unidade
+[09:52:30] [353/602] BR-104/RN - Implantação e Adequação de Capacidade (PREV/FUTURA CONTRATAÇÃO)
+[09:52:44]     [UNIDADE] nenhuma opcao retornada
+[09:52:44]     ignorado: Erro: Falha Unidade
+[09:52:44] [354/602] BR-116/CE - Adequação com duplicação Boqueirão do Cesário – Tabuleiro do Norte (PREV/FUTURA CONTRATAÇÃO)
+[09:52:59]     [UNIDADE] nenhuma opcao retornada
+[09:52:59]     ignorado: Erro: Falha Unidade
+[09:52:59] [355/602] BR-153/PR – Implantação Alto do Amparo – Imbituva (PREV/FUTURA CONTRATAÇÃO)
+[09:53:13]     [UNIDADE] nenhuma opcao retornada
+[09:53:14]     ignorado: Erro: Falha Unidade
+[09:53:14] [356/602] BR-163/PR – Adequação de trecho rodoviário – Entroncamento BR-277/PR (Acesso Cascavel) - Marmelândia (PREV/FUTURA CONTRATAÇÃO)
+[09:53:28]     [UNIDADE] nenhuma opcao retornada
+[09:53:28]     ignorado: Erro: Falha Unidade
+[09:53:28] [357/602] BR-230/361/PB Adequação e Duplicação
+Farinha – Cajazeiras  - PAC PROJETO (DPP - DIRETORIA DE PLANEJAMENTO E PESQUISA)
+[09:53:46]     [CONTRATO] nenhuma opcao retornada
+[09:53:46]     ignorado: Erro: Falha Contrato
+[09:53:46] [358/602] BR-235/SE - Duplicação Aracaju – Itabaiana (PREV/FUTURA CONTRATAÇÃO)
+[09:54:01]     [UNIDADE] nenhuma opcao retornada
+[09:54:01]     ignorado: Erro: Falha Unidade
+[09:54:01] [359/602] BR-262/MG- Adequação de trecho rodoviário João Monlevade – Div ES/MG (PREV/FUTURA CONTRATAÇÃO)
+[09:54:15]     [UNIDADE] nenhuma opcao retornada
+[09:54:16]     ignorado: Erro: Falha Unidade
+[09:54:16] [360/602] BR-352/MG - Construção Div. GO/MG – Patos de Minas (PREV/FUTURA CONTRATAÇÃO)
+[09:54:30]     [UNIDADE] nenhuma opcao retornada
+[09:54:30]     ignorado: Erro: Falha Unidade
+[09:54:30] [361/602] BR-364/MG - Construção Gurinhatã – Div.GO/MG (PREV/FUTURA CONTRATAÇÃO)
+[09:54:45]     [UNIDADE] nenhuma opcao retornada
+[09:54:45]     ignorado: Erro: Falha Unidade
+[09:54:45] [362/602] BR-365/MG - Adequação Travessia Urbana Uberlândia (PREV/FUTURA CONTRATAÇÃO)
+[09:54:59]     [UNIDADE] nenhuma opcao retornada
+[09:55:00]     ignorado: Erro: Falha Unidade
+[09:55:00] [363/602] BR-476/PR - Adequação Curitiba – Adrianópolis (PREV/FUTURA CONTRATAÇÃO)
+[09:55:14]     [UNIDADE] nenhuma opcao retornada
+[09:55:15]     ignorado: Erro: Falha Unidade
+[09:55:15] [364/602] Caiçara do Rio do Vento – Riachuelo - Lote 2C (PREV/FUTURA CONTRATAÇÃO)
+[09:55:29]     [UNIDADE] nenhuma opcao retornada
+[09:55:29]     ignorado: Erro: Falha Unidade
+[09:55:29] [365/602] Construção de Benfeitorias previsto no PBAI (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:55:47]     [CONTRATO] nenhuma opcao retornada
+[09:55:48]     ignorado: Erro: Falha Contrato
+[09:55:48] [366/602] Construção Ponte sobre o Rio Mucuim (PREV/FUTURA CONTRATAÇÃO)
+[09:56:02]     [UNIDADE] nenhuma opcao retornada
+[09:56:02]     ignorado: Erro: Falha Unidade
+[09:56:02] [367/602] Cruzamento Rodoferroviário TLSA MVP 11 x BR-222/CE – Entr. Acesso ao Porto de Pecém (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[09:56:20]     [CONTRATO] nenhuma opcao retornada
+[09:56:21]     ignorado: Erro: Falha Contrato
+[09:56:21] [368/602] Despesas com honorários periciais | Superintendência Regional Do Dnit No Estado Da Bahia | BR-030 -1 (N/A)
+[09:56:36]     [UNIDADE] nenhuma opcao retornada
+[09:56:36]     ignorado: Erro: Falha Unidade
+[09:56:36] [369/602] Despesas com honorários periciais | Superintendência Regional Do Dnit No Estado Da Bahia | BR-101 - (N/A)
+[09:56:50]     [UNIDADE] nenhuma opcao retornada
+[09:56:50]     ignorado: Erro: Falha Unidade
+[09:56:50] [370/602] Div. RN/CE – BR-304 - Mossoró - Lote 1A (PREV/FUTURA CONTRATAÇÃO)
+[09:57:05]     [UNIDADE] nenhuma opcao retornada
+[09:57:05]     ignorado: Erro: Falha Unidade
+[09:57:05] [371/602] Entr. BR-104 – BR-304 - Angicos - Lote 2A (PREV/FUTURA CONTRATAÇÃO)
+[09:57:20]     [UNIDADE] nenhuma opcao retornada
+[09:57:20]     ignorado: Erro: Falha Unidade
+[09:57:20] [372/602] Entr. RN-233 – BR-304 - Angicos - Lote 1C (PREV/FUTURA CONTRATAÇÃO)
+[09:57:34]     [UNIDADE] nenhuma opcao retornada
+[09:57:34]     ignorado: Erro: Falha Unidade
+[09:57:34] [373/602] Futura sem PREV -  A Contratar | BR-343 - 260,70 à 271,35 | A Contratar | Pavimentação (PREV/FUTURA CONTRATAÇÃO)
+[09:57:49]     [UNIDADE] nenhuma opcao retornada
+[09:57:49]     ignorado: Erro: Falha Unidade
+[09:57:49] [374/602] Futura sem PREV -  A Contratar | BR-343 - 303,1 à 312,37 | A Contratar | Pavimentação (PREV/FUTURA CONTRATAÇÃO)
+[09:58:04]     [UNIDADE] nenhuma opcao retornada
+[09:58:04]     ignorado: Erro: Falha Unidade
+[09:58:04] [375/602] Futura sem PREV - Duplicação de Monsenhor Gil até a Estaca Zero (PREV/FUTURA CONTRATAÇÃO)
+[09:58:19]     [UNIDADE] nenhuma opcao retornada
+[09:58:19]     ignorado: Erro: Falha Unidade
+[09:58:19] [376/602] Futura sem PREV | A Contratar | BR-226 - 124,90 à 227,70 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[09:58:33]     [UNIDADE] nenhuma opcao retornada
+[09:58:33]     ignorado: Erro: Falha Unidade
+[09:58:33] [377/602] Futura sem PREV | A Contratar | BR-343 - 260,70 à 271,35 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[09:58:48]     [UNIDADE] nenhuma opcao retornada
+[09:58:48]     ignorado: Erro: Falha Unidade
+[09:58:48] [378/602] Futura sem PREV | A Contratar | BR-343 - 303,1 à 312,37 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[09:59:03]     [UNIDADE] nenhuma opcao retornada
+[09:59:03]     ignorado: Erro: Falha Unidade
+[09:59:03] [379/602] Futura sem PREV | A Contratar | BR-343 - 346,70 à 347,08 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[09:59:17]     [UNIDADE] nenhuma opcao retornada
+[09:59:17]     ignorado: Erro: Falha Unidade
+[09:59:17] [380/602] Futura sem PREV | A Contratar | BR-343 - 347,10  à 349,10 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[09:59:32]     [UNIDADE] nenhuma opcao retornada
+[09:59:32]     ignorado: Erro: Falha Unidade
+[09:59:32] [381/602] Futura sem PREV- Duplicação de Trecho Rodoviário - Campo Maior - Altos (PREV/FUTURA CONTRATAÇÃO)
+[09:59:47]     [UNIDADE] nenhuma opcao retornada
+[09:59:47]     ignorado: Erro: Falha Unidade
+[09:59:47] [382/602] PAC obra Pavimentação Paranã – Divisa TO/GO? (PREV/FUTURA CONTRATAÇÃO)
+[10:00:01]     [UNIDADE] nenhuma opcao retornada
+[10:00:02]     ignorado: Erro: Falha Unidade
+[10:00:02] [383/602] PAC OBRA | BR-242/BA Construção – Castro Alves– Santo Antônio (PREV/FUTURA CONTRATAÇÃO)
+[10:00:16]     [UNIDADE] nenhuma opcao retornada
+[10:00:16]     ignorado: Erro: Falha Unidade
+[10:00:16] [384/602] PAC OBRA | BR-242/BA Duplicação – Santo Antônio – Nazaré das Farinhas (PREV/FUTURA CONTRATAÇÃO)
+[10:00:31]     [UNIDADE] nenhuma opcao retornada
+[10:00:31]     ignorado: Erro: Falha Unidade
+[10:00:31] [385/602] PAC OBRA | BR-242/BA Duplicação- Barreiras – Luís Eduardo Magalhães (PREV/FUTURA CONTRATAÇÃO)
+[10:00:45]     [UNIDADE] nenhuma opcao retornada
+[10:00:45]     ignorado: Erro: Falha Unidade
+[10:00:45] [386/602] PAC OBRA |ESTADUAL BNDES |BR-230/PB - Construção do Arco Metropolitano de João Pessoa (N/A)
+[10:01:00]     [UNIDADE] nenhuma opcao retornada
+[10:01:00]     ignorado: Erro: Falha Unidade
+[10:01:00] [387/602] PAC PROJETO - trecho sul Campina - BR-104 (ainda não está na NPO) (N/A)
+[10:01:14]     [UNIDADE] nenhuma opcao retornada
+[10:01:15]     ignorado: Erro: Falha Unidade
+[10:01:15] [388/602] PAC projeto BR-235/TO – Construção de trecho rodoviário?
+Div.MA/TO – Pedro Afonso – Entr. BR-153 (Lo (PREV/FUTURA CONTRATAÇÃO)
+[10:01:29]     [UNIDADE] nenhuma opcao retornada
+[10:01:29]     ignorado: Erro: Falha Unidade
+[10:01:29] [389/602] PAC PROJETO | Adequação com Duplicação Farinha - Cajazeiras (N/A)
+[10:01:44]     [UNIDADE] nenhuma opcao retornada
+[10:01:45]     ignorado: Erro: Falha Unidade
+[10:01:45] [390/602] PAC PROJETO | Adequação Entr.BR-122 – Ourolândia (PREV/FUTURA CONTRATAÇÃO)
+[10:01:59]     [UNIDADE] nenhuma opcao retornada
+[10:02:00]     ignorado: Erro: Falha Unidade
+[10:02:00] [391/602] PAC PROJETO | Adequação Lote 4 e 5-Div.GO/BA – Luís Eduardo Magalhães (PREV/FUTURA CONTRATAÇÃO)
+[10:02:14]     [UNIDADE] nenhuma opcao retornada
+[10:02:15]     ignorado: Erro: Falha Unidade
+[10:02:15] [392/602] PAC PROJETO | BR-010/GO Implantação de trecho rodoviário Entr.GO-118 – Div.GO/TO (N/A)
+[10:02:29]     [UNIDADE] nenhuma opcao retornada
+[10:02:29]     ignorado: Erro: Falha Unidade
+[10:02:29] [393/602] PAC PROJETO | BR-020/GO - Adequação de trecho rodoviário Formosa – Div.GO/BA (N/A)
+[10:02:44]     [UNIDADE] nenhuma opcao retornada
+[10:02:44]     ignorado: Erro: Falha Unidade
+[10:02:44] [394/602] PAC PROJETO | BR-070/MT - Duplicação trevo do Lagarto a Livramento - Adequação da serra do Mangaval (N/A)
+[10:02:58]     [UNIDADE] nenhuma opcao retornada
+[10:02:58]     ignorado: Erro: Falha Unidade
+[10:02:58] [395/602] PAC PROJETO | BR-101/BA Duplicação Eunápolis-Mucuri/Itabatã (PREV/FUTURA CONTRATAÇÃO)
+[10:03:13]     [UNIDADE] nenhuma opcao retornada
+[10:03:13]     ignorado: Erro: Falha Unidade
+[10:03:13] [396/602] PAC PROJETO | BR-174/MT - Implantação porto Santos Antônio das lendas divisa MT/AM (N/A)
+[10:03:27]     [UNIDADE] nenhuma opcao retornada
+[10:03:28]     ignorado: Erro: Falha Unidade
+[10:03:28] [397/602] PAC PROJETO | BR-242/BA Implantação Muquém do São Francisco-Distrito de Javi-BA-172-Ibotirama (BA-16 (PREV/FUTURA CONTRATAÇÃO)
+[10:03:42]     [UNIDADE] nenhuma opcao retornada
+[10:03:42]     ignorado: Erro: Falha Unidade
+[10:03:42] [398/602] PAC PROJETO | BR-319/RO Implantação OAE no Trevo do Roque (PREV/FUTURA CONTRATAÇÃO)
+[10:03:57]     [UNIDADE] nenhuma opcao retornada
+[10:03:57]     ignorado: Erro: Falha Unidade
+[10:03:57] [399/602] PAC PROJETO | BR-364/RO Adequação Cacoal – Porto Velho (PREV/FUTURA CONTRATAÇÃO)
+[10:04:11]     [UNIDADE] nenhuma opcao retornada
+[10:04:12]     ignorado: Erro: Falha Unidade
+[10:04:12] [400/602] PAC PROJETO | BR-367/BA Adequação - Entr.BA-001 (Santa Cruz de Cabrália)-Entr.BA-001(B) (Para Tranco (PREV/FUTURA CONTRATAÇÃO)
+[10:04:26]     [UNIDADE] nenhuma opcao retornada
+[10:04:26]     ignorado: Erro: Falha Unidade
+[10:04:26] [401/602] PAC PROJETO | Duplicação Piripiri - Campo Maior | BR-343/PI - 180,4 à 263,6 (PREV/FUTURA CONTRATAÇÃO)
+[10:04:41]     [UNIDADE] nenhuma opcao retornada
+[10:04:41]     ignorado: Erro: Falha Unidade
+[10:04:41] [402/602] PAC PROJETO | Implantação do km 63,80 ao km 189,3 (Lotes 2 e 3)?(125,50 km) (Ainda não está na NPO) (N/A)
+[10:04:55]     [UNIDADE] nenhuma opcao retornada
+[10:04:56]     ignorado: Erro: Falha Unidade
+[10:04:56] [403/602] PAC PROJETO | trecho norte BR-104/PB - Adequação Campina Grande - Divisa RN - Norte (N/A)
+[10:05:10]     [UNIDADE] nenhuma opcao retornada
+[10:05:10]     ignorado: Erro: Falha Unidade
+[10:05:10] [404/602] Prev  CONTR | A Contratar | BR-280 - 36,70 à 74,58 | A Contratar | Reconhecimento de dívida (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[10:05:28]     [CONTRATO] nenhuma opcao retornada
+[10:05:29]     ignorado: Erro: Falha Contrato
+[10:05:29] [405/602] PREV  LAJES - CERRO CORA (ainda não está na NPO) (N/A)
+[10:05:43]     [UNIDADE] nenhuma opcao retornada
+[10:05:43]     ignorado: Erro: Falha Unidade
+[10:05:43] [406/602] Prev (Não está na NPO) - Remanescente do Lote B da BR-242 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[10:06:02]     [CONTRATO] nenhuma opcao retornada
+[10:06:02]     ignorado: Erro: Falha Contrato
+[10:06:02] [407/602] PREV (NÃO ESTÁ NA NPO) | A Contratar | Construção Petrolândia - Inajá - 50km| BR-110/PE (N/A)
+[10:06:16]     [UNIDADE] nenhuma opcao retornada
+[10:06:16]     ignorado: Erro: Falha Unidade
+[10:06:16] [408/602] PREV (NÃO ESTÁ NA NPO) | A Contratar | Variante do Arco Metropolitando de Recife | BR-101/408-PE (N/A)
+[10:06:31]     [UNIDADE] nenhuma opcao retornada
+[10:06:31]     ignorado: Erro: Falha Unidade
+[10:06:31] [409/602] PREV (NÃO ESTÁ NA NPO) | A Contratar | Viaduto do Arco Metropolitano de Recife (Viaduto Vitarella) | (N/A)
+[10:06:45]     [UNIDADE] nenhuma opcao retornada
+[10:06:46]     ignorado: Erro: Falha Unidade
+[10:06:46] [410/602] Prev - Contorno de Balsas - BR-330/MA (0)
+[10:07:00]     [UNIDADE] nenhuma opcao retornada
+[10:07:00]     ignorado: Erro: Falha Unidade
+[10:07:00] [411/602] PREV - Supervisão da Ponte de Igapó Açu (N/A)
+[10:07:15]     [UNIDADE] nenhuma opcao retornada
+[10:07:15]     ignorado: Erro: Falha Unidade
+[10:07:15] [412/602] Prev 01 - Desapropriações 135/MG (N/A)
+[10:07:29]     [UNIDADE] nenhuma opcao retornada
+[10:07:29]     ignorado: Erro: Falha Unidade
+[10:07:29] [413/602] Prev 01 CONTR - 000600/2023-23 | A Contratar | BR-010 - 541,8 à 541,81 | A Contratar | Supervisão (N/A)
+[10:07:44]     [UNIDADE] nenhuma opcao retornada
+[10:07:44]     ignorado: Erro: Falha Unidade
+[10:07:44] [414/602] Prev 01 CONTR - 090480/2024-12 | BR-153/GO/MG - Construção de Ponte sobre o Rio Paranaíba em Itumbia (N/A)
+[10:07:58]     [UNIDADE] nenhuma opcao retornada
+[10:07:59]     ignorado: Erro: Falha Unidade
+[10:07:59] [415/602] Prev 01 CONTR - Adequação de Pacajus - Boqueirão do Cesário - Lotes 2 e 3 (S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ)
+[10:08:17]     [CONTRATO] nenhuma opcao retornada
+[10:08:17]     ignorado: Erro: Falha Contrato
+[10:08:17] [416/602] Prev 01 CONTR - Pavimentação - km 0,00 ao km 170,00 (N/A)
+[10:08:32]     [UNIDADE] nenhuma opcao retornada
+[10:08:32]     ignorado: Erro: Falha Unidade
+[10:08:32] [417/602] Prev 01 CONTR | A Contratar | ADEQUAÇÃO DA TRAVESSIA URBANA DE PETROLINA NAS BR-407/428-PE| A Contra (N/A)
+[10:08:49]     [UNIDADE] nenhuma opcao retornada
+[10:08:50]     ignorado: Erro: Falha Unidade
+[10:08:50] [418/602] Prev 01 CONTR | A Contratar | BR-010 - 408,80 a 448,30 | Adequação (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[10:09:09]     [CONTRATO] nenhuma opcao retornada
+[10:09:09]     ignorado: Erro: Falha Contrato
+[10:09:09] [419/602] Prev 01 CONTR | A contratar | BR-020 - 775,5 à 787,3 | Desapropriações (N/A)
+[10:09:24]     [UNIDADE] nenhuma opcao retornada
+[10:09:24]     ignorado: Erro: Falha Unidade
+[10:09:24] [420/602] Prev 01 CONTR | A Contratar | BR-030 - 0 à 190,8 | A Contratar |Licenças e Autorizações (N/A)
+[10:09:38]     [UNIDADE] nenhuma opcao retornada
+[10:09:38]     ignorado: Erro: Falha Unidade
+[10:09:38] [421/602] Prev 01 CONTR | A Contratar | BR-030 - 845,5 à 894,4 | A Contratar | Desapropriações (N/A)
+[10:09:53]     [UNIDADE] nenhuma opcao retornada
+[10:09:53]     ignorado: Erro: Falha Unidade
+[10:09:53] [422/602] Prev 01 CONTR | A Contratar | BR-040 - 0 à 0 | A Contratar |Construção Valparaíso (N/A)
+[10:10:08]     [UNIDADE] nenhuma opcao retornada
+[10:10:08]     ignorado: Erro: Falha Unidade
+[10:10:08] [423/602] Prev 01 CONTR | A Contratar | BR-060 - 0 à 0 | A Contratar | Pavimentação Goiânia - Jatai (N/A)
+[10:10:22]     [UNIDADE] nenhuma opcao retornada
+[10:10:23]     ignorado: Erro: Falha Unidade
+[10:10:23] [424/602] Prev 01 CONTR | A Contratar | BR-070 - km 65 - km 188 | A Contratar |Adequação de Cocalzinho de Góia (N/A)
+[10:10:37]     [UNIDADE] nenhuma opcao retornada
+[10:10:37]     ignorado: Erro: Falha Unidade
+[10:10:37] [425/602] Prev 01 CONTR | A Contratar | BR-080 - Lote 3 | A Contratar | (Não está no NPO) (N/A)
+[10:10:52]     [UNIDADE] nenhuma opcao retornada
+[10:10:52]     ignorado: Erro: Falha Unidade
+[10:10:52] [426/602] Prev 01 CONTR | A Contratar | BR-101 - 503 à 509 | A Contratar | Adequação (N/A)
+[10:11:07]     [UNIDADE] nenhuma opcao retornada
+[10:11:07]     ignorado: Erro: Falha Unidade
+[10:11:07] [427/602] Prev 01 CONTR | A Contratar | BR-116 - 0 à 34,80 | A Contratar | Desapropriação (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[10:11:25]     [CONTRATO] nenhuma opcao retornada
+[10:11:25]     ignorado: Erro: Falha Contrato
+[10:11:25] [428/602] Prev 01 CONTR | A Contratar | BR-116 - 211 à 338 | A Licitar | Eliminação de Ponto crítico (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:11:43]     [CONTRATO] nenhuma opcao retornada
+[10:11:43]     ignorado: Erro: Falha Contrato
+[10:11:44] [429/602] Prev 01 CONTR | A Contratar | BR-153 - 0 à 0 | A Contratar | Contorno rodoviário Goiânia (N/A)
+[10:11:58]     [UNIDADE] nenhuma opcao retornada
+[10:11:58]     ignorado: Erro: Falha Unidade
+[10:11:58] [430/602] Prev 01 CONTR | A Contratar | BR-153 Erechim Passo Fundo| A Contratar (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:12:16]     [CONTRATO] nenhuma opcao retornada
+[10:12:16]     ignorado: Erro: Falha Contrato
+[10:12:16] [431/602] Prev 01 CONTR | A Contratar | BR-230 -  390,87 a 398,95 | A Contratar | Obra (S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ)
+[10:12:35]     [CONTRATO] nenhuma opcao retornada
+[10:12:35]     ignorado: Erro: Falha Contrato
+[10:12:35] [432/602] Prev 01 CONTR | A Contratar | BR-230 - 0 à 984 | A Contratar | Gestão Ambiental (N/A)
+[10:12:49]     [UNIDADE] nenhuma opcao retornada
+[10:12:49]     ignorado: Erro: Falha Unidade
+[10:12:49] [433/602] Prev 01 CONTR | A Contratar | BR-230 - 569,6 à 572,28 | Supervisão (N/A)
+[10:13:04]     [UNIDADE] nenhuma opcao retornada
+[10:13:04]     ignorado: Erro: Falha Unidade
+[10:13:04] [434/602] Prev 01 CONTR | A Contratar | BR-235 - 0 à 114,8 | A Contratar | Supervisão (N/A)
+[10:13:18]     [UNIDADE] nenhuma opcao retornada
+[10:13:18]     ignorado: Erro: Falha Unidade
+[10:13:18] [435/602] Prev 01 CONTR | A contratar | BR-235 - 318,4 à 322,4 | A Lavrar | Desapropriações (N/A)
+[10:13:33]     [UNIDADE] nenhuma opcao retornada
+[10:13:33]     ignorado: Erro: Falha Unidade
+[10:13:33] [436/602] Prev 01 CONTR | A Contratar | BR-242 - 391 à 394 | A Contratar | Pavimentação (N/A)
+[10:13:48]     [UNIDADE] nenhuma opcao retornada
+[10:13:48]     ignorado: Erro: Falha Unidade
+[10:13:48] [437/602] Prev 01 CONTR | A Contratar | BR-242 | A Contratar | Obra (N/A)
+[10:14:02]     [UNIDADE] nenhuma opcao retornada
+[10:14:02]     ignorado: Erro: Falha Unidade
+[10:14:02] [438/602] Prev 01 CONTR | A Contratar | BR-242 | A Licitar | Pavimentação (N/A)
+[10:14:17]     [UNIDADE] nenhuma opcao retornada
+[10:14:17]     ignorado: Erro: Falha Unidade
+[10:14:17] [439/602] Prev 01 CONTR | A Contratar | BR-285 - 0,0 à 8,80| A Contratar |Duplicação (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:14:35]     [CONTRATO] nenhuma opcao retornada
+[10:14:36]     ignorado: Erro: Falha Contrato
+[10:14:36] [440/602] Prev 01 CONTR | A Contratar | BR-285/RS (PREV/FUTURA CONTRATAÇÃO)
+[10:14:50]     [UNIDADE] nenhuma opcao retornada
+[10:14:50]     ignorado: Erro: Falha Unidade
+[10:14:50] [441/602] Prev 01 CONTR | A Contratar | BR-308 - 203,3 à 318,9 | A Contratar | Gestão Ambiental (N/A)
+[10:15:05]     [UNIDADE] nenhuma opcao retornada
+[10:15:05]     ignorado: Erro: Falha Unidade
+[10:15:05] [442/602] Prev 01 CONTR | A Contratar | BR-308 - km 204,30 a 276,40 | 11 OAE's (N/A)
+[10:15:19]     [UNIDADE] nenhuma opcao retornada
+[10:15:19]     ignorado: Erro: Falha Unidade
+[10:15:19] [443/602] Prev 01 CONTR | A Contratar | BR-316 - 67,6 à 112,6 | A Contratar | Gestão Ambiental (N/A)
+[10:15:34]     [UNIDADE] nenhuma opcao retornada
+[10:15:34]     ignorado: Erro: Falha Unidade
+[10:15:34] [444/602] Prev 01 CONTR | A Contratar | BR-317 - 289,3 à 299,4 | A Contratar | Construção Oae (N/A)
+[10:15:48]     [UNIDADE] nenhuma opcao retornada
+[10:15:49]     ignorado: Erro: Falha Unidade
+[10:15:49] [445/602] Prev 01 CONTR | A Contratar | BR-319 - 103,5 à 665,7 | A Contratar | Adequação (N/A)
+[10:16:03]     [UNIDADE] nenhuma opcao retornada
+[10:16:03]     ignorado: Erro: Falha Unidade
+[10:16:03] [446/602] Prev 01 CONTR | A Contratar | BR-330 - 1,3 à 115,78 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[10:16:18]     [UNIDADE] nenhuma opcao retornada
+[10:16:18]     ignorado: Erro: Falha Unidade
+[10:16:18] [447/602] Prev 01 CONTR | A Contratar | BR-343 - 347,10  à 349,10 | A Contratar | Duplicação (PREV/FUTURA CONTRATAÇÃO)
+[10:16:32]     [UNIDADE] nenhuma opcao retornada
+[10:16:33]     ignorado: Erro: Falha Unidade
+[10:16:33] [448/602] Prev 01 CONTR | A Contratar | BR-364 - 752 à 752,3 | A Contratar | Construção Oae (N/A)
+[10:16:47]     [UNIDADE] nenhuma opcao retornada
+[10:16:47]     ignorado: Erro: Falha Unidade
+[10:16:47] [449/602] Prev 01 CONTR | A Contratar | BR-364| Adequação Perímetro Urbano de Ariquemes/RO (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[10:17:05]     [CONTRATO] nenhuma opcao retornada
+[10:17:05]     ignorado: Erro: Falha Contrato
+[10:17:05] [450/602] Prev 01 CONTR | A Contratar | BR-365 - 276,94 à 407,80 | A Contratar | Supervisão (N/A)
+[10:17:20]     [UNIDADE] nenhuma opcao retornada
+[10:17:20]     ignorado: Erro: Falha Unidade
+[10:17:20] [451/602] Prev 01 CONTR | A Contratar | BR-367 - 0 à 0 | A Contratar | Adequação (N/A)
+[10:17:34]     [UNIDADE] nenhuma opcao retornada
+[10:17:35]     ignorado: Erro: Falha Unidade
+[10:17:35] [452/602] Prev 01 CONTR | A Contratar | BR-392 (N/A)
+[10:17:49]     [UNIDADE] nenhuma opcao retornada
+[10:17:49]     ignorado: Erro: Falha Unidade
+[10:17:49] [453/602] Prev 01 CONTR | A Contratar | BR-392 - 0 à 2 | A Contratar | Supervisão (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[10:18:08]     [CONTRATO] nenhuma opcao retornada
+[10:18:08]     ignorado: Erro: Falha Contrato
+[10:18:08] [454/602] Prev 01 CONTR | A Contratar | BR-392/101/RS (PREV/FUTURA CONTRATAÇÃO)
+[10:18:22]     [UNIDADE] nenhuma opcao retornada
+[10:18:22]     ignorado: Erro: Falha Unidade
+[10:18:23] [455/602] Prev 01 CONTR | A Contratar | BR-392/RS (PREV/FUTURA CONTRATAÇÃO)
+[10:18:37]     [UNIDADE] nenhuma opcao retornada
+[10:18:37]     ignorado: Erro: Falha Unidade
+[10:18:37] [456/602] Prev 01 CONTR | A Contratar | BR-401 km 107 a km 142,00| A Contratar | Pavimentação (N/A)
+[10:18:52]     [UNIDADE] nenhuma opcao retornada
+[10:18:52]     ignorado: Erro: Falha Unidade
+[10:18:52] [457/602] Prev 01 CONTR | A Contratar | BR-415 - 7,64 à 11,64 | A Contratar | Pavimentação (N/A)
+[10:19:06]     [UNIDADE] nenhuma opcao retornada
+[10:19:06]     ignorado: Erro: Falha Unidade
+[10:19:07] [458/602] Prev 01 CONTR | A Contratar | BR-418 - 0 à 0 | A Contratar | Pavimentação (N/A)
+[10:19:21]     [UNIDADE] nenhuma opcao retornada
+[10:19:21]     ignorado: Erro: Falha Unidade
+[10:19:21] [459/602] Prev 01 CONTR | A Contratar | BR-419 - 11,30 à 11,50 - Edital 0143/25-19 | A Contratar | Construção (N/A)
+[10:19:36]     [UNIDADE] nenhuma opcao retornada
+[10:19:36]     ignorado: Erro: Falha Unidade
+[10:19:36] [460/602] Prev 01 CONTR | A Contratar | BR-422 - 0 à 59,34 | A Contratar | Supervisão (N/A)
+[10:19:50]     [UNIDADE] nenhuma opcao retornada
+[10:19:50]     ignorado: Erro: Falha Unidade
+[10:19:50] [461/602] Prev 01 CONTR | A Contratar | BR-423 - 18,2 à 86,12 | A Contratar | Supervisão (N/A)
+[10:20:05]     [UNIDADE] nenhuma opcao retornada
+[10:20:05]     ignorado: Erro: Falha Unidade
+[10:20:05] [462/602] Prev 01 CONTR | A Contratar | BR-432 - 168 à 168,1 | A Contratar | Construção Oae (Edital anulado ju (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[10:20:23]     [CONTRATO] nenhuma opcao retornada
+[10:20:23]     ignorado: Erro: Falha Contrato
+[10:20:23] [463/602] Prev 01 CONTR | A Contratar | BR-448/RS (PREV/FUTURA CONTRATAÇÃO)
+[10:20:37]     [UNIDADE] nenhuma opcao retornada
+[10:20:38]     ignorado: Erro: Falha Unidade
+[10:20:38] [464/602] Prev 01 CONTR | A Contratar | BR-472 - 510,5 à 517,1 | A Contratar | Construção Oae (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:20:56]     [CONTRATO] nenhuma opcao retornada
+[10:20:56]     ignorado: Erro: Falha Contrato
+[10:20:56] [465/602] PREV 01 CONTR| A Contratar | BR-116 - 300,54 – 397,20  | A Contratar | Supervisão (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:21:15]     [CONTRATO] nenhuma opcao retornada
+[10:21:15]     ignorado: Erro: Falha Contrato
+[10:21:15] [466/602] Prev 01 CONTR| A Contratar | BR-290 - 112,3 à 172,08 | A Contratar | Supervisão Lote 1 (N/A)
+[10:21:29]     [UNIDADE] nenhuma opcao retornada
+[10:21:30]     ignorado: Erro: Falha Unidade
+[10:21:30] [467/602] Prev 01 Desapropriações | Diversos | BR-153 - 0 à 1,7 | A Lavrar | Adequação (N/A)
+[10:21:44]     [UNIDADE] nenhuma opcao retornada
+[10:21:44]     ignorado: Erro: Falha Unidade
+[10:21:44] [468/602] Prev 01 Desapropriações | Diversos | BR-158 - 0 à 10,3 | A Lavrar | Adequação (N/A)
+[10:21:59]     [UNIDADE] nenhuma opcao retornada
+[10:21:59]     ignorado: Erro: Falha Unidade
+[10:21:59] [469/602] Prev 01 Desapropriações | Diversos | BR-242 - 11,9 à 185,4 | A Lavrar | Adequação (N/A)
+[10:22:14]     [UNIDADE] nenhuma opcao retornada
+[10:22:14]     ignorado: Erro: Falha Unidade
+[10:22:14] [470/602] Prev 01 Desapropriações | Dnit | 230 - 11,4 à 13,38 | A Lavrar | Desapropriações (N/A)
+[10:22:28]     [UNIDADE] nenhuma opcao retornada
+[10:22:28]     ignorado: Erro: Falha Unidade
+[10:22:28] [471/602] Prev 01 Reconhecimento de Dívida | Arteleste Construtora | BR-364 - 938,9 à 942,76 | A Lavrar | Adeq (N/A)
+[10:22:43]     [UNIDADE] nenhuma opcao retornada
+[10:22:43]     ignorado: Erro: Falha Unidade
+[10:22:43] [472/602] Prev 01 Reconhecimento de Dívida | Construtora Agrienge Ltda - 00 00979/2014 | BR-163 - 537 à 674,56 (N/A)
+[10:22:57]     [UNIDADE] nenhuma opcao retornada
+[10:22:57]     ignorado: Erro: Falha Unidade
+[10:22:57] [473/602] Prev 01 Reconhecimento de Dívida | Ste Serviços Técnicos De Engenharia S.A | BR-116 - 236 à 251,8 | (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:23:16]     [CONTRATO] nenhuma opcao retornada
+[10:23:16]     ignorado: Erro: Falha Contrato
+[10:23:16] [474/602] Prev 02 Condicionantes Ambientais - Ação 161U - PA (N/A)
+[10:23:30]     [UNIDADE] nenhuma opcao retornada
+[10:23:30]     ignorado: Erro: Falha Unidade
+[10:23:30] [475/602] Prev 02 CONTR  | A Contratar | BR-116 - 0 à 9,2 | A Contratar | Gestão Ambiental (N/A)
+[10:23:45]     [UNIDADE] nenhuma opcao retornada
+[10:23:45]     ignorado: Erro: Falha Unidade
+[10:23:45] [476/602] Prev 02 CONTR  | A Contratar | BR-290 - 172,1 à 228 | A Contratar | Supervisão Lote 2 (N/A)
+[10:24:00]     [UNIDADE] nenhuma opcao retornada
+[10:24:00]     ignorado: Erro: Falha Unidade
+[10:24:00] [477/602] Prev 02 CONTR - 090152/2024-03 | A Contratar | BR-230 - 0 à 984 | A Contratar | Gestão Ambiental (N/A)
+[10:24:14]     [UNIDADE] nenhuma opcao retornada
+[10:24:15]     ignorado: Erro: Falha Unidade
+[10:24:15] [478/602] Prev 02 CONTR - Desapropriação - 13YE (N/A)
+[10:24:29]     [UNIDADE] nenhuma opcao retornada
+[10:24:29]     ignorado: Erro: Falha Unidade
+[10:24:29] [479/602] Prev 02 CONTR - km 13,38 ao km 28,00 - Oitizeiro (N/A)
+[10:24:44]     [UNIDADE] nenhuma opcao retornada
+[10:24:44]     ignorado: Erro: Falha Unidade
+[10:24:44] [480/602] Prev 02 CONTR | A Contratar |  - 0 à 0 | A Contratar | Gestão Ambiental (N/A)
+[10:24:58]     [UNIDADE] nenhuma opcao retornada
+[10:24:58]     ignorado: Erro: Falha Unidade
+[10:24:58] [481/602] Prev 02 CONTR | A Contratar |  - 0 à 0 | Compensação Ambiental | Gerenciamento CI-PBA (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[10:25:16]     [CONTRATO] nenhuma opcao retornada
+[10:25:17]     ignorado: Erro: Falha Contrato
+[10:25:17] [482/602] Prev 02 CONTR | A contratar | BR-020 - 775,5 à 787,3 | Licenças e Autorizações (N/A)
+[10:25:31]     [UNIDADE] nenhuma opcao retornada
+[10:25:31]     ignorado: Erro: Falha Unidade
+[10:25:31] [483/602] Prev 02 CONTR | A Contratar | BR-030 - 0 à 190,8 | A Contratar |Desapropriações (N/A)
+[10:25:46]     [UNIDADE] nenhuma opcao retornada
+[10:25:46]     ignorado: Erro: Falha Unidade
+[10:25:46] [484/602] Prev 02 CONTR | A Contratar | BR-030 - 191,5 à 280,1 | A Contratar |  Desapropriações (N/A)
+[10:26:00]     [UNIDADE] nenhuma opcao retornada
+[10:26:00]     ignorado: Erro: Falha Unidade
+[10:26:00] [485/602] Prev 02 CONTR | A Contratar | BR-030 - 845,5 à 894,4 | A Contratar | Estudos Arqueológicos e Ambient (N/A)
+[10:26:15]     [UNIDADE] nenhuma opcao retornada
+[10:26:15]     ignorado: Erro: Falha Unidade
+[10:26:15] [486/602] Prev 02 CONTR | A Contratar | BR-101 - 0,00 à 51,80 | A Contratar | Adequação (S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE)
+[10:26:33]     [CONTRATO] nenhuma opcao retornada
+[10:26:33]     ignorado: Erro: Falha Contrato
+[10:26:33] [487/602] Prev 02 CONTR | A Contratar | BR-101 - 503 à 509 | A Contratar | Supervisão (N/A)
+[10:26:48]     [UNIDADE] nenhuma opcao retornada
+[10:26:48]     ignorado: Erro: Falha Unidade
+[10:26:48] [488/602] Prev 02 CONTR | A Contratar | BR-116 - 211 à 338 | A Licitar | Supervisão (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:27:06]     [CONTRATO] nenhuma opcao retornada
+[10:27:06]     ignorado: Erro: Falha Contrato
+[10:27:06] [489/602] Prev 02 CONTR | A Contratar | BR-135 -  267,00 a 466,8 | A Contratar |  Despesas com honorários peri (N/A)
+[10:27:20]     [UNIDADE] nenhuma opcao retornada
+[10:27:21]     ignorado: Erro: Falha Unidade
+[10:27:21] [490/602] Prev 02 CONTR | A Contratar | BR-153 - 0 à 0 | Supervisão | Contorno rodoviário Goiânia (N/A)
+[10:27:35]     [UNIDADE] nenhuma opcao retornada
+[10:27:35]     ignorado: Erro: Falha Unidade
+[10:27:35] [491/602] Prev 02 CONTR | A Contratar | BR-230 - 569,6 à 572,28 | Obra dos Acessos (N/A)
+[10:27:50]     [UNIDADE] nenhuma opcao retornada
+[10:27:50]     ignorado: Erro: Falha Unidade
+[10:27:50] [492/602] Prev 02 CONTR | A Contratar | BR-230 - 851,11 à 999,80 | A Contratar | Pavimentação - LOTE 2 (N/A)
+[10:28:04]     [UNIDADE] nenhuma opcao retornada
+[10:28:04]     ignorado: Erro: Falha Unidade
+[10:28:04] [493/602] Prev 02 CONTR | A contratar | BR-235 - 318,4 à 322,4 | A Lavrar | Licenças e Autorizações (N/A)
+[10:28:19]     [UNIDADE] nenhuma opcao retornada
+[10:28:19]     ignorado: Erro: Falha Unidade
+[10:28:19] [494/602] Prev 02 CONTR | A Contratar | BR-285 - 0,0 à 8,80| A Contratar |Gestão Ambiental (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:28:37]     [CONTRATO] nenhuma opcao retornada
+[10:28:37]     ignorado: Erro: Falha Contrato
+[10:28:37] [495/602] Prev 02 CONTR | A Contratar | BR-304 - 0 à 0 | A Contratar | Compensação Ambiental (N/A)
+[10:28:52]     [UNIDADE] nenhuma opcao retornada
+[10:28:52]     ignorado: Erro: Falha Unidade
+[10:28:52] [496/602] Prev 02 CONTR | A Contratar | BR-316 - 33,5 à 55,6 | A Contratar | Supervisão (PREV/FUTURA CONTRATAÇÃO)
+[10:29:06]     [UNIDADE] nenhuma opcao retornada
+[10:29:06]     ignorado: Erro: Falha Unidade
+[10:29:06] [497/602] Prev 02 CONTR | A Contratar | BR-319 - 103,5 à 103,51 | A Contratar | Supervisão (N/A)
+[10:29:21]     [UNIDADE] nenhuma opcao retornada
+[10:29:21]     ignorado: Erro: Falha Unidade
+[10:29:21] [498/602] Prev 02 CONTR | A Contratar | BR-324 - 512,5 à 519,7 | A Contratar | Licenças e Autorizações (N/A)
+[10:29:35]     [UNIDADE] nenhuma opcao retornada
+[10:29:35]     ignorado: Erro: Falha Unidade
+[10:29:35] [499/602] Prev 02 CONTR | A Contratar | BR-343 - 346,70 à 347,08 | A Contratar | Construção de OAE (PREV/FUTURA CONTRATAÇÃO)
+[10:29:50]     [UNIDADE] nenhuma opcao retornada
+[10:29:50]     ignorado: Erro: Falha Unidade
+[10:29:50] [500/602] Prev 02 CONTR | A Contratar | BR-364 | A Contratar | Remanejamento de interferências (N/A)
+[10:30:04]     [UNIDADE] nenhuma opcao retornada
+[10:30:05]     ignorado: Erro: Falha Unidade
+[10:30:05] [501/602] Prev 02 CONTR | A Contratar | BR-365 - 407 à 476,20 | A Contratar | Supervisão (N/A)
+[10:30:19]     [UNIDADE] nenhuma opcao retornada
+[10:30:19]     ignorado: Erro: Falha Unidade
+[10:30:19] [502/602] Prev 02 CONTR | A Contratar | BR-367 - 0 à 46,28 | A Contratar | Pavimentação (N/A)
+[10:30:34]     [UNIDADE] nenhuma opcao retornada
+[10:30:34]     ignorado: Erro: Falha Unidade
+[10:30:34] [503/602] Prev 02 CONTR | A Contratar | BR-401 km 142,00 a km 177,50| A Contratar TED | Pavimentação (N/A)
+[10:30:48]     [UNIDADE] nenhuma opcao retornada
+[10:30:48]     ignorado: Erro: Falha Unidade
+[10:30:48] [504/602] Prev 02 CONTR | A Contratar | BR-432 - 168 à 168,1 | A Contratar | Supervisão (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[10:31:06]     [CONTRATO] nenhuma opcao retornada
+[10:31:07]     ignorado: Erro: Falha Contrato
+[10:31:07] [505/602] Prev 02 CONTR | A Contratar | BR-472 - 510,0 à 511 | A Contratar | Desapropriação (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:31:25]     [CONTRATO] nenhuma opcao retornada
+[10:31:25]     ignorado: Erro: Falha Contrato
+[10:31:25] [506/602] Prev 02 CONTR | A Contratar | BRs 010, 308 e 316 -  680,1 km  | A Contratar | Gestão Ambiental (N/A)
+[10:31:39]     [UNIDADE] nenhuma opcao retornada
+[10:31:39]     ignorado: Erro: Falha Unidade
+[10:31:40] [507/602] Prev 02 CONTR | A Contratar| BR-364|Travessia Urbana de Pimenta Bueno (S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA)
+[10:31:58]     [CONTRATO] nenhuma opcao retornada
+[10:31:58]     ignorado: Erro: Falha Contrato
+[10:31:58] [508/602] Prev 02 CONTR | BR-153/GO/MG - Construção de Ponte sobre o Rio Paranaíba em Itumbiara/GO e seus Aces (PREV/FUTURA CONTRATAÇÃO)
+[10:32:12]     [UNIDADE] nenhuma opcao retornada
+[10:32:12]     ignorado: Erro: Falha Unidade
+[10:32:12] [509/602] PREV 02 CONTR| A Contratar | BR-116 - 300,54 – 511,00  | A Contratar | Aldeias indígenas (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:32:31]     [CONTRATO] nenhuma opcao retornada
+[10:32:31]     ignorado: Erro: Falha Contrato
+[10:32:31] [510/602] Prev 02 CONTR| A Contratar | BR-116-290 - 0 à 15,3 | A Contratar | Supervisão (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:32:49]     [CONTRATO] nenhuma opcao retornada
+[10:32:49]     ignorado: Erro: Falha Contrato
+[10:32:49] [511/602] Prev 02 Desapropriações | Diversos | BR-419 - 189,3 à 244 | A Lavrar | Adequação (N/A)
+[10:33:04]     [UNIDADE] nenhuma opcao retornada
+[10:33:04]     ignorado: Erro: Falha Unidade
+[10:33:04] [512/602] Prev 02 Desapropriações | Superintendência Regional No Estado De Pernambuco | BR-407 (N/A)
+[10:33:19]     [UNIDADE] nenhuma opcao retornada
+[10:33:19]     ignorado: Erro: Falha Unidade
+[10:33:19] [513/602] Prev 03 Condicionantes Ambientais - Ação 161U - PA (N/A)
+[10:33:33]     [UNIDADE] nenhuma opcao retornada
+[10:33:33]     ignorado: Erro: Falha Unidade
+[10:33:33] [514/602] Prev 03 Condicionantes Ambientais | Cprh | BR-423 - 18,2 à 60 | A Lavrar | Adequação (N/A)
+[10:33:48]     [UNIDADE] nenhuma opcao retornada
+[10:33:48]     ignorado: Erro: Falha Unidade
+[10:33:48] [515/602] Prev 03 CONTR - Outros - 13YE (N/A)
+[10:34:02]     [UNIDADE] nenhuma opcao retornada
+[10:34:02]     ignorado: Erro: Falha Unidade
+[10:34:02] [516/602] Prev 03 CONTR | A Contratar | BR-101 - 0 à 248| A Contratar | Reconhecimento de dívida (N/A)
+[10:34:17]     [UNIDADE] nenhuma opcao retornada
+[10:34:17]     ignorado: Erro: Falha Unidade
+[10:34:17] [517/602] Prev 03 CONTR | A Contratar | BR-101 - 0 à 938,6 | A Contratar | Assessoria Técnica (N/A)
+[10:34:31]     [UNIDADE] nenhuma opcao retornada
+[10:34:32]     ignorado: Erro: Falha Unidade
+[10:34:32] [518/602] Prev 03 CONTR | A Contratar | BR-135 - 267 à 344,7 | A Contratar | Pavimentação (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:34:50]     [CONTRATO] nenhuma opcao retornada
+[10:34:50]     ignorado: Erro: Falha Contrato
+[10:34:50] [519/602] Prev 03 CONTR | A contratar | BR-235 - 318,4 à 322,4 | A Contratar | Supervisão (N/A)
+[10:35:04]     [UNIDADE] nenhuma opcao retornada
+[10:35:05]     ignorado: Erro: Falha Unidade
+[10:35:05] [520/602] Prev 03 CONTR | A Contratar | BR-280 - 3,00 à 17,40 e 25,40 à 28,20 | A Contratar | Duplicação (S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA)
+[10:35:23]     [CONTRATO] nenhuma opcao retornada
+[10:35:23]     ignorado: Erro: Falha Contrato
+[10:35:23] [521/602] Prev 03 CONTR | A Contratar | BR-285 - 0,0 à 8,80| A Contratar |Desapropriação (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:35:41]     [CONTRATO] nenhuma opcao retornada
+[10:35:41]     ignorado: Erro: Falha Contrato
+[10:35:41] [522/602] PREV 03 CONTR | A Contratar | BR-304 km 48,8 a km 106,40| A Contratar | Supervisão (S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE)
+[10:36:00]     [CONTRATO] nenhuma opcao retornada
+[10:36:00]     ignorado: Erro: Falha Contrato
+[10:36:00] [523/602] Prev 03 CONTR | A Contratar | BR-316 - 67,6 à 112,6 | A Contratar |Supervisão (N/A)
+[10:36:14]     [UNIDADE] nenhuma opcao retornada
+[10:36:14]     ignorado: Erro: Falha Unidade
+[10:36:14] [524/602] Prev 03 CONTR | A Contratar | BR-319 - 655,70 - 655,7 | A Contratar | Outros | CGMRR (N/A)
+[10:36:29]     [UNIDADE] nenhuma opcao retornada
+[10:36:29]     ignorado: Erro: Falha Unidade
+[10:36:29] [525/602] Prev 03 CONTR | A Contratar | BR-365 - 276,94 à 337,40 | A Contratar | Adequação (N/A)
+[10:36:44]     [UNIDADE] nenhuma opcao retornada
+[10:36:44]     ignorado: Erro: Falha Unidade
+[10:36:44] [526/602] Prev 03 CONTR | A Contratar | BR-367 - 0 à 61,6 | A Contratar | Gestão Ambiental (N/A)
+[10:36:58]     [UNIDADE] nenhuma opcao retornada
+[10:36:58]     ignorado: Erro: Falha Unidade
+[10:36:58] [527/602] Prev 03 CONTR | A Contratar | BR-401 km 107 a km 177,50| A Contratar | Supervisão (N/A)
+[10:37:13]     [UNIDADE] nenhuma opcao retornada
+[10:37:13]     ignorado: Erro: Falha Unidade
+[10:37:13] [528/602] PREV 03 CONTR| A Contratar | BR-116 - 300,54 à 351,34 | A Contratar | Duplicação Lote 1 e 2 Remanesc (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:37:31]     [CONTRATO] nenhuma opcao retornada
+[10:37:32]     ignorado: Erro: Falha Contrato
+[10:37:32] [529/602] Prev 03 CONTR| A Contratar | BR-290 - 0 à 15,3 | A Contratar | Desapropriação (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:37:50]     [CONTRATO] nenhuma opcao retornada
+[10:37:50]     ignorado: Erro: Falha Contrato
+[10:37:50] [530/602] Prev 03 CONTR| A Contratar | BR-290 - 112,3 à 172,08 | Desapropriação (0)
+[10:38:04]     [UNIDADE] nenhuma opcao retornada
+[10:38:04]     ignorado: Erro: Falha Unidade
+[10:38:04] [531/602] Prev 03 CONTR| A Contratar |BR-101 - 168,60 à 189,00 | Adequação (5.2) (PREV/FUTURA CONTRATAÇÃO)
+[10:38:19]     [UNIDADE] nenhuma opcao retornada
+[10:38:19]     ignorado: Erro: Falha Unidade
+[10:38:19] [532/602] Prev 03 Desapropriações | Superintendência Regional No Estado De Pernambuco | BR-423 (N/A)
+[10:38:34]     [UNIDADE] nenhuma opcao retornada
+[10:38:34]     ignorado: Erro: Falha Unidade
+[10:38:34] [533/602] Prev 03 Reconhecimento de Dívida | Vereda Engenharia Ltda | Br-429/R medição final - 0 à 0 | A Lavra (N/A)
+[10:38:48]     [UNIDADE] nenhuma opcao retornada
+[10:38:48]     ignorado: Erro: Falha Unidade
+[10:38:48] [534/602] Prev 04 CONTR - 090075/2025-02 | A Contratar | BR-163 - 676,3 à 788,98 | A Contratar Supervisão (pro (N/A)
+[10:39:03]     [UNIDADE] nenhuma opcao retornada
+[10:39:03]     ignorado: Erro: Falha Unidade
+[10:39:03] [535/602] Prev 04 CONTR - Licenciamento Ambiental - km 0,00 ao km 190,10 (N/A)
+[10:39:18]     [UNIDADE] nenhuma opcao retornada
+[10:39:18]     ignorado: Erro: Falha Unidade
+[10:39:18] [536/602] Prev 04 CONTR | A Contratar | BR-101 - 0 à 248| A Contratar | Reconhecimento de dívida (N/A)
+[10:39:32]     [UNIDADE] nenhuma opcao retornada
+[10:39:32]     ignorado: Erro: Falha Unidade
+[10:39:32] [537/602] Prev 04 CONTR | A Contratar | BR-116 - 0,00 à 387,41  | A Contratar | Despesas com honorários perici (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:39:51]     [CONTRATO] nenhuma opcao retornada
+[10:39:51]     ignorado: Erro: Falha Contrato
+[10:39:51] [538/602] Prev 04 CONTR | A Contratar | BR-135 - 340 à 378 | A Contratar | Supervisão (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:40:09]     [CONTRATO] nenhuma opcao retornada
+[10:40:09]     ignorado: Erro: Falha Contrato
+[10:40:09] [539/602] Prev 04 CONTR | A contratar | BR-235 - 318,4 à 322,4 | A Contratar (N/A)
+[10:40:24]     [UNIDADE] nenhuma opcao retornada
+[10:40:24]     ignorado: Erro: Falha Unidade
+[10:40:24] [540/602] Prev 04 CONTR | A Contratar | BR-365 - 407,80 à 476,20 | A Contratar | Duplicação (N/A)
+[10:40:38]     [UNIDADE] nenhuma opcao retornada
+[10:40:38]     ignorado: Erro: Falha Unidade
+[10:40:38] [541/602] Prev 04 CONTR | A Contratar | BR-367 - 0 à 61,6 | A Contratar | Desapropriações (N/A)
+[10:40:53]     [UNIDADE] nenhuma opcao retornada
+[10:40:53]     ignorado: Erro: Falha Unidade
+[10:40:53] [542/602] PREV 04 CONTR| A Contratar | BR-116 - 351,34 – 397,2  | A Contratar | Duplicação Lote 3 e 4 Remanesc (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:41:12]     [CONTRATO] nenhuma opcao retornada
+[10:41:12]     ignorado: Erro: Falha Contrato
+[10:41:12] [543/602] Prev 04 CONTR| A Contratar | BR-290 - 0 à 15,3 | A Contratar | Gestão Ambiental (S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL)
+[10:41:30]     [CONTRATO] nenhuma opcao retornada
+[10:41:30]     ignorado: Erro: Falha Contrato
+[10:41:30] [544/602] Prev 04 Reconhecimento de Dívida | Direção Consultoria E Engenharia Ltda | BR-429 - 0 à 0 | A Lavrar (N/A)
+[10:41:45]     [UNIDADE] nenhuma opcao retornada
+[10:41:45]     ignorado: Erro: Falha Unidade
+[10:41:45] [545/602] Prev 05 CONTR - Compensação Ambiental - km 0,00 ao km 190,10 (N/A)
+[10:41:59]     [UNIDADE] nenhuma opcao retornada
+[10:42:00]     ignorado: Erro: Falha Unidade
+[10:42:00] [546/602] Prev 05 CONTR | A Contratar | BR-101 - 0 à 248| A Contratar | Reconhecimento de dívida (N/A)
+[10:42:14]     [UNIDADE] nenhuma opcao retornada
+[10:42:14]     ignorado: Erro: Falha Unidade
+[10:42:14] [547/602] Prev 05 CONTR | A Contratar | BR-116 - 0 à 427,75 | A Contratar | Desapropriações (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:42:32]     [CONTRATO] nenhuma opcao retornada
+[10:42:32]     ignorado: Erro: Falha Contrato
+[10:42:32] [548/602] Prev 05 CONTR | A Contratar | BR-135 - 340 à 378 | A Contratar | Pavimentação (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:42:51]     [CONTRATO] nenhuma opcao retornada
+[10:42:51]     ignorado: Erro: Falha Contrato
+[10:42:51] [549/602] Prev 05 CONTR | A Contratar | BR-163 - 676,3 à 788,98 | Pavimentação (remanescente do 00 00035/2013) (N/A)
+[10:43:05]     [UNIDADE] nenhuma opcao retornada
+[10:43:05]     ignorado: Erro: Falha Unidade
+[10:43:05] [550/602] Prev 05 CONTR | A Contratar | BR-230 - 851,11 à 899,80 | A Contratar | Supervisão - LOTE 2 (N/A)
+[10:43:20]     [UNIDADE] nenhuma opcao retornada
+[10:43:20]     ignorado: Erro: Falha Unidade
+[10:43:20] [551/602] Prev 05 CONTR | A Contratar | BR-304 - 296,80 à 308 | A Contratar | Adequação (0)
+[10:43:34]     [UNIDADE] nenhuma opcao retornada
+[10:43:34]     ignorado: Erro: Falha Unidade
+[10:43:34] [552/602] Prev 05 CONTR | A Contratar | BR-365 - 277,40 à 476,20 | A Contratar | Desapropriação (N/A)
+[10:43:49]     [UNIDADE] nenhuma opcao retornada
+[10:43:49]     ignorado: Erro: Falha Unidade
+[10:43:49] [553/602] Prev 05 CONTR | A Contratar | BR-367 - 0 à 61,6 | A Contratar | OAE (N/A)
+[10:44:04]     [UNIDADE] nenhuma opcao retornada
+[10:44:04]     ignorado: Erro: Falha Unidade
+[10:44:04] [554/602] Prev 05 Desapropriações | Justiça Federal | BR-381 - 458 à 459 | A Lavrar | Adequação (N/A)
+[10:44:18]     [UNIDADE] nenhuma opcao retornada
+[10:44:18]     ignorado: Erro: Falha Unidade
+[10:44:18] [555/602] Prev 06 Condicionantes Ambientais | Semad/Mg | BR-381 - 150 à 453 | A Lavrar | Adequação (N/A)
+[10:44:33]     [UNIDADE] nenhuma opcao retornada
+[10:44:33]     ignorado: Erro: Falha Unidade
+[10:44:33] [556/602] Prev 06 CONTR | A Contratar | BR-116 - 0 à 427,75 | A Contratar | Licenças e Autorizações (S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA)
+[10:44:51]     [CONTRATO] nenhuma opcao retornada
+[10:44:52]     ignorado: Erro: Falha Contrato
+[10:44:52] [557/602] Prev 06 CONTR | A Contratar | BR-135 -  267,00 a 466,8 | A Contratar | Desapropriação (N/A)
+[10:45:06]     [UNIDADE] nenhuma opcao retornada
+[10:45:06]     ignorado: Erro: Falha Unidade
+[10:45:06] [558/602] Prev 06 CONTR | A Contratar | BR-230 - 728 à 851,11 | A Contratar | Pavimentação - LOTE 1 (N/A)
+[10:45:21]     [UNIDADE] nenhuma opcao retornada
+[10:45:21]     ignorado: Erro: Falha Unidade
+[10:45:21] [559/602] Prev 06 CONTR | A Contratar | BR-365 - 405,60 à 476,20 | A Contratar | Gestão ambiental (N/A)
+[10:45:35]     [UNIDADE] nenhuma opcao retornada
+[10:45:35]     ignorado: Erro: Falha Unidade
+[10:45:35] [560/602] Prev 06 CONTR | Reconhecimento de Dívida| Geosolos Consultoria Projetos E Serviços Ltda. | BR-101 - (N/A)
+[10:45:50]     [UNIDADE] nenhuma opcao retornada
+[10:45:50]     ignorado: Erro: Falha Unidade
+[10:45:50] [561/602] Prev 06 TCO/TED - Gestão Ambiental - km 143,00 ao km 169,00 (N/A)
+[10:46:05]     [UNIDADE] nenhuma opcao retornada
+[10:46:05]     ignorado: Erro: Falha Unidade
+[10:46:05] [562/602] Prev 07 CONTR - 090152/2024-03 | Compensação Ambiental - Veículos PBAI (N/A)
+[10:46:20]     [UNIDADE] nenhuma opcao retornada
+[10:46:20]     ignorado: Erro: Falha Unidade
+[10:46:20] [563/602] Prev 07 CONTR | A contratar | BR-101 - 0 à 165,4 | A Lavrar |Desapropriações (N/A)
+[10:46:34]     [UNIDADE] nenhuma opcao retornada
+[10:46:35]     ignorado: Erro: Falha Unidade
+[10:46:35] [564/602] Prev 07 CONTR | A Contratar | BR-101 - 0 à 248| A Contratar | Reconhecimento de dívida (N/A)
+[10:46:49]     [UNIDADE] nenhuma opcao retornada
+[10:46:49]     ignorado: Erro: Falha Unidade
+[10:46:49] [565/602] Prev 07 CONTR | A Contratar | BR-365 - 337,40 à 407,8 | A Contratar | Adequação (N/A)
+[10:47:04]     [UNIDADE] nenhuma opcao retornada
+[10:47:04]     ignorado: Erro: Falha Unidade
+[10:47:04] [566/602] Prev 07 CONTR | A Contratar | BR-381 - 288,4 à 317 | A Contratar | Supervisão (N/A)
+[10:47:19]     [UNIDADE] nenhuma opcao retornada
+[10:47:19]     ignorado: Erro: Falha Unidade
+[10:47:19] [567/602] Prev 07 TCO/TED - Compensação Ambiental - km 133,10 ao km 268,20 (N/A)
+[10:47:33]     [UNIDADE] nenhuma opcao retornada
+[10:47:34]     ignorado: Erro: Falha Unidade
+[10:47:34] [568/602] Prev 08 CONTR | A Contratar | BR-101 - 83,6 à 165,4 | A Contratar | Duplicação (N/A)
+[10:47:48]     [UNIDADE] nenhuma opcao retornada
+[10:47:48]     ignorado: Erro: Falha Unidade
+[10:47:48] [569/602] Prev 08 CONTR | A Contratar | BR-230 - 728 à 851,11 | A Contratar | Supervisão - LOTE 1 (N/A)
+[10:48:03]     [UNIDADE] nenhuma opcao retornada
+[10:48:03]     ignorado: Erro: Falha Unidade
+[10:48:03] [570/602] Prev 08 Reconhecimento de Dívida | Strata Engenharia Ltda | BR-381 - 389,5 à 427 | A Lavrar | Adequa (N/A)
+[10:48:17]     [UNIDADE] nenhuma opcao retornada
+[10:48:17]     ignorado: Erro: Falha Unidade
+[10:48:17] [571/602] Prev 12 CONTRATO ADM. - 090203/2024-00 (Ata de Registro de Preços nº 26/2024) (N/A)
+[10:48:32]     [UNIDADE] nenhuma opcao retornada
+[10:48:32]     ignorado: Erro: Falha Unidade
+[10:48:32] [572/602] PREV 1| A Contratar |Eliminação de pontos críticos (Passarelas) - km 61 à 65| BR-104/PE | Adequação (N/A)
+[10:48:47]     [UNIDADE] nenhuma opcao retornada
+[10:48:47]     ignorado: Erro: Falha Unidade
+[10:48:47] [573/602] PREV 2 TC | A Contratar |Implantação da Variante do acesso sul de Toritama| BR-104/PE | Adequação (N/A)
+[10:49:02]     [UNIDADE] nenhuma opcao retornada
+[10:49:02]     ignorado: Erro: Falha Unidade
+[10:49:02] [574/602] PREV 3| A Contratar |Vias locais de Toritama - km 27,70 à 30,60| BR-104/PE | Adequação (N/A)
+[10:49:16]     [UNIDADE] nenhuma opcao retornada
+[10:49:16]     ignorado: Erro: Falha Unidade
+[10:49:16] [575/602] PREV a definir - MG - Ação 1304 (N/A)
+[10:49:31]     [UNIDADE] nenhuma opcao retornada
+[10:49:31]     ignorado: Erro: Falha Unidade
+[10:49:31] [576/602] PREV a definir - MG - Ação 13XJ (N/A)
+[10:49:45]     [UNIDADE] nenhuma opcao retornada
+[10:49:45]     ignorado: Erro: Falha Unidade
+[10:49:45] [577/602] PREV a definir - MG - Ação 7G16 (N/A)
+[10:50:00]     [UNIDADE] nenhuma opcao retornada
+[10:50:00]     ignorado: Erro: Falha Unidade
+[10:50:00] [578/602] PREV a definir - MG - Ação 7S59 (N/A)
+[10:50:14]     [UNIDADE] nenhuma opcao retornada
+[10:50:14]     ignorado: Erro: Falha Unidade
+[10:50:15] [579/602] Prev a definir - OAE's do Lote B (não está na NPO ainda) (N/A)
+[10:50:29]     [UNIDADE] nenhuma opcao retornada
+[10:50:29]     ignorado: Erro: Falha Unidade
+[10:50:29] [580/602] PREV a definir - PR - Ação 163I (N/A)
+[10:50:44]     [UNIDADE] nenhuma opcao retornada
+[10:50:44]     ignorado: Erro: Falha Unidade
+[10:50:44] [581/602] PREV a definir - PR - Ação 7U22 (N/A)
+[10:50:58]     [UNIDADE] nenhuma opcao retornada
+[10:50:58]     ignorado: Erro: Falha Unidade
+[10:50:58] [582/602] PREV a definir - RO - Ação 14LY (N/A)
+[10:51:13]     [UNIDADE] nenhuma opcao retornada
+[10:51:13]     ignorado: Erro: Falha Unidade
+[10:51:13] [583/602] PREV a definir - RO - Ação 7X64 (N/A)
+[10:51:28]     [UNIDADE] nenhuma opcao retornada
+[10:51:28]     ignorado: Erro: Falha Unidade
+[10:51:28] [584/602] PREV a definir - RO - Ação 7XS4 (N/A)
+[10:51:44]     [UNIDADE] nenhuma opcao retornada
+[10:51:44]     ignorado: Erro: Falha Unidade
+[10:51:44] [585/602] PREV a definir | 161V | ADEQUACAO DE TRECHO RODOVIARIO - ENTR. BR-155 (P/REDENCAO) - DIV. PA/MT - NA (N/A)
+[10:51:58]     [UNIDADE] nenhuma opcao retornada
+[10:51:58]     ignorado: Erro: Falha Unidade
+[10:51:58] [586/602] Prev a definir | A Contratar | BR-308 - 203,3 à 318,9 | A Contratar | Desapropriação (N/A)
+[10:52:14]     [UNIDADE] nenhuma opcao retornada
+[10:52:14]     ignorado: Erro: Falha Unidade
+[10:52:14] [587/602] PREV a definir |165L | ADEQUACAO DO COMPLEXO RODOVIARIO DO PERIMETRO URBANO DE MARABA - PA NAS BR-23 (N/A)
+[10:52:28]     [UNIDADE] nenhuma opcao retornada
+[10:52:28]     ignorado: Erro: Falha Unidade
+[10:52:28] [588/602] PREV a definir |165L | BR-222/PA - DUPLICAÇÃO ENTRE MARABÁ E DOM ELISEU (ainda não está na NPO) (N/A)
+[10:52:43]     [UNIDADE] nenhuma opcao retornada
+[10:52:43]     ignorado: Erro: Falha Unidade
+[10:52:43] [589/602] PREV ACT (Não consta no NPO)| A Contratar |Duplicação da BR-232 - São Caetano a Belo Jardim  BR-232/ (N/A)
+[10:52:58]     [UNIDADE] nenhuma opcao retornada
+[10:52:58]     ignorado: Erro: Falha Unidade
+[10:52:58] [590/602] PREV Anel BH (N/A)
+[10:53:12]     [UNIDADE] nenhuma opcao retornada
+[10:53:12]     ignorado: Erro: Falha Unidade
+[10:53:13] [591/602] Prev contorno de patos (ainda não está na NPO) (N/A)
+[10:53:27]     [UNIDADE] nenhuma opcao retornada
+[10:53:27]     ignorado: Erro: Falha Unidade
+[10:53:27] [592/602] Prev CONTR (Não está na NPO) - OAEs do Lote A da BR-242  - km 486,32 ao km 575,23 (S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO)
+[10:53:45]     [CONTRATO] nenhuma opcao retornada
+[10:53:46]     ignorado: Erro: Falha Contrato
+[10:53:46] [593/602] Prev CONTR | A Contratar | BR-316 - 263,5 à 276,1  | A Contratar | Obra 1B (SEDE)
+[10:54:04]     [CONTRATO] nenhuma opcao retornada
+[10:54:04]     ignorado: Erro: Falha Contrato
+[10:54:04] [594/602] Prev CONTR | A Contratar | BR-432 -BR-432| A Contratar | Construção 16 OAEs (S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA)
+[10:54:22]     [CONTRATO] nenhuma opcao retornada
+[10:54:23]     ignorado: Erro: Falha Contrato
+[10:54:23] [595/602] PREV CONTR| A Contratar | BR-290 - 112,3 – 142 | A Contratar | Duplicação Lote 1 Remanescente (N/A)
+[10:54:37]     [UNIDADE] nenhuma opcao retornada
+[10:54:38]     ignorado: Erro: Falha Unidade
+[10:54:38] [596/602] PREV viaduto do gancho (ainda não está na NPO) (N/A)
+[10:54:52]     [UNIDADE] nenhuma opcao retornada
+[10:54:52]     ignorado: Erro: Falha Unidade
+[10:54:52] [597/602] PREV | A Contratar | Duplicação de trecho rodoviário - Entrocamento BR-232 ( Lajedo - Garanhuns) 47, (N/A)
+[10:55:07]     [UNIDADE] nenhuma opcao retornada
+[10:55:07]     ignorado: Erro: Falha Unidade
+[10:55:07] [598/602] PREV | Construção | A Contratar | BR-235 (PEDRO AFONSO - ENTR BR-153) |Construção (S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS)
+[10:55:25]     [CONTRATO] nenhuma opcao retornada
+[10:55:25]     ignorado: Erro: Falha Contrato
+[10:55:25] [599/602] PREV(não está na NPO) - BR-230/PB - Construção do Arco Metropolitano de João Pessoa (N/A)
+[10:55:40]     [UNIDADE] nenhuma opcao retornada
+[10:55:40]     ignorado: Erro: Falha Unidade
+[10:55:40] [600/602] Reconhecimento de dívida (ainda não está na NPO) (N/A)
+[10:55:55]     [UNIDADE] nenhuma opcao retornada
+[10:55:55]     ignorado: Erro: Falha Unidade
+[10:55:55] [601/602] Remanescente Contorno Três Lagoas (PREV/FUTURA CONTRATAÇÃO)
+[10:56:09]     [UNIDADE] nenhuma opcao retornada
+[10:56:09]     ignorado: Erro: Falha Unidade
+[10:56:10] ══════════════════════════════════════
+[10:56:10] [fim] 14471 medicoes inseridas, 300 ignorados, 8215s total

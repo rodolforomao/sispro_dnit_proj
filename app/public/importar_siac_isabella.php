@@ -1,5 +1,12 @@
 <?php
 // app/public/importar_siac_isabella.php
+//
+// Alterações desta versão:
+//  - Ao acessar (acao=ambiente_check), atualiza antes o Dataset 38 (com TTL para não repetir a cada abertura).
+//  - Nova ação atualizar_ds38 (manual / forçada).
+//  - Parâmetro incluir_delegadas (checkbox "Incluir Delegadas", padrão DESMARCADO):
+//      desmarcado -> somente tipo_contratacao = Direta
+//      marcado    -> Direta + Delegada
 
 require_once __DIR__ . '/config.php';
 
@@ -14,6 +21,11 @@ const T_DS38      = 'supra_dataset_38_todos';
 const JOBS_DIR    = __DIR__ . '/importar_siac_jobs';
 const EDGEDRIVER  = __DIR__ . '/msedgedriver.exe';
 
+// >>> AJUSTAR: nome do arquivo do importador do Dataset 38 (o script que você colou) <<<
+const SCRIPT_DS38 = __DIR__ . '/importar_supra_dataset_38.php';
+// Não reatualiza o DS38 se a última atualização foi há menos de N segundos
+const DS38_TTL    = 600;
+
 if (!is_dir(JOBS_DIR)) {
     if (!@mkdir(JOBS_DIR, 0775, true) && !is_dir(JOBS_DIR)) {
         http_response_code(500);
@@ -26,6 +38,7 @@ $acao = $_REQUEST['acao'] ?? '';
 try {
     switch ($acao) {
         case 'ambiente_check':  ambienteCheck($pdo);  break;
+        case 'atualizar_ds38':  atualizarDs38Acao();  break;
         case 'executar':        executar($pdo);       break;
         case 'status':          status($pdo);         break;
         case 'historico':       historico($pdo);      break;
@@ -46,10 +59,107 @@ function falha(int $code, string $msg)
 }
 
 // =============================================================
+// FILTRO DE TIPO DE CONTRATAÇÃO (checkbox "Incluir Delegadas")
+// =============================================================
+function incluirDelegadas(): bool
+{
+    return filter_var($_REQUEST['incluir_delegadas'] ?? false, FILTER_VALIDATE_BOOLEAN);
+}
+
+function tiposContratacao(): array
+{
+    return incluirDelegadas() ? ['direta', 'delegada'] : ['direta'];
+}
+
+function tiposSqlIn(): string
+{
+    return "'" . implode("','", tiposContratacao()) . "'";
+}
+
+function rotuloTipos(): string
+{
+    return implode('/', array_map('ucfirst', tiposContratacao()));
+}
+
+// =============================================================
+// ATUALIZAÇÃO DO DATASET 38
+// =============================================================
+function garantirDs38(bool $forcar = false): array
+{
+    $marca = JOBS_DIR . '/ds38_ultima_atualizacao.txt';
+
+    if (!$forcar && is_file($marca)) {
+        $ultima = (int)@file_get_contents($marca);
+        if ($ultima > 0 && (time() - $ultima) < DS38_TTL) {
+            return [
+                'ok'         => true,
+                'atualizado' => false,
+                'mensagem'   => 'Dataset 38 atualizado recentemente (' . date('d/m/Y H:i:s', $ultima) . ').',
+            ];
+        }
+    }
+
+    if (!is_file(SCRIPT_DS38)) {
+        return ['ok' => false, 'atualizado' => false,
+                'mensagem' => 'Importador do Dataset 38 não encontrado em ' . SCRIPT_DS38];
+    }
+
+    $phpBin = 'php';
+    foreach (['C:\\xampp\\php\\php.exe', 'C:\\php\\php.exe'] as $c) {
+        if (is_file($c)) { $phpBin = $c; break; }
+    }
+
+    @set_time_limit(0);
+    // O script do DS38 faz require_once 'config.php' (caminho relativo): roda a partir da pasta dele
+    $cwdAnterior = getcwd();
+    @chdir(dirname(SCRIPT_DS38));
+
+    $out = []; $exit = -1;
+    @exec('"' . $phpBin . '" "' . SCRIPT_DS38 . '" 2>&1', $out, $exit);
+
+    if ($cwdAnterior !== false) @chdir($cwdAnterior);
+
+    // grava o log da última execução
+    @file_put_contents(JOBS_DIR . '/ds38_ultimo_log.txt', implode("\n", $out));
+
+    if ($exit !== 0) {
+        return [
+            'ok'         => false,
+            'atualizado' => false,
+            'mensagem'   => 'Falha ao atualizar Dataset 38 (exit ' . $exit . '): '
+                          . implode(' | ', array_slice($out, -3)),
+        ];
+    }
+
+    @file_put_contents($marca, (string)time());
+    return [
+        'ok'         => true,
+        'atualizado' => true,
+        'mensagem'   => 'Dataset 38 atualizado em ' . date('d/m/Y H:i:s') . '.',
+    ];
+}
+
+function atualizarDs38Acao()
+{
+    $r = garantirDs38(!empty($_REQUEST['forcar']));
+    if (!$r['ok']) {
+        http_response_code(500);
+        $r['erro'] = $r['mensagem'];
+    }
+    echo json_encode($r, JSON_UNESCAPED_UNICODE);
+}
+
+// =============================================================
 // AMBIENTE
 // =============================================================
 function ambienteCheck(PDO $pdo)
 {
+    // Atualiza o Dataset 38 ao acessar (use sem_atualizar=1 para só recontar, ex.: ao marcar o checkbox)
+    $ds38Atualizacao = null;
+    if (empty($_REQUEST['sem_atualizar'])) {
+        $ds38Atualizacao = garantirDs38(false);
+    }
+
     $autoload  = __DIR__ . '/../vendor/autoload.php';
     $temParser = false;
     if (is_file($autoload)) {
@@ -64,26 +174,45 @@ function ambienteCheck(PDO $pdo)
     }
 
     $totalContratos = 0;
+    $porTipo        = [];
     if ($tabelas[T_DS38]) {
         try {
-            $totalContratos = (int)$pdo->query("
-                SELECT COUNT(DISTINCT instrumento) FROM `" . T_DS38 . "`
+            // Contagem completa por tipo (para conferência)
+            $porTipo = $pdo->query("
+                SELECT tipo_contratacao AS tipo, COUNT(DISTINCT instrumento) AS qtd
+                  FROM `" . T_DS38 . "`
                  WHERE instrumento    IS NOT NULL AND instrumento    <> ''
                    AND unidade_manual IS NOT NULL AND unidade_manual <> ''
+                 GROUP BY tipo_contratacao
+                 ORDER BY qtd DESC
+            ")->fetchAll(PDO::FETCH_KEY_PAIR);
+
+            // Total que SERÁ importado (Direta, ou Direta + Delegada se marcado)
+            $in = tiposSqlIn();
+            $totalContratos = (int)$pdo->query("
+                SELECT COUNT(DISTINCT instrumento)
+                  FROM `" . T_DS38 . "`
+                 WHERE instrumento    IS NOT NULL AND instrumento    <> ''
+                   AND unidade_manual IS NOT NULL AND unidade_manual <> ''
+                   AND LOWER(TRIM(tipo_contratacao)) IN ($in)
             ")->fetchColumn();
         } catch (Throwable $e) {}
     }
 
     echo json_encode([
-        'ok'             => $temParser && !in_array(false, $tabelas, true) && is_dir(JOBS_DIR) && is_file(EDGEDRIVER),
-        'autoload'       => is_file($autoload),
-        'pdf_parser'     => $temParser,
-        'script_php'     => is_file(SCRIPT_SIAC),
-        'edgedriver'     => is_file(EDGEDRIVER) ? EDGEDRIVER : 'AUSENTE — coloque msedgedriver.exe em app/public/',
-        'pasta_jobs'     => is_dir(JOBS_DIR),
-        'tabelas'        => $tabelas,
-        'contratos_ds38' => $totalContratos,
-        'os'             => PHP_OS,
+        'ok'                => $temParser && !in_array(false, $tabelas, true) && is_dir(JOBS_DIR) && is_file(EDGEDRIVER),
+        'autoload'          => is_file($autoload),
+        'pdf_parser'        => $temParser,
+        'script_php'        => is_file(SCRIPT_SIAC),
+        'edgedriver'        => is_file(EDGEDRIVER) ? EDGEDRIVER : 'AUSENTE — coloque msedgedriver.exe em app/public/',
+        'pasta_jobs'        => is_dir(JOBS_DIR),
+        'tabelas'           => $tabelas,
+        'contratos_ds38'    => $totalContratos,      // já filtrado conforme o checkbox
+        'por_tipo'          => $porTipo,             // visão completa
+        'tipos_usados'      => tiposContratacao(),
+        'incluir_delegadas' => incluirDelegadas(),
+        'ds38_atualizacao'  => $ds38Atualizacao,     // null quando sem_atualizar=1
+        'os'                => PHP_OS,
     ], JSON_UNESCAPED_UNICODE);
 }
 
@@ -112,12 +241,17 @@ function executar(PDO $pdo)
         falha(500, 'Pasta ' . JOBS_DIR . ' não existe e não pôde ser criada.');
     }
 
+    $tipos  = tiposContratacao();
+    $rotulo = rotuloTipos();
+
     try {
+        $in  = tiposSqlIn();
         $sql = "
             SELECT instrumento AS Contrato, unidade_manual AS Estado
               FROM `" . T_DS38 . "`
              WHERE instrumento    IS NOT NULL AND instrumento    <> ''
                AND unidade_manual IS NOT NULL AND unidade_manual <> ''
+               AND LOWER(TRIM(tipo_contratacao)) IN ($in)
         ";
         $params = [];
         if ($contratoUnico !== '') {
@@ -134,9 +268,9 @@ function executar(PDO $pdo)
     }
     if (!$contratos) {
         if ($contratoUnico !== '') {
-            falha(422, "Contrato \"{$contratoUnico}\" não encontrado no Dataset 38.");
+            falha(422, "Contrato \"{$contratoUnico}\" não encontrado com tipo {$rotulo} no Dataset 38.");
         }
-        falha(422, 'Nenhum contrato no Dataset 38. Atualize-o primeiro.');
+        falha(422, "Nenhum contrato {$rotulo} no Dataset 38. Atualize-o primeiro.");
     }
 
     $jobId  = 'siac_' . date('Ymd_His') . '_' . bin2hex(random_bytes(3));
@@ -177,6 +311,7 @@ function executar(PDO $pdo)
     @file_put_contents($logFile,
         "[" . date('Y-m-d H:i:s') . "] INICIANDO JOB $jobId\n" .
         "[modo] " . ($contratoUnico !== '' ? "TESTE (1 contrato: $contratoUnico)" : "COMPLETO (" . count($contratos) . " contratos)") . "\n" .
+        "[filtro] tipos=" . implode(',', $tipos) . " (incluir_delegadas=" . (incluirDelegadas() ? 'SIM' : 'NAO') . ")\n" .
         "[cmd] $cmd\n" .
         "[" . date('Y-m-d H:i:s') . "] ----------------------------------------\n",
         FILE_APPEND
@@ -218,7 +353,9 @@ function executar(PDO $pdo)
     @file_put_contents($jobDir . '/meta.json', json_encode([
         'job_id' => $jobId, 'pid' => $pid, 'php' => $phpBin,
         'cmd'    => $cmd, 'usuario' => $usuario,
-        'contrato_unico' => $contratoUnico ?: null,
+        'contrato_unico'    => $contratoUnico ?: null,
+        'tipos_contratacao' => $tipos,
+        'incluir_delegadas' => incluirDelegadas(),
         'iniciado_em' => date('Y-m-d H:i:s'),
         'total_contratos' => count($contratos),
     ], JSON_UNESCAPED_UNICODE));
@@ -229,6 +366,7 @@ function executar(PDO $pdo)
         'pid'   => $pid,
         'total' => count($contratos),
         'modo'  => $contratoUnico !== '' ? 'teste' : 'completo',
+        'tipos' => $tipos,
         'log'   => 'app/public/importar_siac_jobs/' . $jobId . '/log.txt',
     ]);
 }
