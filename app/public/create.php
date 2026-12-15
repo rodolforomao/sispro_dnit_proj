@@ -421,6 +421,6 @@ $(document).ready(function() {
     });
 });
 </script>
-<?php include APP_PATH . '/public/chat_widget.php'; ?>
+<?//php include APP_PATH . '/public/chat_widget.php'; ?>
 </body>
 </html>
