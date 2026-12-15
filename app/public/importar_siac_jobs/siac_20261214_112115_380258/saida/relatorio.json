@@ -1,0 +1,2618 @@
+[
+    {
+        "contrato": "00 00011\/2021",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 61,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00022\/2017",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 23,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00033\/2015",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 98,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "00 00035\/2013",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 97,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "00 00041\/2025",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 17,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00049\/2008",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 186,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "00 00054\/2023",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 41,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00057\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00063\/2025",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00083\/2017",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 115,
+        "motivo": null,
+        "duracao_seg": 25
+    },
+    {
+        "contrato": "00 00093\/2022",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00100\/2022",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 55,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "00 00202\/2025",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 16,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00217\/2014",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 91,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "00 00245\/2025",
+        "estado": "S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00246\/2024",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 24,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00246\/2025",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00247\/2025",
+        "estado": "S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA",
+        "status": "OK",
+        "medicoes": 13,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00262\/2026",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 00263\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 7,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00264\/2019",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 90,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "00 00265\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 00267\/2026",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 00277\/2022",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00287\/2024",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00288\/2024",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00289\/2024",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00290\/2024",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00299\/2026",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 1,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00320\/2022",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00351\/2013",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 108,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "00 00352\/2013",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 108,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "00 00375\/2024",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00377\/2020",
+        "estado": "CGCONT",
+        "status": "OK",
+        "medicoes": 44,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00379\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00389\/2024",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "OK",
+        "medicoes": 16,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00390\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 26,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00391\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00392\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00402\/2024",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00409\/2014",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 151,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "00 00412\/2016",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 89,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "00 00412\/2024",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 26,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00431\/2025",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 14,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00459\/2024",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00461\/2025",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00462\/2012",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 102,
+        "motivo": null,
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "00 00463\/2020",
+        "estado": "CGCONT",
+        "status": "OK",
+        "medicoes": 43,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00493\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 153,
+        "motivo": null,
+        "duracao_seg": 20
+    },
+    {
+        "contrato": "00 00494\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 151,
+        "motivo": null,
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 00508\/2011",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 179,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "00 00512\/2022",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 48,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00534\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 146,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "00 00544\/2024",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00563\/2024",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00590\/2022",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 24,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00608\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 22,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00618\/2021",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 58,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00619\/2024",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00636\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00676\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 23,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00679\/2023",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 32,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00680\/2023",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00692\/2020",
+        "estado": "CGCONT",
+        "status": "OK",
+        "medicoes": 37,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00704\/2022",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00719\/2023",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 24,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00726\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 102,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "00 00727\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 151,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "00 00755\/2023",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 32,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00792\/2018",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 46,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "00 00793\/2025",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00796\/2025",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00798\/2025",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 8,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00800\/2025",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 00813\/2012",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 00817\/2013",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 110,
+        "motivo": null,
+        "duracao_seg": 27
+    },
+    {
+        "contrato": "00 00829\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 19,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00835\/2025",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00939\/2015",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 127,
+        "motivo": null,
+        "duracao_seg": 29
+    },
+    {
+        "contrato": "00 00952\/2024",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 17,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 00958\/2024",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 12,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "00 01061\/2014",
+        "estado": "S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO",
+        "status": "OK",
+        "medicoes": 137,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "00 01070\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "00 01086\/2010",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 171,
+        "motivo": null,
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "00 01126\/2013",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 153,
+        "motivo": null,
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "01 00198\/2026",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "01 00425\/2021",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "OK",
+        "medicoes": 44,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "01 00512\/2026",
+        "estado": "S.R.E - AM - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO AMAZONAS",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "02 00007\/2026",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 10,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00010\/2018",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 104,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "02 00247\/2023",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 20,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "02 00261\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "02 00263\/2023",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "02 00341\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00342\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00398\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 17,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "02 00418\/2018",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 97,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "02 00471\/2021",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 58,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "02 00490\/2022",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 49,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "02 00519\/2023",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00592\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 23,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00731\/2021",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00762\/2024",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 22,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "02 00898\/2020",
+        "estado": "S.R.E - PA - SUPERINTENDÊNCIA REGIONAL DO DNIT NOS ESTADOS DO PARÁ",
+        "status": "OK",
+        "medicoes": 60,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "03 00077\/2024",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "03 00473\/2021",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "OK",
+        "medicoes": 53,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "03 00537\/2015",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "OK",
+        "medicoes": 128,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "03 00912\/2020",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "OK",
+        "medicoes": 65,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "03 00935\/2024",
+        "estado": "S.R.E - CE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO CEARÁ",
+        "status": "OK",
+        "medicoes": 20,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "04 00260\/2021",
+        "estado": "S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO",
+        "status": "OK",
+        "medicoes": 60,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "04 00276\/2023",
+        "estado": "S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO",
+        "status": "OK",
+        "medicoes": 43,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "04 00421\/2024",
+        "estado": "S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "04 00520\/2022",
+        "estado": "S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO",
+        "status": "OK",
+        "medicoes": 50,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "04 00633\/2026",
+        "estado": "S.R.E - PE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE PERNAMBUCO",
+        "status": "OK",
+        "medicoes": 2,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00028\/2015",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 112,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "05 00030\/2015",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 124,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "05 00059\/2022",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 45,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00068\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00105\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 26,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00114\/2017",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 55,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00130\/2022",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 54,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00133\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 1,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00135\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 1,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00155\/2023",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 43,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "05 00179\/2023",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 30,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00189\/2017",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 58,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "05 00286\/2025",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00287\/2025",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 17,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00291\/2026",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 2,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "05 00312\/2023",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 38,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00402\/2021",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 53,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00523\/2023",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 36,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00540\/2024",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 13,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00604\/2022",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 46,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00629\/2014",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 73,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00664\/2025",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 4,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "05 00751\/2014",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 80,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "05 00858\/2014",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 65,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "05 00875\/2014",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 76,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "05 00879\/2014",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 118,
+        "motivo": null,
+        "duracao_seg": 36
+    },
+    {
+        "contrato": "05 00911\/2016",
+        "estado": "S.R.E - BA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA BAHIA",
+        "status": "OK",
+        "medicoes": 92,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "06 00111\/2026",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 3,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "06 00120\/2025",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 20,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00298\/2023",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 41,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "06 00331\/2023",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00343\/2023",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 16,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00416\/2022",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00428\/2023",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 38,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00625\/2021",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 36,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00645\/2025",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 11,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00646\/2025",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 8,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "06 00798\/2020",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 8,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00834\/2020",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 48,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "06 00919\/2024",
+        "estado": "S.R.E - MG - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE MINAS GERAIS",
+        "status": "OK",
+        "medicoes": 20,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "09 00047\/2023",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "09 00070\/2022",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 54,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "09 00397\/2021",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 44,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "09 00498\/2023",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 13,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "09 00705\/2022",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "09 00837\/2014",
+        "estado": "S.R.E - PR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PARANÁ",
+        "status": "OK",
+        "medicoes": 106,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "10 00001\/2026",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "10 00041\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 45,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00058\/2022",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 57,
+        "motivo": null,
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "10 00062\/2024",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00094\/2021",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 65,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "10 00136\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "10 00138\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 45,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "10 00169\/2024",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 35,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00230\/2025",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 18,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "10 00325\/2026",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 3,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "10 00329\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 40,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00391\/2022",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "10 00427\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00547\/2015",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 140,
+        "motivo": null,
+        "duracao_seg": 22
+    },
+    {
+        "contrato": "10 00551\/2026",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "10 00558\/2026",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "10 00588\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 35,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00605\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 37,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "10 00631\/2012",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 171,
+        "motivo": null,
+        "duracao_seg": 22
+    },
+    {
+        "contrato": "10 00635\/2012",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 144,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "10 00635\/2015",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 147,
+        "motivo": null,
+        "duracao_seg": 20
+    },
+    {
+        "contrato": "10 00636\/2012",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 167,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "10 00650\/2016",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 120,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "10 00696\/2026",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "10 00717\/2023",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "10 00802\/2020",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 63,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "10 00821\/2019",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 79,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "10 00844\/2020",
+        "estado": "S.R.E - RS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO SUL",
+        "status": "OK",
+        "medicoes": 50,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "11 00031\/2024",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "11 00159\/2022",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 54,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "11 00174\/2017",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 92,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "11 00209\/2025",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 19,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "11 00259\/2016",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 40,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "11 00371\/2017",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 82,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "11 00485\/2020",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 55,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "11 00488\/2020",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 53,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "11 00551\/2023",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 36,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "11 00567\/2023",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 37,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "11 00594\/2026",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 1,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "11 00603\/2018",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 77,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "11 00655\/2025",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 12,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "11 00658\/2017",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "11 00824\/2025",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "11 00927\/2015",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 18,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "11 00960\/2015",
+        "estado": "S.R.E - MT - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO",
+        "status": "OK",
+        "medicoes": 64,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00089\/2023",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00214\/2019",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 48,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "12 00218\/2022",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 20,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00293\/2021",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 36,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "12 00318\/2025",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "12 00350\/2024",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00368\/2023",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 37,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00384\/2024",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00439\/2024",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 17,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "12 00480\/2021",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00568\/2026",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 3,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "12 00575\/2026",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "12 00588\/2024",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "12 00600\/2025",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 14,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00686\/2020",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 59,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "12 00737\/2025",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "12 00799\/2018",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 46,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "12 00857\/2015",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 66,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "12 00961\/2015",
+        "estado": "S.R.E - GO\/DF - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE GOIÁS E DISTRITO FEDERAL",
+        "status": "OK",
+        "medicoes": 101,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "13 00425\/2018",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 90,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "13 00434\/2023",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "13 00651\/2025",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 12,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "13 00655\/2023",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 36,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "13 00685\/2023",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "13 00938\/2017",
+        "estado": "S.R.E - PB - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DA PARAÍBA",
+        "status": "OK",
+        "medicoes": 103,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "14 00070\/2026",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 8,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "14 00335\/2022",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "14 00360\/2022",
+        "estado": "S.R.E - RN - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO RIO GRANDE DO NORTE",
+        "status": "OK",
+        "medicoes": 46,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00039\/2023",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 34,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00160\/2026",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 6,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "15 00441\/2014",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 109,
+        "motivo": null,
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "15 00459\/2022",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 40,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00536\/2022",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "15 00537\/2022",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 22,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00626\/2023",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00627\/2023",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "15 00699\/2025",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 13,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "15 00710\/2020",
+        "estado": "S.R.E - MA - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MARANHÃO",
+        "status": "OK",
+        "medicoes": 72,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "16 00180\/2021",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 60,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "16 00192\/2019",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 87,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "16 00332\/2023",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 41,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00355\/2014",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 145,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "16 00361\/2026",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "ERRO",
+        "medicoes": 0,
+        "motivo": "Erro: Falha Contrato",
+        "duracao_seg": 18
+    },
+    {
+        "contrato": "16 00381\/2023",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00503\/2015",
+        "estado": "CGMAB - COORDENAÇÃO-GERAL DE MEIO AMBIENTE",
+        "status": "OK",
+        "medicoes": 132,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "16 00534\/2014",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 95,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "16 00574\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 152,
+        "motivo": null,
+        "duracao_seg": 21
+    },
+    {
+        "contrato": "16 00603\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 124,
+        "motivo": null,
+        "duracao_seg": 21
+    },
+    {
+        "contrato": "16 00606\/2024",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 24,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00614\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 152,
+        "motivo": null,
+        "duracao_seg": 16
+    },
+    {
+        "contrato": "16 00641\/2023",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 34,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00654\/2022",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 37,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00674\/2024",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 22,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00703\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 142,
+        "motivo": null,
+        "duracao_seg": 17
+    },
+    {
+        "contrato": "16 00734\/2023",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 32,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "16 00840\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 122,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "16 00846\/2025",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "16 00929\/2014",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 60,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "16 01093\/2013",
+        "estado": "S.R.E - SC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SANTA CATARINA",
+        "status": "OK",
+        "medicoes": 152,
+        "motivo": null,
+        "duracao_seg": 19
+    },
+    {
+        "contrato": "17 00261\/2022",
+        "estado": "S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "17 00280\/2025",
+        "estado": "S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO",
+        "status": "OK",
+        "medicoes": 16,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "17 00432\/2023",
+        "estado": "S.R.E - ES - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ESPÍRITO SANTO",
+        "status": "OK",
+        "medicoes": 32,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "18 00131\/2022",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "18 00191\/2019",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 60,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "18 00255\/2022",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "18 00324\/2026",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 3,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "18 00493\/2025",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "18 00517\/2022",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 39,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "18 00557\/2023",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 29,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "18 00569\/2025",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 12,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "18 00679\/2025",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 10,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "18 00687\/2024",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 25,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "18 00843\/2019",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 53,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "18 00899\/2019",
+        "estado": "S.R.E - PI - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO PIAUÍ",
+        "status": "OK",
+        "medicoes": 72,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00127\/2022",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00142\/2024",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 30,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "19 00194\/2021",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 61,
+        "motivo": null,
+        "duracao_seg": 15
+    },
+    {
+        "contrato": "19 00324\/2024",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 23,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "19 00345\/2022",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 49,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00526\/2023",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 35,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "19 00587\/2017",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 70,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00644\/2021",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 51,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00695\/2022",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 47,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "19 00716\/2017",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 76,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "19 00758\/2023",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 34,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "19 00934\/2020",
+        "estado": "S.R.E - MS - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO MATO GROSSO DO SUL",
+        "status": "OK",
+        "medicoes": 55,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "20 00074\/2025",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "20 00101\/2023",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "20 00245\/2026",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 4,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "20 00308\/2022",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "20 00563\/2023",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 19,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "20 00580\/2022",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 15,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "20 00866\/2019",
+        "estado": "S.R.E - AL - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE ALAGOAS",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "21 00087\/2026",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 8,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "21 00241\/2026",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 6,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "21 00259\/2025",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 18,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "21 00409\/2021",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 64,
+        "motivo": null,
+        "duracao_seg": 14
+    },
+    {
+        "contrato": "21 00512\/2024",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "21 00566\/2022",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "21 00820\/2025",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 10,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "21 00923\/2024",
+        "estado": "S.R.E - SE - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE SERGIPE",
+        "status": "OK",
+        "medicoes": 23,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "22 00111\/2025",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 4,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "22 00513\/2023",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "22 00541\/2021",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 42,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "22 00686\/2023",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 28,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "22 00757\/2023",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "22 00761\/2024",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 18,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "22 00794\/2021",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 58,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "22 00902\/2020",
+        "estado": "S.R.E - RO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RONDÔNIA",
+        "status": "OK",
+        "medicoes": 69,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "23 00217\/2017",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 70,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "23 00426\/2024",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 12,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "23 00456\/2024",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 27,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "23 00484\/2025",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 9,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "23 00565\/2012",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 75,
+        "motivo": null,
+        "duracao_seg": 12
+    },
+    {
+        "contrato": "23 00658\/2023",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "23 00662\/2025",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 5,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "23 00713\/2019",
+        "estado": "S.R.E - TO - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO TOCANTINS",
+        "status": "OK",
+        "medicoes": 81,
+        "motivo": null,
+        "duracao_seg": 13
+    },
+    {
+        "contrato": "24 00516\/2023",
+        "estado": "S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE",
+        "status": "OK",
+        "medicoes": 21,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "24 00517\/2023",
+        "estado": "S.R.E - AC - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DO ACRE",
+        "status": "OK",
+        "medicoes": 33,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "25 00315\/2025",
+        "estado": "S.R.E - AP - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADOS DO AMAPÁ",
+        "status": "OK",
+        "medicoes": 16,
+        "motivo": null,
+        "duracao_seg": 10
+    },
+    {
+        "contrato": "26 00008\/2024",
+        "estado": "S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA",
+        "status": "OK",
+        "medicoes": 31,
+        "motivo": null,
+        "duracao_seg": 11
+    },
+    {
+        "contrato": "26 00504\/2020",
+        "estado": "S.R.E - RR - SUPERINTENDÊNCIA REGIONAL DO DNIT NO ESTADO DE RORAIMA",
+        "status": "OK",
+        "medicoes": 59,
+        "motivo": null,
+        "duracao_seg": 11
+    }
+]

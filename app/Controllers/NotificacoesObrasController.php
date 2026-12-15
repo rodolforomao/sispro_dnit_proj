@@ -1,7 +1,8 @@
 <?php
 /**
  * Controller único do módulo Notificações de Obras.
- * Fonte: tabela supra_dataset_36_todos (Dataset 36 - ATLAS).
+ * Fonte: tabela supra_dataset_36_todos (Dataset 36 - ATLAS) com
+ *        tipo_contratacao enriquecido do Dataset 38.
  *
  * PHP 7.0: sem fn() / sem ?Type no parâmetro nem no retorno.
  */
@@ -12,6 +13,9 @@ class NotificacoesObrasController
     const JANELA_ALERTA_DIAS      = 15;
     const JANELA_A_VENCER_DIAS    = 30;
     const PERCENTUAL_ALERTA       = 30;
+
+    // Tipos aceitos por padrão (mesma regra do scrapper SIAC)
+    const TIPOS_CONTRATACAO_PADRAO = ['DIRETA', 'DELEGADA'];
 
     const ACOES_PERMITIDAS = [
         'notificar', 'notificado', 'aguardando_assinatura', 'isento', 'nao_notificar'
@@ -56,7 +60,13 @@ class NotificacoesObrasController
             'busca'              => $_GET['busca']              ?? '',
         ];
 
+        // Checkbox "Incluir todos os tipos" (desmarcado = só DIRETA/DELEGADA)
+        // Aceita tanto 'incluir_todos' (novo) quanto 'incluir_prev' (view antiga)
+        $incluirTodos = !empty($_GET['incluir_todos']) || !empty($_GET['incluir_prev']);
+
         $todos = $this->todosContratos();
+        error_log('[OBRAS] GET=' . json_encode($_GET));
+        error_log('[OBRAS] count($todos)=' . count($todos));
 
         // Enriquece com status
         foreach ($todos as &$c) {
@@ -80,7 +90,7 @@ class NotificacoesObrasController
         $instrumentos = array_keys($instrumentos); sort($instrumentos);
         $tipos = array_keys($tipos); sort($tipos);
 
-        // Filtros (PHP 7.0: closure com use() no lugar de fn())
+        // Filtros combináveis (PHP 7.0: closure com use())
         $contratos = array_values(array_filter($todos, function ($c) use ($filtros) {
             if ($filtros['uf'] !== ''            && ($c['uf'] ?? '')            !== $filtros['uf'])            return false;
             if ($filtros['tipo_contrato'] !== '' && ($c['tipo_contrato'] ?? '') !== $filtros['tipo_contrato']) return false;
@@ -113,11 +123,21 @@ class NotificacoesObrasController
                 }));
         }
 
-        // ⚠️ Sem usort — mantém a ordem do banco (id ASC)
+        // NOVO: por padrão, mantém SOMENTE DIRETA e DELEGADA (lista branca).
+        // Tudo que não for um dos dois — PREV, PAC PROJETO, Futura, null, etc. — sai.
+        if (!$incluirTodos) {
+            $tiposOk = array_map('strtoupper', self::TIPOS_CONTRATACAO_PADRAO);
+            $contratos = array_values(array_filter($contratos, function ($c) use ($tiposOk) {
+                $tc = strtoupper(trim((string)($c['tipo_contratacao'] ?? '')));
+                return in_array($tc, $tiposOk, true);
+            }));
+        }
 
-        $total = count($contratos);
-        $csrf  = $_SESSION['csrf_token'];
-
+        error_log('[OBRAS] count($contratos) final=' . count($contratos) . ' incluirTodos=' . ($incluirTodos ? 'sim' : 'nao'));
+        $totalContratos = count($contratos);
+        $total          = $totalContratos;   // compatibilidade com qualquer outro ponto que use $total
+        $csrf           = $_SESSION['csrf_token'];
+        $filtroIncluirTodos = $incluirTodos;
         require APP_PATH . '/Views/notificacoes_obras.php';
     }
 
@@ -288,7 +308,6 @@ class NotificacoesObrasController
         header('Pragma: no-cache');
         header('Expires: 0');
 
-        // PHP 7.0: closure no lugar de arrow function
         $h = function ($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 
         echo '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
@@ -339,7 +358,7 @@ class NotificacoesObrasController
     }
 
     /* =====================================================
-       DADOS — tabela supra_dataset_36_todos
+       DADOS — DS36 + tipo_contratacao do DS38
        ===================================================== */
     private function dadosIniciais(): array
     {
@@ -351,6 +370,9 @@ class NotificacoesObrasController
             return $this->cacheContratos;
         }
 
+        // ⚠️ IMPORTANTE: o DS36 pode ter múltiplas linhas por instrumento
+        // (snapshots de syncs anteriores). Pegamos SEMPRE a mais recente
+        // (MAX(id)) por instrumento, garantindo 1 linha por contrato.
         $sql = "
             SELECT
                 d.id,
@@ -366,6 +388,12 @@ class NotificacoesObrasController
                 d.valor_previsto,
                 d.valor_executado
             FROM supra_dataset_36_todos d
+            INNER JOIN (
+                SELECT MAX(id) AS max_id
+                  FROM supra_dataset_36_todos
+                 WHERE instrumento IS NOT NULL AND instrumento <> ''
+                 GROUP BY instrumento
+            ) latest ON d.id = latest.max_id
             WHERE d.instrumento IS NOT NULL AND d.instrumento <> ''
             ORDER BY d.id ASC
         ";
@@ -373,17 +401,32 @@ class NotificacoesObrasController
         try {
             $stmt = $pdo->query($sql);
             $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+            error_log('[DS36] linhas retornadas pelo SQL: ' . count($rows));
         } catch (Throwable $e) {
             $this->cacheContratos = [];
             return $this->cacheContratos;
         }
 
-        $out = [];
+        // Mapa de tipo_contratacao do DS38 (por instrumento normalizado)
+        $mapTipo = $this->mapaTipoContratacao();
+
+        $out   = [];
+        $vistos = [];   // segurança extra: dedup pelo instrumento normalizado
+
         foreach ($rows as $r) {
+            $key = $this->normInstrumento($r['instrumento'] ?? '');
+
+            // Se por qualquer motivo o banco ainda trouxer duplicata, ignora
+            if (isset($vistos[$key])) continue;
+            $vistos[$key] = true;
+
+            $tipoContratacao = $mapTipo[$key] ?? null;
+
             $out[] = [
                 'id'                                  => (int)$r['id'],
                 'instrumento'                         => $r['instrumento'] ?? '',
                 'tipo_contrato'                       => $r['tipo_execucao'] ?? '',
+                'tipo_contratacao'                    => $tipoContratacao,
                 'br'                                  => $r['br'] ?? '',
                 'uf'                                  => $r['uf'] ?? '',
                 'lote'                                => $r['lote'] ?? '',
@@ -396,7 +439,7 @@ class NotificacoesObrasController
                 'status_acao'                         => 'nao_notificar',
                 'notificado'                          => 0,
                 'isento'                              => 0,
-                'valor_previsto'                      => $r['valor_previsto'] !== null ? (float)$r['valor_previsto'] : null,
+                'valor_previsto'                      => $r['valor_previsto']  !== null ? (float)$r['valor_previsto']  : null,
                 'valor_executado'                     => $r['valor_executado'] !== null ? (float)$r['valor_executado'] : null,
             ];
         }
@@ -425,7 +468,6 @@ class NotificacoesObrasController
         return $base;
     }
 
-    // PHP 7.0: sem ?array no retorno
     private function buscarContrato(int $id)
     {
         foreach ($this->todosContratos() as $c) {
@@ -435,9 +477,50 @@ class NotificacoesObrasController
     }
 
     /* =====================================================
+       DS38 — mapa de tipo_contratacao
+       ===================================================== */
+    private function normInstrumento($s): string
+    {
+        return preg_replace('/[\s\-\.\/]+/', '', (string)$s);
+    }
+
+    private function mapaTipoContratacao(): array
+    {
+        global $pdo;
+        if (!$pdo instanceof PDO) return [];
+
+        try {
+            // Prefere DIRETA/DELEGADA quando há duplicata de instrumento no DS38
+            $rows = $pdo->query("
+                SELECT instrumento, tipo_contratacao
+                  FROM supra_dataset_38_todos
+                 WHERE instrumento    IS NOT NULL AND instrumento    <> ''
+                   AND tipo_contratacao IS NOT NULL AND tipo_contratacao <> ''
+                 ORDER BY
+                    CASE UPPER(TRIM(tipo_contratacao))
+                        WHEN 'DIRETA'   THEN 1
+                        WHEN 'DELEGADA' THEN 2
+                        ELSE 9
+                    END,
+                    id ASC
+            ")->fetchAll(PDO::FETCH_ASSOC);
+        } catch (Throwable $e) {
+            return [];
+        }
+
+        $map = [];
+        foreach ($rows as $r) {
+            $key = $this->normInstrumento($r['instrumento']);
+            if ($key !== '' && !isset($map[$key])) {
+                $map[$key] = $r['tipo_contratacao'];
+            }
+        }
+        return $map;
+    }
+
+    /* =====================================================
        REGRAS DE NEGÓCIO
        ===================================================== */
-    // PHP 7.0: parâmetros sem ?string (implicit nullable via empty())
     private function calcStatusCronograma($sei, $dataTermino): array
     {
         $hoje = new DateTimeImmutable('today');
@@ -521,7 +604,6 @@ class NotificacoesObrasController
         return ['categoria' => $categoria, 'texto' => $texto, 'class' => $class];
     }
 
-    // PHP 7.0: sem ?string e sem ?DateTimeImmutable
     private function parseData($data)
     {
         if (empty($data)) return null;

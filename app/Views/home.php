@@ -40,6 +40,18 @@ $totalPaginas = $totalPaginas ?? 1;
 $porPagina = $porPagina ?? 20;
 $totalRegistros = $totalRegistros ?? 0;
 
+// ═══════════════════════════════════════════════════════════════
+// TEMA DE NATAL — lê o estado (mesmo flag do header.php)
+// ═══════════════════════════════════════════════════════════════
+$temaNatalAtivo = false;
+try {
+    global $pdo;
+    if (isset($pdo)) {
+        $st = $pdo->query("SELECT valor FROM config_parametros WHERE chave = 'tema_natal' LIMIT 1");
+        $temaNatalAtivo = ((string)$st->fetchColumn() === '1');
+    }
+} catch (Throwable $e) { $temaNatalAtivo = false; }
+
 // Função para obter iniciais
 if (!function_exists('obterIniciais')) {
     function obterIniciais($nome) {
@@ -258,7 +270,9 @@ if (!empty($filtros['providencia'])) $filtrosAplicados[] = ['param' => 'providen
         .modal-confirm-export .modal-body { text-align: center; padding: 25px 30px; }
     </style>
 </head>
-<?php include APP_PATH . '/public/chat_widget.php'; ?>
+
+<?//php include APP_PATH . '/public/chat_widget.php'; ?>
+
 <body>
 <?php include APP_PATH . '/Views/header.php'; ?>
 
@@ -277,7 +291,7 @@ if (!empty($filtros['providencia'])) $filtrosAplicados[] = ['param' => 'providen
     </div>
     <?php endif; ?>
 
-    <div class="card">
+    <div class="card<?= $temaNatalAtivo ? ' natal-card' : '' ?>">
         <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap">
             <div>
                 <h2 class="processo-titulo">Processos</h2>
@@ -285,6 +299,12 @@ if (!empty($filtros['providencia'])) $filtrosAplicados[] = ['param' => 'providen
                     <span class="badge bg-secondary me-2">Total: <?= $totalProcessos ?></span>
                     <span class="badge bg-warning text-dark me-2">A fazer: <?= $contarFazer ?></span>
                     <span class="badge bg-danger">Atrasados: <?= $contarAtrasados ?></span>
+                    <?php if ($temaNatalAtivo): ?>
+                        <span class="badge ms-2"
+                              style="background: linear-gradient(135deg,#c62828,#2e7d32); color:#fff; font-weight:700;">
+                            🎄 Feliz Natal!
+                        </span>
+                    <?php endif; ?>
                 </div>
             </div>
             <div class="d-flex gap-2 flex-wrap">
@@ -686,24 +706,28 @@ $(document).ready(function() {
         }, 200);
     });
 
-    // CONTROLE DA EXPORTAÇÃO APRIMORADO
+    // CONTROLE DA EXPORTAÇÃO — lê o estado REAL dos filtros (inclui defaults do controller)
     $('#btnExportarFiltrado').on('click', function() {
-        var urlParams = new URLSearchParams(window.location.search);
-        urlParams.delete('clear'); 
-        urlParams.delete('pagina'); 
-        urlParams.set('_t', new Date().getTime()); 
-        
-        var qs = urlParams.toString();
-        window.location.href = 'exportar_csv?' + qs;
+        var params = new URLSearchParams();
+
+        // Lê todos os campos do modal de filtros (reflete defaults aplicados pelo controller)
+        $('#formFiltrosModal').find('select[name], input[name]').each(function() {
+            var name = $(this).attr('name');
+            var val  = $(this).val();
+
+            if (!name || name === 'pagina') return;           // paginação não interessa ao export
+            if (val === null || val === undefined || val === '') return;
+
+            params.set(name, val);
+        });
+
+        params.set('_t', new Date().getTime());
+        window.location.href = 'exportar_csv?' + params.toString();
     });
 
     $('#btnExportarTodos').on('click', function() {
-        // Limpa qualquer memória de filtros salvos no navegador
         sessionStorage.removeItem('sispro_processos_filtros');
-        
-        var timestamp = new Date().getTime();
-        // Força uma URL limpa
-        window.location.href = 'exportar_csv?todos=1&_t=' + timestamp;
+        window.location.href = 'exportar_csv?todos=1&_t=' + new Date().getTime();
     });
 
     // Mantém compatibilidade com o link do menu topbar (header.php)
@@ -868,39 +892,3 @@ $(document).ready(function() {
 </script>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-    var alertas = document.querySelectorAll('.alert-dismissible');
-    alertas.forEach(function(el) {
-        setTimeout(function() {
-            el.style.transition = 'opacity 0.4s ease';
-            el.style.opacity = '0';
-            setTimeout(function() { el.style.display = 'none'; }, 400);
-        }, 5000);
-    });
-});
-</script>
-
-<!-- Limpeza automática de filtros ao sair do módulo -->
-<script>
-document.addEventListener('click', function(e) {
-    var link = e.target.closest('a[href]');
-    if (!link) return;
-    var href = link.getAttribute('href');
-    if (!href || href.startsWith('#') || href.startsWith('javascript:') ||
-        href.startsWith('mailto:') || href.startsWith('tel:')) return;
-    try {
-        var url = new URL(href, window.location.href);
-        if (url.origin !== window.location.origin) {
-            sessionStorage.removeItem('sispro_processos_filtros');
-            return;
-        }
-        var filename = (url.pathname.split('/').pop() || 'index').replace(/\.php$/i, '').toLowerCase();
-        var processosFiles = ['index','view','edit','create','delete','home','exportar_csv','store','update','ajax_comentarios'];
-        if (processosFiles.indexOf(filename) === -1) {
-            sessionStorage.removeItem('sispro_processos_filtros');
-        }
-    } catch(ex) {}
-});
-</script>
-</body>
-</html>

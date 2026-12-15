@@ -47,6 +47,7 @@ if ($filtroNotif)    $filtrosAplicados[] = ['param'=>'status_notificacao', 'labe
 if ($filtroAcao)     $filtrosAplicados[] = ['param'=>'acao',               'label'=>'Ação',                'valor'=>$acoesList[$filtroAcao] ?? $filtroAcao];
 if ($filtroContrato) $filtrosAplicados[] = ['param'=>'contrato',           'label'=>'Contrato',            'valor'=>$filtroContrato];
 if ($filtroBusca)    $filtrosAplicados[] = ['param'=>'busca',              'label'=>'Busca',               'valor'=>$filtroBusca];
+if (!empty($filtroIncluirTodos)) $filtrosAplicados[] = ['param'=>'incluir_todos', 'label'=>'Incluir todos os tipos', 'valor'=>'Sim'];
 ?>
 <!DOCTYPE html>
 <html lang="pt">
@@ -233,7 +234,7 @@ if ($filtroBusca)    $filtrosAplicados[] = ['param'=>'busca',              'labe
     </style>
 </head>
 <body>
-<?php include APP_PATH . '/Views/header_atlas.php'; ?>
+<?php include APP_PATH . '/Views/header_atlas.php';?>
 
 <div class="container-fluid mt-4">
 
@@ -358,6 +359,18 @@ if ($filtroBusca)    $filtrosAplicados[] = ['param'=>'busca',              'labe
                 <label class="form-label" style="font-size:0.75rem;">Buscar</label>
                 <input type="text" name="busca" class="form-control" value="<?= htmlspecialchars($_GET['busca'] ?? '') ?>" placeholder="Contrato, nome usual, empresa...">
             </div>
+            <div class="col-lg-2 col-md-3 col-sm-6 col-12 filtro-col">
+                <label class="form-label" style="font-size:0.75rem;">Contratação</label>
+                <div class="form-check form-switch" style="padding-top: 8px;">
+                    <!-- hidden garante que o campo SEMPRE é enviado (com 0 se desmarcado) -->
+                    <input type="hidden" name="incluir_todos" value="0">
+                    <input class="form-check-input" type="checkbox" name="incluir_todos" value="1"
+                           id="incluir_todos" <?= !empty($filtroIncluirTodos) ? 'checked' : '' ?>>
+                    <label class="form-check-label" for="incluir_todos" style="font-size:0.85rem;">
+                        Incluir todos os tipos
+                    </label>
+                </div>
+            </div>
             <div class="col-12 d-none"><input type="submit" class="btn btn-primary"></div>
         </form>
 
@@ -385,9 +398,10 @@ if ($filtroBusca)    $filtrosAplicados[] = ['param'=>'busca',              'labe
             </div>
         </div>
         -->
+        <?php error_log('[VIEW] $total vale: ' . var_export($total ?? 'INDEFINIDO', true)); ?>
 
         <div class="info-count">
-            <i class="bi bi-list-ul"></i> <strong>Contratos:</strong> <?= (int)$total ?>
+            <i class="bi bi-list-ul"></i> <strong>Contratos:</strong> <?= (int)($totalContratos ?? $total ?? 0) ?>
             <span class="obs"><i class="bi bi-info-circle"></i> Todos os contratos são exibidos, inclusive concluídos.</span>
         </div>
 
@@ -555,6 +569,13 @@ $(document).ready(function() {
     /* FILTROS */
     $('.filtro-select2').select2({ placeholder:'Selecione...', allowClear:false, width:'100%' });
     $('.filtro-select2').on('change', function() { $(this).closest('form').submit(); });
+    $('#incluir_todos').on('change', function() {
+        // Reescreve a URL com incluir_todos preservando os outros filtros
+        var url = new URL(window.location.href);
+        if (this.checked) url.searchParams.set('incluir_todos', '1');
+        else              url.searchParams.delete('incluir_todos');
+        window.location.href = url.toString();
+    });
     $('.filtro-select2').on('select2:open', function() {
         setTimeout(function(){ var f = document.querySelector('.select2-search__field'); if (f) f.focus(); }, 100);
     });

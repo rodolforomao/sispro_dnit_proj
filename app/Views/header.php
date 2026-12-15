@@ -10,6 +10,18 @@ $setor_nome = $setor_slug === 'assessoria-projetos' ? 'Assessoria e Projetos' : 
 
 $isAdmin = in_array($usuario_nivel, ['desenvolvedor', 'admin']);
 
+// ═══════════════════════════════════════════════════════════════
+// TEMA DE NATAL — lê o estado do banco
+// ═══════════════════════════════════════════════════════════════
+$__temaNatal = false;
+try {
+    global $pdo;
+    if (isset($pdo)) {
+        $st = $pdo->query("SELECT valor FROM config_parametros WHERE chave = 'tema_natal' LIMIT 1");
+        $__temaNatal = ((string)$st->fetchColumn() === '1');
+    }
+} catch (Throwable $e) { $__temaNatal = false; }
+
 // Contar pendentes (para o badge)
 $pendentes = 0;
 if ($isAdmin) {
@@ -69,9 +81,14 @@ if (empty($setores_usuario)) {
      BARRA SUPERIOR FIXA (MESMA DA HOME)
      ============================================================ -->
 <header class="topbar">
+    <?php if ($__temaNatal): ?>
+        <div class="natal-garland" aria-hidden="true"></div>
+    <?php endif; ?>
     <div class="topbar-left">
-        <img src="https://www.gov.br/dnit/pt-br/central-de-conteudos/publicacoes/manual-de-gestao-da-marca/marcas-dnit/assinaturas-e-marcas/monocromatica-dnit-simples.png" alt="DNIT" class="logo-dnit">
-        <span class="sistema-titulo"><i class="bi bi-diagram-3"></i> SISPRO</span>
+        <span class="<?= $__temaNatal ? 'natal-hat-logo' : '' ?>">
+            <img src="https://www.gov.br/dnit/pt-br/central-de-conteudos/publicacoes/manual-de-gestao-da-marca/marcas-dnit/assinaturas-e-marcas/monocromatica-dnit-simples.png" alt="DNIT" class="logo-dnit">
+        </span>
+        <span class="sistema-titulo<?= $__temaNatal ? ' natal-tree-titulo' : '' ?>"><i class="bi bi-diagram-3"></i> SISPRO</span>
     </div>
     <div class="topbar-center">
         <span class="badge badge-setor"><i class="bi bi-map"></i> <?= htmlspecialchars($setor_nome) ?></span>
@@ -135,6 +152,9 @@ if (empty($setores_usuario)) {
                             echo mb_strtoupper($primeira . $ultima, 'UTF-8');
                         }
                     ?>
+                    <?php if ($__temaNatal): ?>
+                        <span class="natal-avatar-hat" aria-hidden="true">🎅</span>
+                    <?php endif; ?>
                 </span>
                 <?php if ($pendentes > 0): ?>
                     <span class="badge-notificacao"><?= $pendentes ?></span>
@@ -283,3 +303,125 @@ document.addEventListener('DOMContentLoaded', function() {
     setInterval(buscarClima, 600000);
 });
 </script>
+
+<?php if ($__temaNatal): ?>
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   TEMA DE NATAL — CSS
+   ═══════════════════════════════════════════════════════════════ */
+@keyframes natal-fall {
+    0%   { transform: translateY(-5vh) translateX(0) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { transform: translateY(105vh) translateX(60px) rotate(360deg); opacity: 0; }
+}
+.natal-snow-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1025; overflow: hidden;
+}
+.natal-flake {
+    position: absolute; top: -30px;
+    /* floco azul-gelo em vez de branco puro */
+    color: #8fb8de;
+    /* contorno escuro para aparecer em fundo claro E escuro */
+    text-shadow:
+        0 0 1px rgba(40, 80, 130, 0.55),
+        0 0 4px rgba(120, 170, 220, 0.75),
+        0 0 8px rgba(100, 150, 200, 0.45);
+    animation-name: natal-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    user-select: none; line-height: 1;
+    /* leve opacidade já controlada via JS; reforça contraste */
+    font-weight: 700;
+}
+.natal-hat-logo { position: relative; display: inline-block; }
+.natal-hat-logo::after {
+    content: '🎅';
+    position: absolute;
+    top: -18px; right: -14px;
+    font-size: 26px;
+    transform: rotate(18deg);
+    pointer-events: none;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+}
+.natal-tree-titulo::before { content: '🎄 '; }
+.natal-garland {
+    position: absolute;
+    left: 0; right: 0; bottom: -2px;
+    height: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        #c62828 0px, #c62828 12px,
+        #2e7d32 12px, #2e7d32 24px,
+        #fbc02d 24px, #fbc02d 36px,
+        #1565c0 36px, #1565c0 48px
+    );
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    border-radius: 4px;
+    pointer-events: none;
+}
+.natal-banner {
+    position: fixed;
+    bottom: 20px; right: 20px;
+    background: linear-gradient(135deg, #c62828 0%, #2e7d32 100%);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    z-index: 1026;
+    pointer-events: none;
+    letter-spacing: 0.5px;
+    animation: natal-banner-pulse 3s ease-in-out infinite;
+}
+@keyframes natal-banner-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+.topbar-right .btn-avatar .avatar-icon { position: relative; }
+.natal-avatar-hat {
+    position: absolute;
+    top: -8px; right: -4px;
+    font-size: 16px;
+    pointer-events: none;
+    filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+.card.natal-card {
+    border: 2px solid #c62828 !important;
+    box-shadow: 0 8px 30px rgba(198,40,40,0.15) !important;
+}
+</style>
+
+<!-- Banner flutuante -->
+<div class="natal-banner" aria-hidden="true">🎄 Feliz Natal! 🎅</div>
+
+<script>
+(function() {
+    if (document.getElementById('natal-snow')) return;
+    var container = document.createElement('div');
+    container.id = 'natal-snow';
+    container.className = 'natal-snow-container';
+    document.body.appendChild(container);
+
+    var chars = ['❄', '❅', '❆', '•', '·', '*'];
+    var count = 45;
+    for (var i = 0; i < count; i++) {
+        var f = document.createElement('div');
+        f.className = 'natal-flake';
+        f.textContent = chars[Math.floor(Math.random() * chars.length)];
+        var size = 8 + Math.random() * 16;
+        var dur  = 7 + Math.random() * 11;
+        var del  = Math.random() * 8;
+        var op   = 0.35 + Math.random() * 0.5;
+        f.style.fontSize         = size + 'px';
+        f.style.left             = (Math.random() * 100) + '%';
+        f.style.opacity          = op;
+        f.style.animationDuration = dur + 's';
+        f.style.animationDelay   = '-' + del + 's';
+        container.appendChild(f);
+    }
+})();
+</script>
+<?php endif; ?>

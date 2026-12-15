@@ -27,6 +27,34 @@ $setor_nome    = $setor_slug === 'assessoria-projetos' ? 'Assessoria e Projetos'
 $isAdmin = in_array($usuario_nivel, ['desenvolvedor', 'admin']);
 $isDev   = ($usuario_nivel === 'desenvolvedor' || !empty($_SESSION['is_desenvolvedor']));
 
+// ═══════════════════════════════════════════════════════════════
+// TEMA DE NATAL — toggle (GET para escapar do processador POST do controller)
+// ═══════════════════════════════════════════════════════════════
+if ($isDev && isset($_GET['toggle_natal'])) {
+    try {
+        global $pdo;
+        if (isset($pdo)) {
+            $st = $pdo->prepare("SELECT COUNT(*) FROM config_parametros WHERE chave = 'tema_natal'");
+            $st->execute();
+            $existe = ((int)$st->fetchColumn()) > 0;
+
+            if ($existe) {
+                $st = $pdo->prepare("SELECT valor FROM config_parametros WHERE chave = 'tema_natal' LIMIT 1");
+                $st->execute();
+                $atual = (string)$st->fetchColumn();
+                $novo  = ($atual === '1') ? '0' : '1';
+                $pdo->prepare("UPDATE config_parametros SET valor = ? WHERE chave = 'tema_natal'")
+                    ->execute([$novo]);
+            } else {
+                $pdo->prepare("INSERT INTO config_parametros (chave, valor) VALUES ('tema_natal', '1')")
+                    ->execute();
+            }
+        }
+    } catch (Throwable $e) { /* silencioso */ }
+    header('Location: admin?sucesso=1');
+    exit;
+}
+
 // Contar pendentes (para o badge)
 $total_pendentes = 0;
 if ($isAdmin) {
@@ -155,6 +183,24 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
             <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalCriar">
                 <i class="bi bi-plus-circle"></i> Novo Usuário
             </button>
+
+            <?php if ($isDev):
+                $__nat = false;
+                try {
+                    global $pdo;
+                    if (isset($pdo)) {
+                        $st = $pdo->query("SELECT valor FROM config_parametros WHERE chave = 'tema_natal' LIMIT 1");
+                        $__nat = ((string)$st->fetchColumn() === '1');
+                    }
+                } catch (Throwable $e) { $__nat = false; }
+            ?>
+                <a href="admin?toggle_natal=1"
+                   class="btn btn-<?= $__nat ? 'danger' : 'success' ?>"
+                   title="<?= $__nat ? 'Desativar tema de Natal' : 'Ativar tema de Natal' ?>">
+                    <i class="bi bi-snow2"></i>
+                    <?= $__nat ? '🎅 Desativar Natal' : '🎄 Ativar Natal' ?>
+                </a>
+            <?php endif; ?>
 
             <!-- ⬇️ NOVO BOTÃO: Apenas para Desenvolvedor ⬇️ -->
             <?php if ($isDev): ?>
