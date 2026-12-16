@@ -186,6 +186,14 @@ if (empty($setores_usuario)) {
                 <?php if ($total_setores > 1): ?>
                     <li><a class="dropdown-item" href="trocar_setor"><i class="bi bi-arrow-left-right"></i> Trocar Setor</a></li>
                 <?php endif; ?>
+                <?php if ($__temaNatal): ?>
+                    <li>
+                        <a class="dropdown-item" href="#" id="toggleNatalEfeitos">
+                            <i class="bi bi-snow2"></i>
+                            <span id="natalToggleText">Pausar neve</span>
+                        </a>
+                    </li>
+                <?php endif; ?>
                 <li><a class="dropdown-item" href="alterar_senha"><i class="bi bi-key"></i> Alterar Senha</a></li>
                 <li><a class="dropdown-item text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Sair</a></li>
             </ul>
@@ -319,11 +327,11 @@ document.addEventListener('DOMContentLoaded', function() {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     pointer-events: none; z-index: 1025; overflow: hidden;
 }
+/* Floco suavizado: azul-gelo com contorno escuro (visível em fundo claro)
+   e discreto para não competir com a tabela */
 .natal-flake {
     position: absolute; top: -30px;
-    /* floco azul-gelo em vez de branco puro */
     color: #8fb8de;
-    /* contorno escuro para aparecer em fundo claro E escuro */
     text-shadow:
         0 0 1px rgba(40, 80, 130, 0.55),
         0 0 4px rgba(120, 170, 220, 0.75),
@@ -332,7 +340,6 @@ document.addEventListener('DOMContentLoaded', function() {
     animation-timing-function: linear;
     animation-iteration-count: infinite;
     user-select: none; line-height: 1;
-    /* leve opacidade já controlada via JS; reforça contraste */
     font-weight: 700;
 }
 .natal-hat-logo { position: relative; display: inline-block; }
@@ -399,28 +406,88 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <script>
 (function() {
-    if (document.getElementById('natal-snow')) return;
-    var container = document.createElement('div');
-    container.id = 'natal-snow';
-    container.className = 'natal-snow-container';
-    document.body.appendChild(container);
+    // ============================================================
+    // PREFERÊNCIA DO USUÁRIO (localStorage, por navegador)
+    // ============================================================
+    var STORAGE_KEY = 'sispro_natal_off';
 
-    var chars = ['❄', '❅', '❆', '•', '·', '*'];
-    var count = 45;
-    for (var i = 0; i < count; i++) {
-        var f = document.createElement('div');
-        f.className = 'natal-flake';
-        f.textContent = chars[Math.floor(Math.random() * chars.length)];
-        var size = 8 + Math.random() * 16;
-        var dur  = 7 + Math.random() * 11;
-        var del  = Math.random() * 8;
-        var op   = 0.35 + Math.random() * 0.5;
-        f.style.fontSize         = size + 'px';
-        f.style.left             = (Math.random() * 100) + '%';
-        f.style.opacity          = op;
-        f.style.animationDuration = dur + 's';
-        f.style.animationDelay   = '-' + del + 's';
-        container.appendChild(f);
+    function isSnowOff() {
+        try { return localStorage.getItem(STORAGE_KEY) === '1'; }
+        catch (e) { return false; }
+    }
+    function setSnowOff(off) {
+        try {
+            if (off) localStorage.setItem(STORAGE_KEY, '1');
+            else localStorage.removeItem(STORAGE_KEY);
+        } catch (e) {}
+    }
+
+    // ============================================================
+    // CRIAÇÃO DA NEVE (suavizada: 12 flocos, lentos, discretos)
+    // ============================================================
+    function criarNeve() {
+        if (document.getElementById('natal-snow')) return; // idempotente
+        var container = document.createElement('div');
+        container.id = 'natal-snow';
+        container.className = 'natal-snow-container';
+        document.body.appendChild(container);
+
+        var chars = ['❄', '❅', '❆'];   // removeu '•', '·', '*' (minúsculos)
+        var count = 12;                  // era 45
+        for (var i = 0; i < count; i++) {
+            var f = document.createElement('div');
+            f.className = 'natal-flake';
+            f.textContent = chars[Math.floor(Math.random() * chars.length)];
+
+            var size = 6  + Math.random() * 6;    // 6–12px  (era 8–24)
+            var dur  = 18 + Math.random() * 14;   // 18–32s  (era 7–18)
+            var del  = Math.random() * 10;
+            var op   = 0.18 + Math.random() * 0.22; // 0.18–0.40 (era 0.35–0.85)
+
+            f.style.fontSize         = size + 'px';
+            f.style.left             = (Math.random() * 100) + '%';
+            f.style.opacity          = op;
+            f.style.animationDuration = dur + 's';
+            f.style.animationDelay   = '-' + del + 's';
+            container.appendChild(f);
+        }
+    }
+
+    function removerNeve() {
+        var c = document.getElementById('natal-snow');
+        if (c && c.parentNode) c.parentNode.removeChild(c);
+    }
+
+    function atualizarBotao() {
+        var txt = document.getElementById('natalToggleText');
+        if (txt) txt.textContent = isSnowOff() ? 'Ligar neve' : 'Pausar neve';
+    }
+
+    // ============================================================
+    // APLICA ESTADO INICIAL
+    // ============================================================
+    if (isSnowOff()) {
+        removerNeve();
+    } else {
+        criarNeve();
+    }
+    atualizarBotao();
+
+    // ============================================================
+    // HANDLER DO TOGGLE (dropdown "Minha Conta")
+    // ============================================================
+    var btn = document.getElementById('toggleNatalEfeitos');
+    if (btn) {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            setSnowOff(!isSnowOff());
+            if (isSnowOff()) {
+                removerNeve();
+            } else {
+                criarNeve();
+            }
+            atualizarBotao();
+        });
     }
 })();
 </script>

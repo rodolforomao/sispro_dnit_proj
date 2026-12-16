@@ -86,7 +86,7 @@ $ultimaAtualizacao = obterUltimaSincronizacao();
         .select2-container { width: 100% !important; }
     </style>
 </head>
-<?php include APP_PATH . '/public/chat_widget.php'; ?>
+<?//php include APP_PATH . '/public/chat_widget.php'; ?>
 <body>
 <?php include APP_PATH . '/Views/header.php'; ?>
 

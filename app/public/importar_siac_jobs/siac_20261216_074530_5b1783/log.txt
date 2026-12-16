@@ -1,0 +1,20 @@
+[2026-12-16 07:45:30] INICIANDO JOB siac_20261216_074530_5b1783
+[modo] COMPLETO (329 contratos)
+[filtro] tipos=direta (incluir_delegadas=NAO)
+[cmd] "C:\xampp\php\php.exe" "C:\xampp\htdocs\sispro\app\public/script_siac_isabella.php" --contratos="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261216_074530_5b1783/contratos.json" --output-dir="C:\xampp\htdocs\sispro\app\public/importar_siac_jobs/siac_20261216_074530_5b1783/saida" --job="siac_20261216_074530_5b1783" --config="C:\xampp\htdocs\sispro\app\public/config.php"
+[2026-12-16 07:45:30] ----------------------------------------
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+
+Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
+
+Warning: Module "mysqli" is already loaded in Unknown on line 0
+[07:45:31] [spawn] job siac_20261216_074530_5b1783, 329 contratos (headless=NAO)
+[07:45:31] [driver] iniciando porta 4850
+[07:45:31] [driver] pronto
+[07:45:33] [sess] criada, headless=NAO
+[07:45:33] ══════════════════════════════════════
+[07:45:33] [login] iniciando (3 tentativas se necessario)
+[07:45:33] [login] --- tentativa 1/3 ---
+[07:45:35] [login]   JS pronto=SIM {"ready":true,"form":true,"encriptar":true}
+[07:45:37] [login]   encriptarEnviar: OK

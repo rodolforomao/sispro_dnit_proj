@@ -310,7 +310,7 @@ if (!empty($filtroAcao))         $filtrosAplicados[] = ['param' => 'acao', 'labe
         .btn-notificacao-dropdown .dropdown-item i { margin-right: 6px; }
     </style>
 </head>
-<?php include APP_PATH . '/public/chat_widget.php'; ?>
+<?//php include APP_PATH . '/public/chat_widget.php'; ?>
 <body>
 <?php include APP_PATH . '/Views/header.php'; ?>
 
