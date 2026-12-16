@@ -74,7 +74,7 @@ $h = function($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
 
         <div class="row justify-content-center g-4 mt-2">
 
-            <!-- FERRAMENTA 1: Notificações Obras -->
+            <!-- FERRAMENTA 1: Notificações Obras
             <div class="col-12 col-md-6 col-lg-4 d-flex">
                 <a href="notificacoes_obras" class="text-decoration-none w-100">
                     <div class="card card-ferramentas border-0 shadow-sm w-100">
@@ -87,7 +87,7 @@ $h = function($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); };
                         </div>
                     </div>
                 </a>
-            </div>
+            </div>-->
 
             <!-- FERRAMENTA 2: Comparativo Bancos 1x36x38 -->
             <div class="col-12 col-md-6 col-lg-4 d-flex">

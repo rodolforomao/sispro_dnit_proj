@@ -130,7 +130,7 @@ if ($usuario_id) {
         .dropdown-menu-avatar .dropdown-header small { display: block; font-weight: 400; font-size: 0.85rem; color: #6c757d; margin-top: 2px; }
     </style>
 </head>
-<?php include APP_PATH . '/public/chat_widget.php'; ?>
+<?//php include APP_PATH . '/public/chat_widget.php'; ?>
 <body>
 
 <?php include APP_PATH . '/Views/header.php'; ?>

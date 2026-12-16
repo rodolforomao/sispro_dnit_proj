@@ -134,8 +134,6 @@ if (empty($setores_usuario)) {
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="links"><i class="bi bi-link-45deg"></i> Links</a></li>
                 <li><a class="dropdown-item" href="modelos"><i class="bi bi-files"></i> Modelos</a></li>
-                <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item" href="#" id="btnExportarCSV"><i class="bi bi-download"></i> Exportar CSV</a></li>
             </ul>
         </div>
 

@@ -86,7 +86,7 @@ if (empty($setores_usuario)) {
                 <i class="bi bi-grid-3x3-gap-fill"></i>
             </button>
             <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownApps" style="min-width: 290px;">
-                <li><a class="dropdown-item" href="notificacoes_obras"><i class="bi bi-clipboard-check"></i> Notificações Obras</a></li>
+                <!--<li><a class="dropdown-item" href="notificacoes_obras"><i class="bi bi-clipboard-check"></i> Notificações Obras</a></li>-->
                 <li><a class="dropdown-item" href="comparativo_bancos_1x36x38"><i class="bi bi-columns-gap"></i> Comparativo entre Bancos 1x36x38</a></li>
                 <li>
                     <a class="dropdown-item" href="comparativo_bancos_16x40">
