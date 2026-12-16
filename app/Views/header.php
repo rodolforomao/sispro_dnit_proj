@@ -93,10 +93,21 @@ if (empty($setores_usuario)) {
     <div class="topbar-center">
         <span class="badge badge-setor"><i class="bi bi-map"></i> <?= htmlspecialchars($setor_nome) ?></span>
     </div>
-    <div class="topbar-right">
+  <div class="topbar-right">
+        <?php if ($__temaNatal): ?>
+        <!-- Toggle de neve: liga/desliga os flocos ao lado do relógio -->
+        <button class="btn-icon btn-natal-toggle"
+                id="toggleNatalEfeitos"
+                type="button"
+                title="Pausar neve"
+                aria-label="Pausar efeito de neve"
+                aria-pressed="true">
+            <i class="bi bi-snow"></i>
+        </button>
+        <?php endif; ?>
+
         <!-- Relógio, Data, Temperatura e Umidade (Brasília) -->
-        <div class="info-clima">
-            <span id="dataHora" class="d-none d-md-inline me-2" style="font-size:0.9rem; color:#6c757d;">
+        <div class="info-clima">            <span id="dataHora" class="d-none d-md-inline me-2" style="font-size:0.9rem; color:#6c757d;">
                 <i class="bi bi-calendar3 ms-2"></i> <span id="dataDisplay">--/--/----</span>
                 <i class="bi bi-clock ms-2"></i> <span id="clockDisplay">00:00</span>
             </span>
@@ -186,14 +197,6 @@ if (empty($setores_usuario)) {
                 <?php if ($total_setores > 1): ?>
                     <li><a class="dropdown-item" href="trocar_setor"><i class="bi bi-arrow-left-right"></i> Trocar Setor</a></li>
                 <?php endif; ?>
-                <?php if ($__temaNatal): ?>
-                    <li>
-                        <a class="dropdown-item" href="#" id="toggleNatalEfeitos">
-                            <i class="bi bi-snow2"></i>
-                            <span id="natalToggleText">Pausar neve</span>
-                        </a>
-                    </li>
-                <?php endif; ?>
                 <li><a class="dropdown-item" href="alterar_senha"><i class="bi bi-key"></i> Alterar Senha</a></li>
                 <li><a class="dropdown-item text-danger" href="logout"><i class="bi bi-box-arrow-right"></i> Sair</a></li>
             </ul>
@@ -239,9 +242,26 @@ if (empty($setores_usuario)) {
 .dropdown-menu-avatar .dropdown-header { padding: 10px 20px; font-weight: 600; color: #2c3e50; border-bottom: 1px solid #dce1e8; margin-bottom: 4px; }
 .dropdown-menu-avatar .dropdown-header small { display: block; font-weight: 400; font-size: 0.85rem; color: #6c757d; margin-top: 2px; }
 
+/* Toggle de neve: azul = ativo, cinza/apagado = pausado */
+.topbar-right .btn-natal-toggle {
+    color: #0d6efd;
+    transition: color 0.2s, opacity 0.2s;
+}
+.topbar-right .btn-natal-toggle:hover {
+    color: #0a58ca;
+}
+.topbar-right .btn-natal-toggle.is-paused {
+    color: #6c757d;
+    opacity: 0.45;
+}
+.topbar-right .btn-natal-toggle.is-paused:hover {
+    color: #004a8f;
+    opacity: 0.75;
+}
+
 body { padding-top: 70px; }
 
-/* Para telas menores, esconde o widget de clima */
+/* Para telas menores, esconde o widget de clima (o botão de neve continua visível) */
 @media (max-width: 768px) {
     .info-clima { display: none !important; }
 }
@@ -459,8 +479,19 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     function atualizarBotao() {
-        var txt = document.getElementById('natalToggleText');
-        if (txt) txt.textContent = isSnowOff() ? 'Ligar neve' : 'Pausar neve';
+        var btn = document.getElementById('toggleNatalEfeitos');
+        if (!btn) return;
+        if (isSnowOff()) {
+            btn.classList.add('is-paused');
+            btn.setAttribute('aria-pressed', 'false');
+            btn.title = 'Ligar neve';
+            btn.setAttribute('aria-label', 'Ligar efeito de neve');
+        } else {
+            btn.classList.remove('is-paused');
+            btn.setAttribute('aria-pressed', 'true');
+            btn.title = 'Pausar neve';
+            btn.setAttribute('aria-label', 'Pausar efeito de neve');
+        }
     }
 
     // ============================================================
@@ -474,7 +505,7 @@ document.addEventListener('DOMContentLoaded', function() {
     atualizarBotao();
 
     // ============================================================
-    // HANDLER DO TOGGLE (dropdown "Minha Conta")
+    // HANDLER DO TOGGLE (botão ❄️ ao lado do relógio)
     // ============================================================
     var btn = document.getElementById('toggleNatalEfeitos');
     if (btn) {
