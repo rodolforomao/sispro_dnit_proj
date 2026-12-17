@@ -11,7 +11,7 @@ if (!function_exists('registrarUltimoAcesso')) {
      * @param PDO $pdo
      * @param int $janelaSegundos  Mínimo entre updates da mesma sessão (padrão 60s)
      */
-    function registrarUltimoAcesso(PDO $pdo, int $janelaSegundos = 60): void
+    function registrarUltimoAcesso(PDO $pdo, int $janelaSegundos = 60)
     {
         if (empty($_SESSION['usuario_id'])) return;
 

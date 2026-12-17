@@ -82,15 +82,20 @@ if [[ "$VERSION" == "0.00.001" ]]; then
   fail "SISPRO_VERSION=0.00.001 é a publicação anterior. A vigente é a tag nova (0.00.002 ou superior)."
 fi
 
+# Ignora linhas que só comentam a proibição (ex.: "// sem fn()", "// str_contains() → strpos").
+filter_code_hits() {
+  sed -E '/^[^:]+:[0-9]+:[[:space:]]*(\/\/|\*|\/\*)/d'
+}
+
 PHP8_HITS="$(grep -R -n -E 'str_contains\(|[^[:alnum:]_]fn[[:space:]]*\(|foreach[[:space:]]*\([^)]*as[[:space:]]*\[' \
-  --include='*.php' "$ROOT/app" "$ROOT/index.php" "$ROOT/api_exportar_processos.php" 2>/dev/null || true)"
+  --include='*.php' "$ROOT/app" "$ROOT/index.php" "$ROOT/api_exportar_processos.php" 2>/dev/null | filter_code_hits || true)"
 if [[ -n "$PHP8_HITS" ]]; then
   echo "$PHP8_HITS" >&2
   fail "Sintaxe incompatível com PHP 7.0 (str_contains, fn() ou list no foreach). Produção é PHP 7.0.32."
 fi
 
 WIN_HITS="$(grep -R -n -E 'ROW_NUMBER[[:space:]]*\(|[[:space:]]OVER[[:space:]]*\(' \
-  --include='*.php' "$ROOT/app" "$ROOT/index.php" "$ROOT/api_exportar_processos.php" 2>/dev/null || true)"
+  --include='*.php' "$ROOT/app" "$ROOT/index.php" "$ROOT/api_exportar_processos.php" 2>/dev/null | filter_code_hits || true)"
 if [[ -n "$WIN_HITS" ]]; then
   echo "$WIN_HITS" >&2
   fail "Consulta com ROW_NUMBER/OVER. O MySQL 5.5.49 de produção não executa função de janela."

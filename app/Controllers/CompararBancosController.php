@@ -439,7 +439,7 @@ class CompararBancosController
             if (isset($vistos[$k])) { $devDup++; continue; }
             $vistos[$k] = true;
 
-            $rotulo = implode(' | ', array_map(fn($c) => (string)($r[$c] ?? ''), $chave));
+            $rotulo = implode(' | ', array_map(function ($c) use ($r) { return (string)($r[$c] ?? ''); }, $chave));
 
             if (!isset($prodIdx[$k])) {
                 $novos[] = ['rotulo' => $rotulo, 'row' => $r];
@@ -513,13 +513,13 @@ class CompararBancosController
                     $i = (int)substr($marc, 5);
                     if (isset($r['novos'][$i]['row'])) {
                         $row = $r['novos'][$i]['row'];
-                        $linhas[] = array_map(fn($c) => $row[$c] ?? null, $cols);
+                        $linhas[] = array_map(function ($c) use ($row) { return $row[$c] ?? null; }, $cols);
                     }
                 } elseif (strpos($marc, 'dif:') === 0) {
                     $i = (int)substr($marc, 4);
                     if (isset($r['diferentes'][$i]['dev'])) {
                         $row = $r['diferentes'][$i]['dev'];
-                        $linhas[] = array_map(fn($c) => $row[$c] ?? null, $cols);
+                        $linhas[] = array_map(function ($c) use ($row) { return $row[$c] ?? null; }, $cols);
                     }
                 }
             }
@@ -609,7 +609,7 @@ class CompararBancosController
     private function chavePk($t)
     {
         $rows = $this->pdo->query("SHOW KEYS FROM `$t` WHERE Key_name = 'PRIMARY'")->fetchAll(PDO::FETCH_ASSOC);
-        usort($rows, fn($a, $b) => (int)$a['Seq_in_index'] - (int)$b['Seq_in_index']);
+        usort($rows, function ($a, $b) { return (int)$a['Seq_in_index'] - (int)$b['Seq_in_index']; });
         return array_column($rows, 'Column_name');
     }
 

@@ -29,7 +29,14 @@ $port   = 3306;
 // ─────────────────────────────────────────────────────────────
 $configLocal = __DIR__ . '/config.local.php';
 if (is_file($configLocal)) {
-    require_once $configLocal;
+    $cfg = require $configLocal;
+    if (is_array($cfg)) {
+        if (isset($cfg['host'])   && $cfg['host']   !== '') $host   = $cfg['host'];
+        if (isset($cfg['dbname']) && $cfg['dbname'] !== '') $dbname = $cfg['dbname'];
+        if (isset($cfg['user'])   && $cfg['user']   !== '') $user   = $cfg['user'];
+        if (array_key_exists('pass', $cfg))                 $pass   = $cfg['pass'];
+        if (isset($cfg['port'])   && $cfg['port']   !== '') $port   = (int)$cfg['port'];
+    }
 }
 
 // ─────────────────────────────────────────────────────────────
