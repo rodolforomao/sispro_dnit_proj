@@ -385,8 +385,8 @@ $podeScraper = (bool)($podeScraper ?? false);
                 <?php endif; ?>
 
                 <button type="button" id="btn-atualizar-dataset47" class="btn btn-outline-primary btn-sm"
-                        title="Sincronizar os Datasets 47 (Financeiro) e 48 (LOA Atualizada)">
-                    <i class="bi bi-arrow-repeat"></i> Atualizar Datasets 47 e 48
+                        title="Sincronizar os Datasets 38 (Contratos), 47 (Financeiro) e 48 (LOA Atualizada)">
+                    <i class="bi bi-arrow-repeat"></i> Atualizar Datasets 38, 47 e 48
                 </button>
 
                 <a href="analise_orc_ranking" class="btn btn-warning btn-sm fw-bold" title="Ranking de contratos">
@@ -1595,43 +1595,87 @@ function atualizarBadges() {
 // ATUALIZAR DATASETS 47 + 48
 // ============================================================
 $el('#btn-atualizar-dataset47').addEventListener('click', async () => {
-    if (!confirm('Sincronizar os Datasets 47 (Financeiro) e 48 (LOA Atualizada) agora?\nAs bases atuais serão substituídas.')) return;
+    if (!confirm('Sincronizar os Datasets 38 (Contratos), 47 (Financeiro) e 48 (LOA Atualizada) agora?\nAs bases atuais serão substituídas.')) return;
     const btn = $el('#btn-atualizar-dataset47');
     const original = btn.innerHTML;
     btn.disabled = true;
 
-    let ok47 = false, ok48 = false, msg47 = '', msg48 = '';
+    let ok38 = false, ok47 = false, ok48 = false;
+    let msg38 = '', msg47 = '', msg48 = '';
 
+    // ── Dataset 38 (contratos) — via importar_siac_isabella ─────────
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sincronizando 38...';
+    try {
+        const resp = await fetchAuth(
+            'importar_siac_isabella.php?acao=atualizar_ds38&forcar=1',
+            { headers: { 'X-Requested-With': 'XMLHttpRequest' }, redirect: 'manual' }
+        );
+        if (resp.type === 'opaqueredirect' || resp.status === 0 || resp.redirected) {
+            throw new Error('Servidor redirecionou a requisição.');
+        }
+        const ct = resp.headers.get('Content-Type') || '';
+        if (!ct.includes('application/json')) {
+            throw new Error(`Resposta inválida (HTTP ${resp.status})`);
+        }
+        const r = await resp.json();
+        if (!r.ok) throw new Error(r.erro || r.mensagem || 'Erro desconhecido');
+        ok38 = true;
+        msg38 = r.mensagem || 'Atualizado';
+    } catch (e) { msg38 = 'ERRO: ' + e.message; }
+
+    // ── Dataset 47 (financeiro) ─────────────────────────────────────
     btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sincronizando 47...';
     try {
-        const resp = await fetchAuth('importar_supra_dataset_47_financeiro_orcamentario_atlas.php?ajax=1',
-            { headers: { 'X-Requested-With': 'XMLHttpRequest' }, redirect: 'manual' });
-        if (resp.type === 'opaqueredirect' || resp.status === 0 || resp.redirected) throw new Error('Servidor redirecionou a requisição.');
+        const resp = await fetchAuth(
+            'importar_supra_dataset_47_financeiro_orcamentario_atlas.php?ajax=1',
+            { headers: { 'X-Requested-With': 'XMLHttpRequest' }, redirect: 'manual' }
+        );
+        if (resp.type === 'opaqueredirect' || resp.status === 0 || resp.redirected) {
+            throw new Error('Servidor redirecionou a requisição.');
+        }
         const ct = resp.headers.get('Content-Type') || '';
-        if (!ct.includes('application/json')) throw new Error(`Resposta inválida (HTTP ${resp.status})`);
+        if (!ct.includes('application/json')) {
+            throw new Error(`Resposta inválida (HTTP ${resp.status})`);
+        }
         const r = await resp.json();
         if (!r.success && !r.ok) throw new Error(r.error || r.erro || 'Erro desconhecido');
-        ok47 = true; msg47 = `${r.inseridos ?? '?'} registro(s)`;
+        ok47 = true;
+        msg47 = `${r.inseridos ?? '?'} registro(s)`;
     } catch (e) { msg47 = 'ERRO: ' + e.message; }
 
+    // ── Dataset 48 (LOA) ────────────────────────────────────────────
     btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span> Sincronizando 48...';
     try {
-        const resp = await fetchAuth('importar_supra_dataset_48_loa_janelas.php?ajax=1',
-            { headers: { 'X-Requested-With': 'XMLHttpRequest' }, redirect: 'manual' });
-        if (resp.type === 'opaqueredirect' || resp.status === 0 || resp.redirected) throw new Error('Servidor redirecionou a requisição.');
+        const resp = await fetchAuth(
+            'importar_supra_dataset_48_loa_janelas.php?ajax=1',
+            { headers: { 'X-Requested-With': 'XMLHttpRequest' }, redirect: 'manual' }
+        );
+        if (resp.type === 'opaqueredirect' || resp.status === 0 || resp.redirected) {
+            throw new Error('Servidor redirecionou a requisição.');
+        }
         const ct = resp.headers.get('Content-Type') || '';
-        if (!ct.includes('application/json')) throw new Error(`Resposta inválida (HTTP ${resp.status})`);
+        if (!ct.includes('application/json')) {
+            throw new Error(`Resposta inválida (HTTP ${resp.status})`);
+        }
         const r = await resp.json();
         if (!r.success && !r.ok) throw new Error(r.error || r.erro || 'Erro desconhecido');
-        ok48 = true; msg48 = `${r.inseridos ?? '?'} registro(s)`;
+        ok48 = true;
+        msg48 = `${r.inseridos ?? '?'} registro(s)`;
     } catch (e) { msg48 = 'ERRO: ' + e.message; }
 
     btn.disabled = false;
     btn.innerHTML = original;
 
-    if (ok47 && ok48)            toast(`Datasets 47 e 48 atualizados! 47: ${msg47} · 48: ${msg48}`, 'success');
-    else if (ok47 || ok48)       mostrarToast(`Parcial — 47: ${msg47} · 48: ${msg48}`, 'warning');
-    else                         alert(`Falha nos dois:\n47: ${msg47}\n48: ${msg48}`);
+    const tudo  = ok38 && ok47 && ok48;
+    const algum = ok38 || ok47 || ok48;
+
+    if (tudo) {
+        toast(`Datasets 38, 47 e 48 atualizados! · 38: ${msg38} · 47: ${msg47} · 48: ${msg48}`, 'success');
+    } else if (algum) {
+        mostrarToast(`Parcial — 38: ${msg38} · 47: ${msg47} · 48: ${msg48}`, 'warning');
+    } else {
+        alert(`Falha nos três:\n38: ${msg38}\n47: ${msg47}\n48: ${msg48}`);
+    }
 
     cacheStatus = 'idle'; contratosCache = []; cacheLoadingPromise = null;
     await carregarBaseEAtualizar();

@@ -887,6 +887,20 @@ $(document).ready(function() {
         });
     });
 
+        // ============================================================
+        // AUTO-DISMISS DO FLASH APÓS 5 SEGUNDOS
+        // Bootstrap 5 não faz isso sozinho — precisa chamar Alert.close()
+        // ============================================================
+        setTimeout(function() {
+            var alerts = document.querySelectorAll('.alert-dismissible');
+            for (var i = 0; i < alerts.length; i++) {
+                var el = alerts[i];
+                if (typeof bootstrap !== 'undefined' && bootstrap.Alert) {
+                    bootstrap.Alert.getOrCreateInstance(el).close();
+                }
+            }
+        }, 5000);
+
     function escaparHtml(texto) { return $('<div>').text(texto).html(); }
 });
 </script>

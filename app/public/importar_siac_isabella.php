@@ -2,11 +2,14 @@
 // app/public/importar_siac_isabella.php
 //
 // Alterações desta versão:
-//  - Ao acessar (acao=ambiente_check), atualiza antes o Dataset 38 (com TTL para não repetir a cada abertura).
+//  - JOBS_DIR resolvido em runtime com fallback (env → app/public → /tmp)
+//  - PHP bin resolvido via PHP_BINARY (validado por basename conter 'php')
+//    → Linux paths → Windows paths → 'php' (PATH)
+//  - exec() usa escapeshellarg() em ambos os paths (mais seguro no Windows)
+//  - Log de debug (PHP_BINARY, phpBin escolhido, exit code) em ds38_ultimo_log.txt
+//  - Ao acessar (acao=ambiente_check), atualiza antes o Dataset 38 (TTL).
 //  - Nova ação atualizar_ds38 (manual / forçada).
-//  - Parâmetro incluir_delegadas (checkbox "Incluir Delegadas", padrão DESMARCADO):
-//      desmarcado -> somente tipo_contratacao = Direta
-//      marcado    -> Direta + Delegada
+//  - incluir_delegadas (checkbox, padrão DESMARCADO).
 
 require_once __DIR__ . '/config.php';
 
@@ -18,21 +21,70 @@ const SCRIPT_SIAC = __DIR__ . '/script_siac_isabella.php';
 const T_JOBS      = 'siac_import_jobs';
 const T_MED       = 'siac_medicoes';
 const T_DS38      = 'supra_dataset_38_todos';
-const JOBS_DIR    = __DIR__ . '/importar_siac_jobs';
 const EDGEDRIVER  = __DIR__ . '/msedgedriver.exe';
 
-// >>> AJUSTAR: nome do arquivo do importador do Dataset 38 (o script que você colou) <<<
+// >>> AJUSTAR: nome do arquivo do importador do Dataset 38 <<<
 const SCRIPT_DS38 = __DIR__ . '/importar_supra_dataset_38.php';
-// Não reatualiza o DS38 se a última atualização foi há menos de N segundos
 const DS38_TTL    = 600;
 
-if (!is_dir(JOBS_DIR)) {
-    if (!@mkdir(JOBS_DIR, 0775, true) && !is_dir(JOBS_DIR)) {
-        http_response_code(500);
-        echo json_encode(['erro' => 'Não foi possível criar ' . JOBS_DIR]);
-        exit;
+// =============================================================
+// HELPERS DE AMBIENTE
+// =============================================================
+
+function sispro_resolveJobsDir() {
+    $cands = array();
+    $env = getenv('SISPRO_JOBS_DIR');
+    if ($env !== false && $env !== '') {
+        $cands[] = rtrim($env, '/\\');
     }
+    $cands[] = __DIR__ . '/importar_siac_jobs';
+    $cands[] = rtrim(sys_get_temp_dir(), '/\\') . '/sispro_siac_jobs';
+    foreach ($cands as $d) {
+        if ($d === '') continue;
+        if (!is_dir($d)) { @mkdir($d, 0775, true); }
+        if (is_dir($d) && is_writable($d)) { return $d; }
+    }
+    return null;
 }
+
+/**
+ * Resolve o binário PHP.
+ *
+ * IMPORTANTE: sob Apache mod_php no Windows, PHP_BINARY aponta para httpd.exe
+ * (não php.exe). Por isso só aceitamos PHP_BINARY se o basename contém 'php'.
+ */
+function sispro_resolvePhpBin() {
+    if (defined('PHP_BINARY') && PHP_BINARY && is_file(PHP_BINARY)) {
+        $bn = strtolower(basename(PHP_BINARY));
+        if (strpos($bn, 'php') !== false) {
+            return PHP_BINARY;
+        }
+    }
+    foreach (array(
+        '/usr/bin/php7.0', '/usr/bin/php',
+        '/usr/local/bin/php', '/usr/local/bin/php7.0',
+        'C:\\xampp\\php\\php.exe', 'C:\\php\\php.exe'
+    ) as $p) {
+        if (is_file($p)) return $p;
+    }
+    return 'php';
+}
+
+$__jobsDir = sispro_resolveJobsDir();
+if ($__jobsDir === null) {
+    http_response_code(500);
+    echo json_encode(array(
+        'ok' => false,
+        'erro' => 'Nenhum diretório gravável para jobs. Defina SISPRO_JOBS_DIR ou crie '
+                . '/var/www/sispro/app/public/importar_siac_jobs com chown www-data.'
+    ), JSON_UNESCAPED_UNICODE);
+    exit;
+}
+define('JOBS_DIR', $__jobsDir);
+
+// =============================================================
+// ROTEAMENTO
+// =============================================================
 
 $acao = $_REQUEST['acao'] ?? '';
 try {
@@ -59,7 +111,7 @@ function falha(int $code, string $msg)
 }
 
 // =============================================================
-// FILTRO DE TIPO DE CONTRATAÇÃO (checkbox "Incluir Delegadas")
+// FILTRO DE TIPO DE CONTRATAÇÃO
 // =============================================================
 function incluirDelegadas(): bool
 {
@@ -104,10 +156,7 @@ function garantirDs38(bool $forcar = false): array
                 'mensagem' => 'Importador do Dataset 38 não encontrado em ' . SCRIPT_DS38];
     }
 
-    $phpBin = 'php';
-    foreach (['C:\\xampp\\php\\php.exe', 'C:\\php\\php.exe'] as $c) {
-        if (is_file($c)) { $phpBin = $c; break; }
-    }
+    $phpBin = sispro_resolvePhpBin();
 
     @set_time_limit(0);
     // O script do DS38 faz require_once 'config.php' (caminho relativo): roda a partir da pasta dele
@@ -115,19 +164,31 @@ function garantirDs38(bool $forcar = false): array
     @chdir(dirname(SCRIPT_DS38));
 
     $out = []; $exit = -1;
-    @exec('"' . $phpBin . '" "' . SCRIPT_DS38 . '" 2>&1', $out, $exit);
+    // escapeshellarg em ambos: sempre quotes (safer no Windows que escapeshellcmd,
+    // que só quota quando detecta chars especiais)
+    exec(escapeshellarg($phpBin) . ' ' . escapeshellarg(SCRIPT_DS38) . ' 2>&1', $out, $exit);
 
     if ($cwdAnterior !== false) @chdir($cwdAnterior);
 
-    // grava o log da última execução
-    @file_put_contents(JOBS_DIR . '/ds38_ultimo_log.txt', implode("\n", $out));
+    // Grava log com info de debug para troubleshooting
+    $debug = "[" . date('Y-m-d H:i:s') . "] PHP_BINARY=" . (defined('PHP_BINARY') ? PHP_BINARY : '(undef)') . "\n"
+           . "[" . date('Y-m-d H:i:s') . "] phpBin usado=" . $phpBin . "\n"
+           . "[" . date('Y-m-d H:i:s') . "] exit=" . $exit . "\n"
+           . "[" . date('Y-m-d H:i:s') . "] --- output ---\n"
+           . implode("\n", $out);
+    @file_put_contents(JOBS_DIR . '/ds38_ultimo_log.txt', $debug);
 
     if ($exit !== 0) {
+        $hint = '';
+        $outStr = implode(' ', $out);
+        if (strpos($outStr, 'mpm_winnt') !== false || strpos($outStr, 'httpd') !== false) {
+            $hint = ' [DICA: PHP_BINARY apontou para o Apache — binário PHP incorreto]';
+        }
         return [
             'ok'         => false,
             'atualizado' => false,
             'mensagem'   => 'Falha ao atualizar Dataset 38 (exit ' . $exit . '): '
-                          . implode(' | ', array_slice($out, -3)),
+                          . implode(' | ', array_slice($out, -3)) . $hint,
         ];
     }
 
@@ -154,7 +215,7 @@ function atualizarDs38Acao()
 // =============================================================
 function ambienteCheck(PDO $pdo)
 {
-    // Atualiza o Dataset 38 ao acessar (use sem_atualizar=1 para só recontar, ex.: ao marcar o checkbox)
+    // Atualiza o Dataset 38 ao acessar (use sem_atualizar=1 para só recontar)
     $ds38Atualizacao = null;
     if (empty($_REQUEST['sem_atualizar'])) {
         $ds38Atualizacao = garantirDs38(false);
@@ -177,7 +238,6 @@ function ambienteCheck(PDO $pdo)
     $porTipo        = [];
     if ($tabelas[T_DS38]) {
         try {
-            // Contagem completa por tipo (para conferência)
             $porTipo = $pdo->query("
                 SELECT tipo_contratacao AS tipo, COUNT(DISTINCT instrumento) AS qtd
                   FROM `" . T_DS38 . "`
@@ -187,7 +247,6 @@ function ambienteCheck(PDO $pdo)
                  ORDER BY qtd DESC
             ")->fetchAll(PDO::FETCH_KEY_PAIR);
 
-            // Total que SERÁ importado (Direta, ou Direta + Delegada se marcado)
             $in = tiposSqlIn();
             $totalContratos = (int)$pdo->query("
                 SELECT COUNT(DISTINCT instrumento)
@@ -207,11 +266,11 @@ function ambienteCheck(PDO $pdo)
         'edgedriver'        => is_file(EDGEDRIVER) ? EDGEDRIVER : 'AUSENTE — coloque msedgedriver.exe em app/public/',
         'pasta_jobs'        => is_dir(JOBS_DIR),
         'tabelas'           => $tabelas,
-        'contratos_ds38'    => $totalContratos,      // já filtrado conforme o checkbox
-        'por_tipo'          => $porTipo,             // visão completa
+        'contratos_ds38'    => $totalContratos,
+        'por_tipo'          => $porTipo,
         'tipos_usados'      => tiposContratacao(),
         'incluir_delegadas' => incluirDelegadas(),
-        'ds38_atualizacao'  => $ds38Atualizacao,     // null quando sem_atualizar=1
+        'ds38_atualizacao'  => $ds38Atualizacao,
         'os'                => PHP_OS,
     ], JSON_UNESCAPED_UNICODE);
 }
@@ -295,10 +354,7 @@ function executar(PDO $pdo)
         falha(500, 'Falha ao registrar job: ' . $e->getMessage());
     }
 
-    $phpBin = 'php';
-    foreach (['C:\\xampp\\php\\php.exe', 'C:\\php\\php.exe'] as $c) {
-        if (is_file($c)) { $phpBin = $c; break; }
-    }
+    $phpBin = sispro_resolvePhpBin();
 
     $cmd = '"' . $phpBin . '" "' . SCRIPT_SIAC . '"'
          . ' --contratos="'  . $contratosJson . '"'
@@ -445,7 +501,6 @@ function historico(PDO $pdo)
 
 // =============================================================
 // CANCELAR
-// PHP 7.0: PHP_OS_FAMILY não existe → usar substr(PHP_OS,0,3)
 // =============================================================
 function cancelar(PDO $pdo)
 {

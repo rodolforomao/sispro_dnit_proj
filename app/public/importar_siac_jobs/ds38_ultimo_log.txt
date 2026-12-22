@@ -1,3 +1,7 @@
+[2026-12-22 08:50:40] PHP_BINARY=C:\xampp\apache\bin\httpd.exe
+[2026-12-22 08:50:40] phpBin usado=C:\xampp\php\php.exe
+[2026-12-22 08:50:40] exit=0
+[2026-12-22 08:50:40] --- output ---
 PHP Warning:  Module "mysqli" is already loaded in Unknown on line 0
 PHP Warning:  Module "pdo_mysql" is already loaded in Unknown on line 0
 PHP Warning:  Module "mysqli" is already loaded in Unknown on line 0
@@ -8,10 +12,10 @@ Warning: Module "pdo_mysql" is already loaded in Unknown on line 0
 
 Warning: Module "mysqli" is already loaded in Unknown on line 0
 🔄 Conectando à API (DataSet 38 - Lista Todos Instrumentos)...
-✅ Dados obtidos: 681 registros.
+✅ Dados obtidos: 683 registros.
 
 ✅ Importação concluída!
-Inseridos: 681
-Registros com 'nome_usual' preenchido: 631 de 681
+Inseridos: 683
+Registros com 'nome_usual' preenchido: 631 de 683
 
 ✅ Sincronização do Dataset 38 finalizada!

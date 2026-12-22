@@ -200,6 +200,14 @@ $todosAdmin     = (isset($todos)     && is_array($todos))     ? $todos     : [];
                     <i class="bi bi-snow2"></i>
                     <?= $__nat ? '🎅 Desativar Natal' : '🎄 Ativar Natal' ?>
                 </a>
+
+                <a href="banco.php" class="btn btn-secondary" title="Banco de Dados (estrutura e criação de tabelas)">
+                    <i class="bi bi-database"></i> Banco de Dados
+                </a>
+
+                <a href="importador_sql" class="btn btn-info text-white" title="Importar arquivo .sql (estrutura e dados)">
+                    <i class="bi bi-upload"></i> Importar SQL
+                </a>
             <?php endif; ?>
 
             <!-- ⬇️ NOVO BOTÃO: Apenas para Desenvolvedor ⬇️ -->
