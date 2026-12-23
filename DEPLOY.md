@@ -6,6 +6,37 @@
 
 ---
 
+## Atualização 23/12/2026 — SISPRO ganhou container próprio
+
+O restante deste documento descreve a arquitetura original (SISPRO dentro do
+container `supra-hom`, compartilhado com o SUPRA, usando o MySQL do host).
+Isso mudou:
+
+| Item | Antes (até 23/12/2026) | Agora |
+|------|------------------------|-------|
+| Código do app | `/home/code/supra/sispro` → montado em `supra-hom:/var/www/sispro` | `/home/code/sispro_docker/www/sispro` → montado em `sispro_app:/var/www/sispro` |
+| Container da app | `supra-hom` (compartilhado com SUPRA) | `sispro_app` (dedicado, mesma imagem `rodolforomao/php70-sqlsrv-xdebug-supra`) |
+| Banco de dados | MySQL do host, `172.17.0.1:3306` (compartilhado) | `sispro_db` (container `mysql:5.5`, volume `sispro_docker_sispro_db_data`, dedicado) |
+| `config.local.php` | `host => '172.17.0.1'` | `host => 'db'` (nome do serviço no `docker-compose`) |
+| Porta 80 do host | publicada direto no `supra-hom` | publicada no container `sispro_edge` (nginx), que decide por caminho: `/sispro` → `sispro_app`; qualquer outro caminho → `supra-hom` (sem publicar porta, só na rede `edge`) |
+| Orquestração | `docker run` avulso | `docker-compose.yml` em `/home/code/sispro_docker/` (app + db) |
+
+Isso resolve o incidente de 23/12/2026: o MySQL do host subiu antes da
+interface `docker0` estar pronta num reboot e ficou em `failed`
+("Erro na conexão com o banco de dados" em produção). Com o banco do
+SISPRO dentro do próprio `docker-compose` (serviço `db`, com healthcheck e
+`depends_on: condition: service_healthy`), o `sispro_app` só sobe depois do
+banco responder — essa classe de corrida de boot não deve mais ocorrer
+para o SISPRO. O MySQL do host continua existindo (outros sistemas podem
+usá-lo), mas o SISPRO não depende mais dele.
+
+`scripts/deploy.sh` e `.env.deploy` já apontam para o novo `REMOTE_PATH`
+e para o container `sispro_app` (lint PHP). Not git-tracked: `docker-compose.yml`,
+`.env` (senhas do banco) e `edge.conf` ficam só em `/home/code/sispro_docker/`
+no servidor, no mesmo critério de `config.local.php`.
+
+---
+
 ## Resposta rápida: dados no banco?
 
 **Sim.** O dump `controle_processos.sql` foi importado no MySQL do host `10.100.11.235`.

@@ -1,0 +1,61 @@
+# SISPRO em container próprio (app + db), separado do supra-hom.
+# Roda em /home/code/sispro_docker/ no servidor (10.100.11.235), junto com
+# ./www (código do app, sincronizado pelo scripts/deploy.sh), ./db_init/
+# (dump inicial, só usado na primeira subida do volume do banco) e .env
+# (senhas — copiar de .env.example, nunca commitar o real).
+# Requer a rede externa "edge" (docker network create edge) e o container
+# "sispro_edge" (nginx com edge.conf) publicando a porta 80 do host.
+# Ver "Atualização 23/12/2026" em DEPLOY.md para a arquitetura completa.
+version: '2.4'
+
+services:
+  app:
+    image: rodolforomao/php70-sqlsrv-xdebug-supra
+    container_name: sispro_app
+    restart: unless-stopped
+    entrypoint: ["/bin/bash"]
+    command: ["-lc", "rm -f /var/run/apache2/apache2.pid /var/run/apache2/apache2ctl.pid; exec /usr/sbin/apache2ctl -D FOREGROUND"]
+    environment:
+      ENVIRONMENT: dev
+      APACHE_RUN_USER: www-data
+      APACHE_RUN_GROUP: www-data
+      APACHE_LOG_DIR: /var/log/apache2
+      APACHE_LOCK_DIR: /var/lock
+      APACHE_PID_FILE: /var/run/apache2.pid
+    volumes:
+      - ./www:/var/www
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - sispro_net
+      - edge
+
+  db:
+    image: mysql:5.5
+    container_name: sispro_db
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: controle_processos
+      MYSQL_USER: sispro
+      MYSQL_PASSWORD: "${SISPRO_DB_PASSWORD}"
+      MYSQL_ROOT_PASSWORD: "${SISPRO_DB_ROOT_PASSWORD}"
+    volumes:
+      - sispro_db_data:/var/lib/mysql
+      - ./db_init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${SISPRO_DB_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    networks:
+      - sispro_net
+
+networks:
+  sispro_net:
+    driver: bridge
+  edge:
+    external: true
+
+volumes:
+  sispro_db_data:

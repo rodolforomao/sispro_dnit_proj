@@ -129,6 +129,7 @@ EXCLUDE=(
   --exclude '.env.deploy'
   --exclude '.env.deploy.example'
   --exclude 'scripts/'
+  --exclude 'docker/'
   --exclude 'secrets/'
   --exclude 'new_changes/'
   --exclude 'DEPLOY.md'
@@ -212,12 +213,12 @@ if [[ "$USE_SUDO" == "1" ]]; then
     printf '%s\n' $(printf '%q' "$SSH_PASSWORD") | sudo -S -p '' chown -R "$REMOTE_OWNER:$REMOTE_GROUP" "$REMOTE_PATH"
     printf '%s\n' $(printf '%q' "$SSH_PASSWORD") | sudo -S -p '' chmod -R g+rwX "$REMOTE_PATH"
     printf '%s\n' $(printf '%q' "$SSH_PASSWORD") | sudo -S -p '' find "$REMOTE_PATH" -type d -exec chmod g+s {} +
-    echo "==> PHP 7.0 no container supra-hom..."
-    printf '%s\n' $(printf '%q' "$SSH_PASSWORD") | sudo -S -p '' docker exec supra-hom bash -c 'find /var/www/sispro -name "*.php" -print0 | xargs -0 -n1 php -l' > /tmp/sispro_deploy_lint.txt 2>&1 || true
+    echo "==> PHP 7.0 no container sispro_app..."
+    printf '%s\n' $(printf '%q' "$SSH_PASSWORD") | sudo -S -p '' docker exec sispro_app bash -c 'find /var/www/sispro -name "*.php" -print0 | xargs -0 -n1 php -l' > /tmp/sispro_deploy_lint.txt 2>&1 || true
   else
     sudo chown -R "$REMOTE_OWNER:$REMOTE_GROUP" "$REMOTE_PATH"
     sudo chmod -R g+rwX "$REMOTE_PATH"
-    sudo docker exec supra-hom bash -c 'find /var/www/sispro -name "*.php" -print0 | xargs -0 -n1 php -l' > /tmp/sispro_deploy_lint.txt 2>&1 || true
+    sudo docker exec sispro_app bash -c 'find /var/www/sispro -name "*.php" -print0 | xargs -0 -n1 php -l' > /tmp/sispro_deploy_lint.txt 2>&1 || true
   fi
 else
   chown -R "$REMOTE_OWNER:$REMOTE_GROUP" "$REMOTE_PATH" 2>/dev/null || true
@@ -229,7 +230,7 @@ if [[ -f /tmp/sispro_deploy_lint.txt ]]; then
     exit 1
   fi
   if ! grep -q 'No syntax errors' /tmp/sispro_deploy_lint.txt; then
-    echo "ERRO: php -l no container supra-hom não confirmou sintaxe."
+    echo "ERRO: php -l no container sispro_app não confirmou sintaxe."
     exit 1
   fi
 fi
